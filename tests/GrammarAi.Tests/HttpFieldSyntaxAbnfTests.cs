@@ -50,13 +50,16 @@ public sealed class HttpFieldSyntaxAbnfTests
         var content = Assert.IsType<AbnfConcatenation>(
             grammar.Definitions.Single(x => x.Name == "field-content").Expression);
         var optional = Assert.IsType<AbnfOption>(content.Elements[1]);
-        var continuation = Assert.IsType<AbnfRepetition>(optional.Expression);
+        var continuation = Assert.IsType<AbnfConcatenation>(optional.Expression);
+        var repeatedContent = Assert.IsType<AbnfRepetition>(continuation.Elements[0]);
 
         Assert.Equal(0u, value.Minimum);
         Assert.Null(value.Maximum);
         Assert.Equal("field-content", Assert.IsType<AbnfRuleReference>(value.Element).Name);
-        Assert.Equal(1u, continuation.Minimum);
-        Assert.Null(continuation.Maximum);
+        Assert.Equal(2, continuation.Elements.Count);
+        Assert.Equal(1u, repeatedContent.Minimum);
+        Assert.Null(repeatedContent.Maximum);
+        Assert.Equal("field-vchar", Assert.IsType<AbnfRuleReference>(continuation.Elements[1]).Name);
     }
 
     [Fact]
