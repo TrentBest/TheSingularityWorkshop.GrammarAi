@@ -171,6 +171,10 @@ The upstream C# language version and provenance still matter for accuracy. Compi
 | Structural proposal validation | Implemented for identity, slots, cardinality, order, definition version, and resource limits | Add host-specific scope and policy validation outside GrammarAi |
 | C# mapping resources | Five independently composable slices are implemented: expression (39), type (21), member declaration (98), metadata (40), and type declaration (25) productions; the C# 11 profile and pinned representative Roslyn 4.11.0 corpus are also implemented | Extend only for concrete consumer needs; keep compiler parsing and semantics outside GrammarAi, and state the bounded coverage explicitly |
 | JSON grammar resource | Implemented as a bounded RFC 8259 production grammar (16 rules) over host-supplied ProtocolAi token identities | Lexing, string/number token validation, source parsing, and semantic policy remain host responsibilities; add conformance evidence before claiming full RFC validation |
+| URI-reference grammar resource | Implemented as a bounded RFC 3986 URI-reference component grammar (26 productions) | Host owns tokenization and component lexical conformance; not a full RFC validator |
+| HTTP field-line ABNF resource | Implemented as a bounded RFC 9110 §5.1 generic field-line slice | `HttpFieldSyntaxAbnf`; no byte parser, field-specific semantic validation, or HTTP/1.1 message framing |
+| XML document-structure grammar | Implemented as a bounded XML 1.0 document-structure grammar (19 productions) | Host owns matching names, lexical constraints, namespaces, entity/DTD processing, and cross-token well-formedness |
+| SQL SELECT grammar | Implemented as a bounded 45-production dialect-neutral SELECT core | `SqlSelectGrammar`; no complete SQL standard/vendor dialect, lexer, semantic analysis, query planning, or execution |
 | Cross-request continuity | Later turns must reuse known identities | Host supplies the active mapping/context on each request |
 
 ### Version compatibility and migration policy
