@@ -325,9 +325,9 @@ GrammarAI's role is therefore stable even as the transport changes.
 
 ---
 
-## FSM_Foundry owns workflow lifecycle
+## FSM_Execution owns workflow lifecycle
 
-Within the Workshop runtime, **FSM_Foundry owns Hub workflow execution and lifecycle**. GrammarAi is a reusable structural capability that a Foundry-registered handler may call when it needs to validate a grammar definition or a bounded structural proposal.
+Within the Workshop runtime, **FSM_Execution owns workflow execution and lifecycle**. GrammarAi is a reusable structural capability that an FSM_Execution-registered handler may call when it needs to validate a grammar definition or a bounded structural proposal.
 
 The ownership boundary is deliberately one-way:
 
@@ -335,25 +335,25 @@ The ownership boundary is deliberately one-way:
 ProtocolAi events / identities
              |
              v
-FSM_Foundry Hub
+FSM_Execution
   workflow lifecycle, routing,
   replay, scheduling, persistence
              |
              v
-Foundry-registered handler
+FSM_Execution-registered handler
              |
              +----> GrammarAi
              |      grammar structure and
              |      deterministic structural validation
              |
              v
-Foundry / host policy
+Host policy
   authorization, approval, execution
 ```
 
-GrammarAi does not register or own workflows, subscribe to events, schedule work, maintain workflow state, replay or retry deliveries, persist gates, dispatch commands, or execute handlers. It has no dependency on FSM_Foundry or GUI. GUI is optional presentation chosen by the host; it is not part of the grammar capability.
+GrammarAi does not register or own workflows, subscribe to events, schedule work, maintain workflow state, replay or retry deliveries, persist gates, dispatch commands, or execute handlers. It has no dependency on FSM_Execution or GUI. GUI is optional presentation chosen by the host; it is not part of the grammar capability.
 
-A handler may use GrammarAi as a library, but the workflow remains a Foundry concern from admission through completion. Structural validity is only an input to the host's independent evidence, policy, authorization, and execution decisions.
+A handler may use GrammarAi as a library, but the workflow remains an FSM_Execution concern from admission through completion. Structural validity is only an input to the host's independent evidence, policy, authorization, and execution decisions.
 
 ---
 
