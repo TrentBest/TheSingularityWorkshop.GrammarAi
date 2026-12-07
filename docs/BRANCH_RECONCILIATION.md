@@ -73,7 +73,7 @@ This section supersedes the November branch-inventory statement above for the cu
 - **Disposition:** the PR's useful documentation content is integrated into `development`. PR #21 is now redundant and can be closed by the owner. After it is closed, `chore/rename-execution-adoption-doc` is **READY FOR OWNER DELETION**. No branch has been deleted here.
 - Sith evidence remains NON-COMPLIANT until the extra branch is removed and a fresh evaluator run records exactly `development` + `master`.
 
-Current GrammarAi Pages artifact and package workflows are running for the exact source head; no package publication or Pages deployment is authorized by this audit.
+The GrammarAi Pages artifact passed at portal revision `ef13df0e3d7fcfab5bda4bab6d8e1ef49c708331` in [run #47736707708](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47736707708); deployment was skipped. Package verification passed at [run #47737519111](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47737519111) and again at [run #47737574851](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47737574851), including build, tests/coverage, pack, packaged-documentation checks, and clean-consumer installation; NuGet publication was skipped. The later roadmap-evidence update at `a472db06d0f06d8615ee2b126476313f961f4ccf` has a fresh package run queued. No package publication or Pages deployment was authorized.
 
 ---
 
