@@ -3,9 +3,9 @@
 
 # GrammarAi domain completeness audit
 
-**Audit scope:** current `development` implementation and documentation (snapshot 2026-11-20 UTC)  
+**Audit scope:** current `development` implementation and documentation (snapshot 2026-12-06 UTC)  
 **Current source package candidate:** `0.1.0-alpha.3` (`net10.0`); published package remains `0.1.0-alpha.2` (.NET 8)  
-**Status:** integer-first typed structural mapping and the first versioned proposal codec are implemented; domain-specific maps and host integration remain in progress.
+**Status:** integer-first typed structural mapping, versioned proposal codec, bounded ABNF representation, and multiple domain-specific grammar resources are implemented; parsing, semantic analysis, and broader host integration remain outside the core or in progress.
 
 ## Executive finding
 
@@ -91,9 +91,9 @@ The catalogue should be modular and versioned. It should not mean that every gra
 | Priority | Grammar family | Why it matters | Important qualification |
 |---|---|---|---|
 | 1 | JSON | Small, bounded, ubiquitous structured data format | The RFC 8259 production grammar is implemented over host-owned token identities; lexing, parsing, and lexical conformance remain outside GrammarAi |
-| 1 | URI / HTTP field and message syntax (ABNF) | Real-world internet protocol syntax | ABNF, byte/text boundaries, and protocol-version differences matter |
-| 1 | XML | Common document markup and structured data | XML well-formedness includes constraints beyond a naïve CFG |
-| 2 | SQL | Common query language | Must be dialect-specific: SQL standard, PostgreSQL, SQLite, SQL Server, etc. |
+| 1 | URI / HTTP field syntax (ABNF) | Real-world internet protocol syntax | RFC 3986 URI-reference and bounded RFC 9110 §5.1 generic field-line resources are implemented; HTTP/1.1 message framing and HTTP/2/3 remain separate future resources |
+| 1 | XML | Common document markup and structured data | A bounded XML 1.0 document-structure grammar is implemented; XML lexical and cross-token well-formedness remain host responsibilities |
+| 2 | SQL | Common query language | A bounded 45-production SELECT core is implemented; full standard/vendor dialects, lexical rules, and query semantics remain future work |
 | 2 | C# | Core Workshop ecosystem language | Separate lexical grammar, syntactic grammar, contextual keywords, and semantic/compiler rules |
 | 2 | JavaScript / ECMAScript | Common application and web language | Versioned specification; lexical goals and contextual parsing behavior matter |
 | 2 | Python | Common general-purpose language | Indentation-sensitive lexical structure and version-specific syntax |
@@ -101,7 +101,7 @@ The catalogue should be modular and versioned. It should not mean that every gra
 | 3 | YAML, TOML, Markdown | Common configuration/document formats | These have significant lexical, indentation, context, or semantic rules |
 | 3 | Protocol Buffers, GraphQL, regular-expression dialects | Common schema/query/sub-language families | Dialect and version are part of grammar identity |
 
-This is a support roadmap, not a claim that these grammars are currently present.
+This catalogue distinguishes implemented bounded slices from future grammar families; it does not claim complete language or standard conformance.
 
 ## C# specifically
 
@@ -123,7 +123,7 @@ The recommended first delivery is a separately versioned C# grammar resource/pac
 1. Continue coordinating category metadata with ProtocolAi. GrammarAi now consumes opaque category/member identities; ProtocolAi remains the identity owner and no category metadata is duplicated here.
 2. **Completed:** define compatibility and migration policy: exact grammar definition ID/version matching; independent wire-version handling; bounded legacy wire-v1 reads; canonical wire-v2 writes; no implicit schema migration. Any cross-version schema migration is an explicit host adapter.
 3. The QuickStart now demonstrates a host resolver bound to one illustrative catalog snapshot and keeps snapshot identity in a host exchange envelope. Replace the sample data with real ProtocolAi identity allocation, persistence, and cross-request context in a consuming host.
-4. Add more reusable domain maps beyond the If/ElseIf/Else control-flow slice. The RFC 8259 JSON grammar, bounded RFC 3986 URI-reference grammar, and bounded XML 1.0 document-structure grammar are now non-C# domain resources. ABNF now has an immutable typed expression model and bounded validator, with source import and recognition still future work; HTTP field syntax and HTTP/1.1 message syntax remain separate future resources, alongside SQL dialects, Python, JavaScript/TypeScript, and YAML. The bounded C# resources remain independent structural slices, not a parser or full language conformance claim.
+4. Continue expanding reusable domain maps from concrete consumer needs. Implemented non-C# resources now include RFC 8259 JSON, RFC 3986 URI-reference, bounded XML 1.0 document structure, RFC 9110 §5.1 HTTP field-line ABNF, and a 45-production dialect-neutral SQL SELECT core. The immutable ABNF model supports these formal structures but still has no source importer, recognizer, or CFG lowering. HTTP/1.1 message syntax, additional SQL dialects, Python, JavaScript/TypeScript, and YAML remain future slices. The bounded C# resources remain independent structural slices, not a parser or full language conformance claim.
 5. Define a stable root/entry-point and graph-profile policy only where a consuming domain requires one; the core graph model intentionally allows shared nodes and cycles.
 6. Expand proposal diagnostics and adversarial tests while keeping semantic validation, authorization, and execution in the host.
 
