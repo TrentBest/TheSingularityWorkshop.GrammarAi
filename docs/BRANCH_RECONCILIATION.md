@@ -75,6 +75,21 @@ This section supersedes the November branch-inventory statement above for the cu
 
 The GrammarAi Pages artifact passed at portal revision `32bfdbd7389479d7ad0ba4a14a131eb16a12331f` and workflow revision `e65f39554670b67d97f96a1d256cdf80fcbf01d8` in [run #47737925851](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47737925851); deployment was skipped. Package verification passed at [run #47737925423](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47737925423), including build, tests/coverage, pack, packaged-documentation checks, and clean-consumer installation; NuGet publication was skipped. The latest Sith evidence refresh at `87fbfd98930b76c734b9bb4118e6e8354654935c` still records NON-COMPLIANT because the extra documentation branch remains. No package publication or Pages deployment was authorized.
 
+
+## Current re-audit — 2026-12-07 UTC
+
+This section supersedes all earlier live-inventory and readiness statements above.
+
+- Live permanent refs: `development` at `10475445a92f1cfbfd2fb3faa3dd29ac408dda8c`, and `master` at `be1eea9b77832d5a55658c0a28d928f17730c890`.
+- One noncanonical branch remains: `chore/rename-execution-adoption-doc` at `9e5fe28907325e9edccb4e8415dd8c55e20fd183`.
+- [PR #21](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/pull/21) remains open and draft. Its documentation-only rename/assessment content is already present on `development`; the branch is redundant, but it is not deleted here. Close the PR first, then the owner may manually delete the branch.
+- The latest recorded GrammarAi Sith evaluator run [#47738114094](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47738114094) failed because the live inventory contains three branches rather than exactly `development` and `master`. The policy evidence file correctly records `NON-COMPLIANT`.
+- Package verification [#47738114111](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47738114111) passed build, tests/coverage, pack, packaged-documentation-path checks, clean-consumer installation, and artifact upload at source/documentation revision `dd8ee07391ef9d04261c7754e0190b32e2d7e696`; publication was skipped. The documentation-only audit refreshes now at `10475445a92f1cfbfd2fb3faa3dd29ac408dda8c` have a fresh package verification running at [#47940972383](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47940972383).
+- The GrammarAi Pages artifact passed at portal revision `32bfdbd7389479d7ad0ba4a14a131eb16a12331f` and workflow revision `e65f39554670b67d97f96a1d256cdf80fcbf01d8` in [run #47737925851](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47737925851); the deployment job was skipped.
+- StoryBuilder's destination register now points to the latest GrammarAi evidence in [commit `cb2c201e73a5210b0bfd43830e737321406f845e`](https://github.com/TrentBest/StoryBuilder/commit/cb2c201e73a5210b0bfd43830e737321406f845e). Its Pages artifact and pinned CiAi contract validation passed at [run #47940882251](https://github.com/TrentBest/StoryBuilder/actions/runs/47940882251); deployment was skipped. StoryBuilder's exact-head .NET validation is still running at [run #47940882380](https://github.com/TrentBest/StoryBuilder/actions/runs/47940882380).
+
+No merge, branch deletion, force-push, package publication, or Pages deployment was performed. The permanent-branch policy remains blocked solely by the extra documentation branch and its open PR.
+
 ---
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
