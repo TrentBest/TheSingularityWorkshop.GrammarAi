@@ -32,7 +32,9 @@ public static class HttpFieldSyntaxAbnf
 
         var whitespace = Alt(R("SP"), R("HTAB"));
         var fieldVchar = Alt(R("VCHAR"), R("obs-text"));
-        var fieldContentContinuation = Repeat(1, null, Alt(R("SP"), R("HTAB"), R("field-vchar")));
+        var fieldContentContinuation = Seq(
+            Repeat(1, null, Alt(R("SP"), R("HTAB"), R("field-vchar"))),
+            R("field-vchar"));
 
         return new AbnfGrammarDefinition([
             new("field-line", AbnfRuleOperator.Define,
