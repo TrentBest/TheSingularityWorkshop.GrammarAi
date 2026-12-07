@@ -1,7 +1,7 @@
 namespace TheSingularityWorkshop.GrammarAi;
 
 /// <summary>
-/// Builds the bounded HTTP field-line syntax slice from RFC 9110 section 5.1.
+/// Builds the bounded HTTP field-line syntax slice from RFC 9110 sections 5.1 and 5.5.
 /// </summary>
 /// <remarks>
 /// This resource models field-name, token, optional whitespace, field-value, and the
@@ -22,7 +22,7 @@ public static class HttpFieldSyntaxAbnf
     private static AbnfRepetition Repeat(uint minimum, uint? maximum, AbnfExpression element) =>
         new(minimum, maximum, element);
 
-    /// <summary>Creates the RFC 9110 generic HTTP field-line ABNF definition.</summary>
+    /// <summary>Creates the RFC 9110 generic HTTP field-line and field-value ABNF definition.</summary>
     public static AbnfGrammarDefinition Create()
     {
         var tchar = Alt(
