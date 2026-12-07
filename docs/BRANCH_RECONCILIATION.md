@@ -61,5 +61,21 @@ No master-only content discovered in this audit justifies merging or resetting e
 
 **Branch inventory is compliant (exactly `master` + `development`); there are no noncanonical branches and therefore no READY FOR OWNER DELETION entries. Branch history remains divergent (development +468 / master +29); preserve both heads and defer any reconciliation to an explicit owner decision. Foundry lifecycle ownership is explicit in the consuming and AI Exchange guides. The manual publish preflight verifies the live inventory and fresh matching Sith evidence; the NuGet publish job remains hard-disabled. Package verification passed and publication was skipped.**
 
+## Current re-audit — 2026-12-06 PST
+
+This section supersedes the November branch-inventory statement above for the current live inventory.
+
+- Live branches: `development`, `master`, and `chore/rename-execution-adoption-doc`.
+- The noncanonical branch has an open documentation-only [PR #21](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/pull/21), with two commits ahead of its merge base and 19 commits behind current `development`.
+- Its only patch paths are the rename from `docs/ecosystem-adoption/FSM_Foundry.md` to `docs/ecosystem-adoption/FSM_Execution.md` (31 lines added, 31 removed). The source-informed FSM_Execution assessment has now been ported to `development` in commit [`94a3bd9`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/94a3bd9b0e6883f26687364cc4ac8e9bc1ecf89a); the old FSM_Foundry path was removed in [`6a7b03a`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/6a7b03ae4e2e432e71ed3dfafd253623c5dca920).
+- The adoption index, ecosystem audit, and AI Exchange ownership description now use FSM_Execution in commits [`89d24a8`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/89d24a8799b76c4bbe50adaa3f4c5dd8abd74d4c), [`55789d4`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/55789d4d4dfd75e257e3bb50ca590053aa17e66f), and [`4fe2d81`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/4fe2d8167712a2d5c0f853af07e6749a65720736).
+- No source/runtime dependency was added. The assessment explicitly recommends no current GrammarAi dependency for FSM_Execution's existing fixed version-1 workflow contract; revisit only for a genuinely shared, externally authored plan language.
+- **Disposition:** the PR's useful documentation content is integrated into `development`. PR #21 is now redundant and can be closed by the owner. After it is closed, `chore/rename-execution-adoption-doc` is **READY FOR OWNER DELETION**. No branch has been deleted here.
+- Sith evidence remains NON-COMPLIANT until the extra branch is removed and a fresh evaluator run records exactly `development` + `master`.
+
+Current GrammarAi Pages artifact and package workflows are running for the exact source head; no package publication or Pages deployment is authorized by this audit.
+
+---
+
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
