@@ -80,7 +80,7 @@ The GrammarAi Pages artifact passed at portal revision `32bfdbd7389479d7ad0ba4a1
 
 This section supersedes all earlier live-inventory and readiness statements above.
 
-- Live permanent refs: `development` at `10475445a92f1cfbfd2fb3faa3dd29ac408dda8c`, and `master` at `be1eea9b77832d5a55658c0a28d928f17730c890`.
+- Live permanent refs: `development` at `ad08c8668d94b41c3f9c81fdbfc0cff6d41b282f`, and `master` at `be1eea9b77832d5a55658c0a28d928f17730c890`.
 - One noncanonical branch remains: `chore/rename-execution-adoption-doc` at `9e5fe28907325e9edccb4e8415dd8c55e20fd183`.
 - [PR #21](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/pull/21) remains open and draft. Its documentation-only rename/assessment content is already present on `development`; the branch is redundant, but it is not deleted here. Close the PR first, then the owner may manually delete the branch.
 - The latest recorded GrammarAi Sith evaluator run [#47738114094](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47738114094) failed because the live inventory contains three branches rather than exactly `development` and `master`. The policy evidence file correctly records `NON-COMPLIANT`.
