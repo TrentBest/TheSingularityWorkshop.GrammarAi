@@ -3,7 +3,7 @@
 
 # GrammarAi domain completeness audit
 
-**Audit scope:** current `development` implementation and documentation (snapshot 2026-12-06 UTC)  
+**Audit scope:** current `development` implementation and documentation (snapshot 2026-12-07 UTC)  
 **Current source package candidate:** `0.1.0-alpha.3` (`net10.0`); published package remains `0.1.0-alpha.2` (.NET 8)  
 **Status:** integer-first typed structural mapping, versioned proposal codec, bounded ABNF representation, and multiple domain-specific grammar resources are implemented; parsing, semantic analysis, and broader host integration remain outside the core or in progress.
 
