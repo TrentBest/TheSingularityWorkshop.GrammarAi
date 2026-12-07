@@ -12,9 +12,29 @@ Purpose: living, evidence-based checklist for bringing implementation, tests, ex
 Status discipline: checked means verified in source/tests or by reproducible command. Design intention is not implementation evidence. Do not publish merely because a checklist section is complete.
 
 ## Release readiness
-- **Current readiness:** 65% — CI passed build, tests, coverage, pack, documentation-path verification, clean-consumer installation, and artifact upload. The packed alpha package was inspected: five Markdown guides and the grammar money-shot SVG are included under `docs/` without duplicated path prefixes, alongside README, license, assembly, and XML documentation. Deterministic grammar descriptions use explicit newline characters. Remaining work includes full public-contract coverage, validation-policy decisions, and final documentation/version consistency review.
+- **Current readiness:** Not re-scored. The 65% figure is a historical estimate from an earlier package checkpoint, not a current completeness percentage. The implementation and domain catalogue have expanded since that estimate; see the current checkpoint below.
 - **Release-ready means:** coherent structural contract, tested validation, buildable examples, source-aligned docs, verified CI/package metadata, and explicit limitations.
 - Publication authorization is separate from readiness.
+
+## Current implementation checkpoint — 2026-12-06
+
+The current source candidate is `0.1.0-alpha.3` targeting `net10.0`; the published `0.1.0-alpha.2` package remains the older release baseline. No package publication is authorized.
+
+**Implemented structural foundations**
+- Integer-backed production grammars: ordered alternatives/sequences, epsilon, recursion, external ProtocolAi terminals, deterministic description, reachability analysis, and bounded validation.
+- Typed knowledge maps: grammar-owned node kinds and contextual slots, cardinality, ordered graph relationships, shared nodes/cycles, host-supplied qualified external-reference resolution, canonical tagged wire-v2 output, and legacy wire-v1 reads.
+- ABNF: immutable RFC 5234 / RFC 7405 expression model with bounded structural validation, source-ordered incremental definitions, case modes, octet forms, and explicit groups/options.
+- Bounded domain resources: five composable C# syntax slices; RFC 8259 JSON; RFC 3986 URI-reference; XML 1.0 document structure; RFC 9110 §5.1 generic HTTP field-line syntax; a 45-production dialect-neutral SQL SELECT core; and the separate Observer condition/gate-intent schema.
+- Explicit non-goals remain source parsing/tokenization, compiler semantics, full language or RFC conformance, provider constrained-output translation, authorization, workflow orchestration, and execution.
+
+**Current evidence and caveats**
+- [GrammarAi Pages artifact #47736707708](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47736707708) passed Release restore/build/tests, static entry-point checks, and artifact upload for portal revision `ef13df0e3d7fcfab5bda4bab6d8e1ef49c708331`; deployment was skipped.
+- [GrammarAi package verification #47736707286](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47736707286) passed build, tests/coverage, pack, packaged-documentation-path checks, clean-consumer installation, and artifact upload for that same portal revision; NuGet publication was skipped.
+- The RFC 9110 field-content correction and its stricter structural test were added after that run. A package workflow for the subsequent source/documentation checkpoint is running; do not mark that later checkpoint verified until its exact-head run completes.
+- Sith Policy remains NON-COMPLIANT because the live branch inventory includes `chore/rename-execution-adoption-doc` in addition to `development` and `master`. Its documentation change has been ported to development; [PR #21](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/pull/21) is redundant and awaits owner closure before the branch is owner-deletion-ready.
+- Pages deployment and NuGet publication remain separate, explicitly authorized actions. Neither was performed here.
+
+The numbered checklist below is the full audit backlog. A capability appearing in the source inventory does not automatically check every associated API, invariants, diagnostics, security, or compatibility review item. Use [DOMAIN_COMPLETENESS.md](DOMAIN_COMPLETENESS.md) as the current source inventory and this roadmap for remaining audit work.
 
 ## 00 — Definition of done
 - [ ] Audit source tree, public API, tests, examples, project files, workflows, package metadata, and current NuGet artifact.
