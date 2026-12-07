@@ -3,7 +3,7 @@
 
 # ABNF representation boundary
 
-**Status:** immutable expression model and bounded structural validator implemented on `development`; `HttpFieldSyntaxAbnf` adds a bounded RFC 9110 §5.1 generic field-line resource. Source importer, parser/recognizer, CFG lowering adapter, and HTTP/1.1 message grammar are not implemented.
+**Status:** immutable expression model and bounded structural validator implemented on `development`; `HttpFieldSyntaxAbnf` adds a bounded RFC 9110 §§5.1/5.5 generic field-line resource. Source importer, parser/recognizer, CFG lowering adapter, and HTTP/1.1 message grammar are not implemented.
 
 ## Decision
 
@@ -149,7 +149,7 @@ The lowering result must carry provenance to the source ABNF profile and identif
 
 Do not treat “HTTP grammar” as one universal grammar.
 
-1. **HTTP field syntax:** `HttpFieldSyntaxAbnf` implements a bounded RFC 9110 §5.1 generic field-line slice over host-owned token identities. It represents field-name/token, optional whitespace, field-value/field-content, VCHAR, and obs-text octet classes. It does not parse bytes, validate field-specific semantics, or establish full RFC conformance. Preserve the separation between this reusable structure and host-owned byte/token processing.
+1. **HTTP field syntax:** `HttpFieldSyntaxAbnf` implements a bounded RFC 9110 §§5.1/5.5 generic field-line slice over host-owned token identities. It represents field-name/token, optional whitespace, field-value/field-content, VCHAR, and obs-text octet classes. It does not parse bytes, validate field-specific semantics, or establish full RFC conformance. Preserve the separation between this reusable structure and host-owned byte/token processing.
 2. **HTTP/1.1 message syntax:** treat RFC 9112 request/status lines, field sections, and message framing as a separately versioned resource. Framing and body interpretation include rules that cannot be reduced to a generic field grammar.
 3. **HTTP/2 and HTTP/3:** do not reuse HTTP/1.1 textual message grammar for their binary framing. They require separate protocol-specific resources and host-owned decoding.
 
@@ -160,7 +160,7 @@ The URI-reference grammar remains a separate reusable component. HTTP request-ta
 1. Freeze the representation contract and public API naming after review.
 2. Implement the immutable ABNF expression model and bounded structural validation only; no source importer or parser.
 3. Add tests for each expression kind, rule-name case-insensitivity, incremental alternatives, exact/ranged/unbounded repetition, octet boundaries, RFC 7405 string modes, malformed bounds, unknown references, limits, and deterministic description.
-4. **Completed:** add the bounded RFC 9110 §5.1 generic field-line resource (`HttpFieldSyntaxAbnf`) with focused structural tests and explicit parser/semantic boundaries.
+4. **Completed:** add the bounded RFC 9110 §§5.1/5.5 generic field-line resource (`HttpFieldSyntaxAbnf`) with focused structural tests and explicit parser/semantic boundaries.
 5. Add HTTP/1.1 message syntax as a separate resource with its own fixtures and version provenance; do not extend the generic field-line resource into framing.
 6. Keep parsing, source locations, tokenization, header-specific semantics, message framing decisions, and execution outside the core representation.
 
