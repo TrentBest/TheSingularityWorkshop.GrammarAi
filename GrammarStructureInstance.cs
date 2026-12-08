@@ -152,9 +152,20 @@ public sealed class GrammarStructureInstance
             occurrenceCounts[key] = count;
         }
 
+        // Index schema slots once. Calling definition.GetSlots for every instance would
+        // repeatedly scan the full schema and allocate filtered arrays (O(nodes * slots)).
+        // Grouping keeps validation proportional to the graph plus the slots actually
+        // declared by each instantiated node kind.
+        var slotsByOwner = definition.Slots
+            .GroupBy(slot => slot.OwnerNodeId)
+            .ToDictionary(group => group.Key, group => group.ToArray());
+
         foreach (var node in nodeValues)
         {
-            foreach (var slot in definition.GetSlots(node.NodeDefinitionId))
+            if (!slotsByOwner.TryGetValue(node.NodeDefinitionId, out var ownedSlots))
+                continue;
+
+            foreach (var slot in ownedSlots)
             {
                 occurrenceCounts.TryGetValue((node.Id, slot.Id), out var count);
                 if (count < slot.MinimumOccurrences)
