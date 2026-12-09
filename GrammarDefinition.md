@@ -28,6 +28,12 @@ The constructor is internal; consumers normally obtain a definition through `Gra
 
 Unreachable declarations are **allowed**, not build errors: a definition may intentionally include reusable fragments that a particular start symbol does not currently select. This method reports a structural fact; it does not decide whether an application should keep or remove those fragments.
 
+## Generating-derivation analysis
+
+`FindNonGeneratingNonTerminals()` reports each declared nonterminal for which no finite terminal-only derivation can be established. The analysis starts with epsilon productions and productions containing only external terminals, then repeatedly marks a left-hand side as generating when one of its alternatives contains only terminals and already-generating nonterminals. A recursive component without a terminal or epsilon exit remains non-generating. Results are immutable and ordered by first left-hand-side declaration.
+
+This is deliberately independent of reachability: a nonterminal can be unreachable but generating, reachable but non-generating, both, or neither. External protocol references are treated as terminal symbols for this grammar-local analysis; existence and exposure are still checked separately by the host. Findings do not make `Build()` fail and do not establish candidate conformance.
+
 ## UML class card
 
 ```mermaid
