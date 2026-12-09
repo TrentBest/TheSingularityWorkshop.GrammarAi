@@ -182,6 +182,43 @@ public sealed class GrammarDefinitionTests
     }
 
     [Fact]
+    public void Non_generating_nonterminals_are_reported_in_first_declaration_order()
+    {
+        var grammar = new GrammarBuilder(3001, "NonGenerating", 4001)
+            .Rule(5001, 4001, GrammarSymbol.NonTerminal(4002))
+            .Rule(5002, 4002, GrammarSymbol.NonTerminal(4003))
+            .Rule(5003, 4003, GrammarSymbol.NonTerminal(4002))
+            .Rule(5004, 4008)
+            .Rule(5005, 4009, GrammarSymbol.Terminal(new GrammarProtocolReference(1001, 2009)))
+            .Build();
+
+        Assert.Equal(new ulong[] { 4001, 4002, 4003 }, grammar.FindNonGeneratingNonTerminals());
+    }
+
+    [Fact]
+    public void Recursive_nonterminals_are_generating_when_an_alternative_reaches_terminals()
+    {
+        var grammar = new GrammarBuilder(3001, "GeneratingRecursion", 4001)
+            .Rule(5001, 4001, GrammarSymbol.NonTerminal(4002))
+            .Rule(5002, 4002, GrammarSymbol.NonTerminal(4003))
+            .Rule(5003, 4003, GrammarSymbol.NonTerminal(4002))
+            .Rule(5004, 4003, GrammarSymbol.Terminal(new GrammarProtocolReference(1001, 2003)))
+            .Build();
+
+        Assert.Empty(grammar.FindNonGeneratingNonTerminals());
+    }
+
+    [Fact]
+    public void Epsilon_productions_are_generating()
+    {
+        var grammar = new GrammarBuilder(3001, "EpsilonGenerating", 4001)
+            .Rule(5001, 4001)
+            .Build();
+
+        Assert.Empty(grammar.FindNonGeneratingNonTerminals());
+    }
+
+    [Fact]
     public void Epsilon_start_production_has_no_unreachable_nonterminals()
     {
         var grammar = new GrammarBuilder(3001, "Epsilon", 4001)
