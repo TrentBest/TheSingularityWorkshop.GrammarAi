@@ -167,25 +167,52 @@ public sealed class GrammarDefinition
     /// <returns>An immutable list of non-generating nonterminal identities in declaration order.</returns>
     public IReadOnlyList<ulong> FindNonGeneratingNonTerminals()
     {
-        var generating = new HashSet<ulong>();
-        bool changed;
+        // Track reverse dependencies so each production symbol is processed once.
+        // This keeps the fixed-point analysis linear in the declared grammar size.
+        var remainingDependencies = new int[_rules.Count];
+        var dependentRules = new Dictionary<ulong, List<int>>();
+        var readyRules = new Queue<int>();
 
-        do
+        for (var ruleIndex = 0; ruleIndex < _rules.Count; ruleIndex++)
         {
-            changed = false;
-            foreach (var rule in _rules)
+            var rule = _rules[ruleIndex];
+            foreach (var symbol in rule.RightHandSide)
             {
-                if (generating.Contains(rule.LeftHandSide))
+                if (symbol.IsProtocolSymbol)
                     continue;
 
-                var canGenerate = rule.RightHandSide.All(symbol =>
-                    symbol.IsProtocolSymbol || generating.Contains(symbol.Id));
+                remainingDependencies[ruleIndex]++;
+                if (!dependentRules.TryGetValue(symbol.Id, out var dependents))
+                {
+                    dependents = [];
+                    dependentRules.Add(symbol.Id, dependents);
+                }
 
-                if (canGenerate && generating.Add(rule.LeftHandSide))
-                    changed = true;
+                dependents.Add(ruleIndex);
+            }
+
+            // Epsilon and terminal-only productions can generate immediately.
+            if (remainingDependencies[ruleIndex] == 0)
+                readyRules.Enqueue(ruleIndex);
+        }
+
+        var generating = new HashSet<ulong>();
+        while (readyRules.Count > 0)
+        {
+            var rule = _rules[readyRules.Dequeue()];
+            if (!generating.Add(rule.LeftHandSide))
+                continue;
+
+            if (!dependentRules.TryGetValue(rule.LeftHandSide, out var dependents))
+                continue;
+
+            foreach (var dependentRuleIndex in dependents)
+            {
+                remainingDependencies[dependentRuleIndex]--;
+                if (remainingDependencies[dependentRuleIndex] == 0)
+                    readyRules.Enqueue(dependentRuleIndex);
             }
         }
-        while (changed);
 
         var reported = new HashSet<ulong>();
         var nonGenerating = new List<ulong>();
