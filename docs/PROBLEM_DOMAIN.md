@@ -23,6 +23,8 @@ The production model describes:
 
 A production rule describes alternatives and ordered symbol sequences. GrammarAi validates the declared grammar; it does not parse free-form text or prove that a generated response conforms to the grammar.
 
+Production-grammar inspection distinguishes two independent questions. `FindUnreachableNonTerminals()` reports declared nonterminals that cannot be reached from the start symbol. `FindNonGeneratingNonTerminals()` reports nonterminals for which no finite terminal-only derivation can be established from the available productions. The latter uses a cycle-safe fixed-point analysis: epsilon productions and terminal-only alternatives seed productivity, and productivity propagates through productions whose nonterminal references are already productive. A recursive cycle with no terminal/epsilon exit remains non-generating. Both analyses are non-mutating findings, not build failures; a consumer may intentionally retain reusable fragments, and external terminal identity resolution remains host-owned.
+
 ### 2. Typed knowledge map
 
 The typed structural model describes:
