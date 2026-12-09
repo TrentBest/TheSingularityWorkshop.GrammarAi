@@ -50,6 +50,7 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline;text-
 <button class="tab" id="tab-abnf" role="tab" aria-selected="false" aria-controls="panel-abnf" tabindex="-1">ABNF</button>
 <button class="tab" id="tab-domain" role="tab" aria-selected="false" aria-controls="panel-domain" tabindex="-1">Domain resources</button>
 <button class="tab" id="tab-boundaries" role="tab" aria-selected="false" aria-controls="panel-boundaries" tabindex="-1">Proof &amp; boundaries</button>
+<button class="tab" id="tab-analysis" role="tab" aria-selected="false" aria-controls="panel-analysis" tabindex="-1">Grammar diagnostics</button>
 </div>
 <div class="panel active" id="panel-production" role="tabpanel" aria-labelledby="tab-production"><div class="diagram"><div class="node primary"><b>Protocol terminal</b><small>External identity · [protocol:member]</small></div><div class="flow">↓</div><div class="node secondary"><b>Nonterminal</b><small>Grammar-owned structural identity</small></div><div class="flow">↓</div><div class="node"><b>Ordered productions</b><small>Alternatives · sequences · recursion · ε</small></div><div class="flow">↓</div><div class="node primary"><b>Validated grammar definition</b><small>Deterministic · inspectable · immutable</small></div></div><p class="panel-note">Rules describe the legal shape. They do not parse arbitrary text or prove a generated response conforms.</p></div>
 <div class="panel" id="panel-typed" role="tabpanel" aria-labelledby="tab-typed" hidden><div class="diagram"><div class="node primary"><b>Versioned definition</b><small>Node kinds + contextual slots</small></div><div class="flow">↓</div><div class="node secondary"><b>Typed relationships</b><small>Nested node OR external protocol value</small></div><div class="flow">↓</div><div class="node"><b>Cardinality + order</b><small>Required · optional · repeated · bounded</small></div><div class="flow">↓</div><div class="node primary"><b>Proposal codec</b><small>Canonical v2 · legacy v1 read</small></div></div><p class="panel-note">External references resolve through a host-supplied resolver bound to the exact request snapshot. No global vocabulary registry.</p></div>
@@ -69,6 +70,17 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline;text-
 <div class="node primary"><b>FSM_Execution</b><small>Workflow lifecycle · scheduling · state progression · execution</small></div>
 </div>
 <p class="panel-note">Accepted means structurally valid against the selected definition—not semantically true, compiler-valid, safe, authorized, or executable. A rejected shape is diagnostic input, never an action.</p>
+</div>
+<div class="panel" id="panel-analysis" role="tabpanel" aria-labelledby="tab-analysis" hidden>
+<div class="diagram">
+<div class="node primary"><b>Reachability · Can the start symbol get here?</b><small>Start → A → B</small></div>
+<div class="node secondary"><b>Recursive cycle · A → B → A</b><small>A reachable does not mean A can finish</small></div>
+<div class="node"><b>No terminal or ε exit</b><small>Neither A nor B has a finite terminal-only derivation</small></div>
+<div class="node primary"><b>FindNonGeneratingNonTerminals()</b><small>Reports the dead cycle without rejecting the grammar</small></div>
+<div class="node secondary"><b>Add one alternative: B → [protocol:member]</b><small>The terminal exit makes B, A, and Start productive</small></div>
+<div class="node"><b>ε is productive too</b><small>An empty production derives the finite empty sequence</small></div>
+</div>
+<p class="panel-note">Two independent diagnostics: reachability asks whether the start can reach a symbol; productivity asks whether that symbol can derive terminals. This fixed-point analysis is cycle-safe, treats external references as terminals, and does not resolve their existence or exposure.</p>
 </div>
 <div class="metrics"><div class="metric"><b>2</b><span>Structural models</span></div><div class="metric"><b>0</b><span>Execution authority</span></div><div class="metric"><b>∞*</b><span>Composable domains</span></div></div>
 </section>
