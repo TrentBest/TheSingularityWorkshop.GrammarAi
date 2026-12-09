@@ -48,6 +48,7 @@ classDiagram
       +ulong StartSymbol
       +IReadOnlyList~GrammarRule~ Rules
       +FindUnreachableNonTerminals() IReadOnlyList~ulong~
+      +FindNonGeneratingNonTerminals() IReadOnlyList~ulong~
       +Describe() string
       +ToString() string
       -GrammarDefinition(...)
