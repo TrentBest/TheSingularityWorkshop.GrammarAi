@@ -76,6 +76,7 @@ The numbered checklist below is the full audit backlog. A capability appearing i
 - [ ] Validate that start symbol has a production.
 - [ ] Validate that every internal nonterminal reference has a production.
 - [x] Unreachable nonterminals are allowed at build time; `FindUnreachableNonTerminals()` reports them as non-mutating analysis findings in first-declaration order. Consumers decide whether an unused fragment is useful.
+- [x] Non-generating nonterminals are allowed at build time; `FindNonGeneratingNonTerminals()` uses a cycle-safe fixed-point analysis to report symbols with no finite terminal-only derivation, independently of reachability.
 - [ ] Define duplicate rule IDs, duplicate productions, and duplicate alternatives.
 - [ ] Ensure terminal and nonterminal variants cannot be confused or formed into invalid states.
 - [ ] Define how independent protocols may be referenced and how duplicate external references are treated.
