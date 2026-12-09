@@ -29,7 +29,8 @@ classDiagram
       +StartSymbol : ulong
       +Rules : IReadOnlyList~GrammarRule~
       +FindUnreachableNonTerminals() IReadOnlyList~ulong~
-      +FindNonGeneratingNonTerminals() IReadOnlyList~ulong~\n      +Describe() string
+      +FindNonGeneratingNonTerminals() IReadOnlyList~ulong~
+      +Describe() string
       +ToString() string
     }
     class GrammarRule {
