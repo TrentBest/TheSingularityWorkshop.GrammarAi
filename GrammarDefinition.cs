@@ -151,18 +151,15 @@ public sealed class GrammarDefinition
     }
 
     /// <summary>
-    /// Emits a deterministic representation suitable for inclusion in an AI-facing protocol description.
-    /// </summary>
-    /// <returns>A stable text representation of this grammar.</returns>
-    /// <summary>
     /// Finds nonterminals that cannot derive a finite sequence of terminal symbols.
     /// </summary>
     /// <remarks>
     /// A nonterminal is generating when at least one of its productions contains only terminals
     /// and already-generating nonterminals. Empty (epsilon) productions are generating. This
-    /// fixed-point analysis handles direct and mutual recursion without parsing input or deciding
-    /// whether external protocol references exist. Results follow first declaration order and
-    /// do not mutate the grammar.
+    /// cycle-safe worklist analysis handles direct and mutual recursion without parsing input or
+    /// deciding whether external protocol references exist. Each production-symbol occurrence is
+    /// processed a bounded number of times, giving linear time in the declared grammar size.
+    /// Results follow first declaration order and do not mutate the grammar.
     /// </remarks>
     /// <returns>An immutable list of non-generating nonterminal identities in declaration order.</returns>
     public IReadOnlyList<ulong> FindNonGeneratingNonTerminals()
@@ -225,6 +222,10 @@ public sealed class GrammarDefinition
         return Array.AsReadOnly(nonGenerating.ToArray());
     }
 
+    /// <summary>
+    /// Emits a deterministic representation suitable for inclusion in an AI-facing protocol description.
+    /// </summary>
+    /// <returns>A stable text representation of this grammar.</returns>
     public string Describe()
     {
         var builder = new StringBuilder();
