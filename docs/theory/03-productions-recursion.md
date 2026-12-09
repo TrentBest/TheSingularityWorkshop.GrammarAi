@@ -50,6 +50,14 @@ The result is an analysis finding, not a construction error. A grammar may inten
 
 The implementation uses an iterative queue and a visited set. This makes the graph walk cycle-safe for direct and mutual recursion.
 
+## 5. Generating derivations (productivity)
+
+Reachability asks whether the start symbol can lead to a nonterminal. Productivity asks a different question: can at least one alternative for that nonterminal eventually produce only terminals? `GrammarDefinition.FindNonGeneratingNonTerminals()` answers the second question without attempting to parse any input.
+
+The implementation computes a fixed point. Epsilon rules and rules containing only external terminals are productive immediately. A rule becomes productive when every nonterminal on its right-hand side is already productive; its left-hand side is then added to the set. The process stops when a full pass adds nothing. This terminates for mutually recursive cycles, including cycles with no terminal/epsilon exit. The returned findings preserve first declaration order and do not mutate the grammar.
+
+Reachability and productivity are independent dimensions. An unused reusable fragment may be unreachable but productive; a start-reachable cycle with no exit is reachable but non-generating. External terminal references count as terminal symbols here—the host separately resolves their category/member identity and exposure.
+
 ## Evidence in the repository
 
 - Production and epsilon representation: \`GrammarRule.cs\` and \`GrammarDefinition.Describe()\`.
