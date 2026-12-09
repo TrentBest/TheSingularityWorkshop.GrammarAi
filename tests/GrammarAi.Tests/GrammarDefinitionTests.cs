@@ -196,6 +196,19 @@ public sealed class GrammarDefinitionTests
     }
 
     [Fact]
+    public void Productivity_counts_repeated_dependencies_and_terminates_closed_cycles()
+    {
+        var grammar = new GrammarBuilder(3001, "RepeatedProductivityDependencies", 4001)
+            .Rule(5001, 4001, GrammarSymbol.NonTerminal(4002), GrammarSymbol.NonTerminal(4002))
+            .Rule(5002, 4002, GrammarSymbol.Terminal(new GrammarProtocolReference(1001, 2002)))
+            .Rule(5003, 4003, GrammarSymbol.NonTerminal(4004))
+            .Rule(5004, 4004, GrammarSymbol.NonTerminal(4003))
+            .Build();
+
+        Assert.Equal(new ulong[] { 4003, 4004 }, grammar.FindNonGeneratingNonTerminals());
+    }
+
+    [Fact]
     public void Recursive_nonterminals_are_generating_when_an_alternative_reaches_terminals()
     {
         var grammar = new GrammarBuilder(3001, "GeneratingRecursion", 4001)
