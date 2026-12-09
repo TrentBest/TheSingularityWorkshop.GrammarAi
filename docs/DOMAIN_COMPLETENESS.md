@@ -33,7 +33,7 @@ This audit deliberately separates implemented behavior from capabilities that ne
 | Direct and mutual recursion | Representable | Structural construction; no parser consumes it |
 | Structural validation | Implemented | Start symbol, nonterminal references, unique rule IDs, bounded collections |
 | Reachability analysis | Implemented | `FindUnreachableNonTerminals` |
-| Generating-derivation analysis | Implemented | `FindNonGeneratingNonTerminals`; cycle-safe fixed-point analysis distinguishes finite terminal derivability from mere reachability |
+| Generating-derivation analysis | Implemented | `FindNonGeneratingNonTerminals`; cycle-safe reverse-dependency worklist distinguishes finite terminal derivability from mere reachability in linear time over production symbols |
 | External terminal references | Implemented | `GrammarProtocolReference` |
 | Host-supplied external-link discovery | Implemented | `FindUnresolvedProtocolReferences` |
 | Deterministic description | Implemented | `Describe` (diagnostic only; not wire format) |
