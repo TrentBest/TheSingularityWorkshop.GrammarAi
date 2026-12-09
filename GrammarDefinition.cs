@@ -154,6 +154,50 @@ public sealed class GrammarDefinition
     /// Emits a deterministic representation suitable for inclusion in an AI-facing protocol description.
     /// </summary>
     /// <returns>A stable text representation of this grammar.</returns>
+    /// <summary>
+    /// Finds nonterminals that cannot derive a finite sequence of terminal symbols.
+    /// </summary>
+    /// <remarks>
+    /// A nonterminal is generating when at least one of its productions contains only terminals
+    /// and already-generating nonterminals. Empty (epsilon) productions are generating. This
+    /// fixed-point analysis handles direct and mutual recursion without parsing input or deciding
+    /// whether external protocol references exist. Results follow first declaration order and
+    /// do not mutate the grammar.
+    /// </remarks>
+    /// <returns>An immutable list of non-generating nonterminal identities in declaration order.</returns>
+    public IReadOnlyList<ulong> FindNonGeneratingNonTerminals()
+    {
+        var generating = new HashSet<ulong>();
+        bool changed;
+
+        do
+        {
+            changed = false;
+            foreach (var rule in _rules)
+            {
+                if (generating.Contains(rule.LeftHandSide))
+                    continue;
+
+                var canGenerate = rule.RightHandSide.All(symbol =>
+                    symbol.IsProtocolSymbol || generating.Contains(symbol.Id));
+
+                if (canGenerate && generating.Add(rule.LeftHandSide))
+                    changed = true;
+            }
+        }
+        while (changed);
+
+        var reported = new HashSet<ulong>();
+        var nonGenerating = new List<ulong>();
+        foreach (var rule in _rules)
+        {
+            if (!generating.Contains(rule.LeftHandSide) && reported.Add(rule.LeftHandSide))
+                nonGenerating.Add(rule.LeftHandSide);
+        }
+
+        return Array.AsReadOnly(nonGenerating.ToArray());
+    }
+
     public string Describe()
     {
         var builder = new StringBuilder();
