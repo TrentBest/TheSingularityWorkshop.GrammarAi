@@ -51,6 +51,7 @@ The replacement is coordinated in [GrammarAi issue #24](https://github.com/Trent
 Existing provider seams must be reused before new APIs are proposed:
 
 - Visualize's `integrations/RendererAdapter/RendererFrameAdapter.cs` maps Renderer `RenderFrame` output to Visualize `VisualizerFrame` output with explicit resource-ID mapping.
+- The Visualize provenance sidecar now also preserves the opaque Renderer `SourceRevisionId` across that adaptation, alongside source identity and numeric revision. The exact-token regression test passes in Visualize's current `development` CI. This closes provenance loss at that adapter boundary; it does not itself submit the frame to the browser WebGPU backend.
 - Visualize's `VisualizerSceneSnapshot` supplies immutable scene identity/revision and observer-specific frame creation.
 - Visualize's owned browser WebGPU work is under `samples/Starbase01/WebGpuRunner`.
 - Renderer already exposes observer-relative representation and frame contracts.
