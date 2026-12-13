@@ -57,6 +57,11 @@ jobs:
           grep -q 'requestPointerLock' docs/site/index.html
           grep -q 'KeyW' docs/site/index.html
           grep -q 'LEFT CLICK' docs/site/index.html
+          grep -q 'data-move' docs/site/index.html
+          grep -q 'reducedMotion' docs/site/index.html
+          grep -q 'prefers-reduced-motion' docs/site/index.html
+          test -s docs/site/EXPERIENCE.md
+          grep -q 'immersive 3D first-person' docs/site/EXPERIENCE.md
           grep -qi 'production grammar' docs/site/index.html
           grep -qi 'typed knowledge map' docs/site/index.html
           grep -qi 'HTTP field ABNF' docs/site/index.html
