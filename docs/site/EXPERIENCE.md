@@ -8,6 +8,10 @@
 
 The Workshop Pages direction is immersive 3D FPS only. This destination is not a conventional webpage, landing page, dashboard, tabbed explorer, or card catalogue. The visitor enters a navigable spatial environment. A small diegetic HUD, entry/pause overlays, and touch controls exist only to make that environment usable.
 
+## Opening cinematic
+
+The 25-second silent opening is authored as five first-person camera beats: Threshold → Reveal → Demonstration → Identity → Handoff. Captions communicate the essential meaning without audio. Visitors may **Play opening**, **Skip / Explore now** before or during the sequence, and **Replay opening** from the handoff or pause state (also available with the `R` key during exploration). The reduced-motion path uses stationary/cut transitions rather than moving the camera.
+
 ## Visitor objective
 
 Enter the Language Foundry, awaken three structure relays, inspect the spatial projections they reveal, then reach the authority threshold.
@@ -28,6 +32,7 @@ The three relay projections are deterministic local teaching content. They are n
 | Mouse | Look around (pointer lock) |
 | Left click | Activate or inspect the relay under the crosshair |
 | Escape | Pause / release pointer lock |
+| R | Replay the opening cinematic |
 | Touch D-pad | Move on coarse-pointer devices |
 | Touch look buttons | Turn left/right |
 | Touch ACTIVATE | Activate the relay in focus |
