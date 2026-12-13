@@ -65,6 +65,23 @@ jobs:
           ! grep -q 'role="tablist"' docs/site/index.html
           ! grep -q 'STRUCTURAL SYSTEM / MODEL EXPLORER' docs/site/index.html
 
+      - name: Validate the embedded 3D scene module
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+          source = Path("docs/site/index.html").read_text(encoding="utf-8")
+          import_map = re.search(r'<script type="importmap>\\s*(.*?)\\s*</script>', source, re.S)
+          module = re.search(r'<script type="module">\\s*(.*?)\\s*</script>', source, re.S)
+          assert import_map, "Pinned Three.js import map is missing"
+          assert module, "FPS scene module is missing"
+          imports = json.loads(import_map.group(1))
+          assert imports["imports"]["three"].endswith("/three.module.js"), "Three.js module path is not explicit"
+          Path("/tmp/grammarai-pages.mjs").write_text(module.group(1), encoding="utf-8")
+          PY
+          node --check /tmp/grammarai-pages.mjs
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
