@@ -7,7 +7,19 @@
 
 # GrammarAI Release Readiness
 
-## Historical evidence snapshot — 2026-11-20 UTC (before the 2026-11-21 documentation refresh)
+## Current evidence snapshot — 2026-12-13 UTC
+
+This section supersedes the older dated snapshots below for the current repository state. It is an evidence report, not release, publication, deployment, merge, or branch-cleanup approval.
+
+- **Current `development` HEAD:** [`224c854fecc20bb7ef89cf1f7eba662b3832c67f`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/224c854fecc20bb7ef89cf1f7eba662b3832c67f).
+- **Verified package/source candidate:** [`7c283760da74fcbc415ff0a66e23baaccf64ad3f`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/7c283760da74fcbc415ff0a66e23baaccf64ad3f). [Package GrammarAI run #679](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49024905551) passed Release build, **162/162 tests**, coverage, pack, packaged-documentation checks, clean-consumer installation, and artifact upload. NuGet publication was skipped. The two commits from that candidate to current HEAD change only `assets/sith-policy.json`; therefore the implementation, tests, examples, and package inputs remain those verified by #679. Do not describe the current HEAD itself as a new exact-SHA package run.
+- **Pages source/artifact:** [`7f02911331d3f31889f3535a2cc384a7363670db`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/7f02911331d3f31889f3535a2cc384a7363670db). [Pages run #16](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/48948241722) passed build/tests, static entry-point validation, and artifact upload. `docs/site/index.html` is unchanged at current HEAD, so this artifact evidence still applies to the portal source. The deployment job was skipped; there is no claim of a public deployment or browser acceptance.
+- **Current branch inventory:** `development`, `master`, and `chore/rename-execution-adoption-doc`. Sith Policy fails closed on the extra branch and its redundant draft PR #21. The rename documentation has already been ported to development; branch/PR disposition remains owner-controlled. No branch was deleted and no PR was closed.
+- **Remaining integration proof:** the QuickStart host registry/catalog snapshot is illustrative. A real consumer must obtain ProtocolAi identities from its actual selected catalog/capability snapshot, construct and serialize a GrammarAi proposal, and prove unknown, unexposed, stale-snapshot, and wrong-category references fail closed. GrammarAi must not add a ProtocolAi runtime dependency to simulate that proof.
+- **StoryBuilder handoff:** the Structure Engine / Language Foundry remains a static teaching destination. StoryBuilder owns its visitor register, route, and canon. Keep readiness `partial` and `canonicalRoute: null` until its exact checks, browser acceptance, and owner-authorized deployment are complete. StoryBuilder's current fixed manifest importer and workspace validator do not justify a direct GrammarAi dependency.
+- **Publication/governance:** no NuGet publication, Pages deployment, merge, branch deletion, or `master` write occurred. Explicit owner authorization remains required.
+
+## Historical evidence snapshot — 2026-11-20 UTC (superseded by the current snapshot above)
 
 - `development` HEAD at that snapshot: [`848aed468300df89d57b1b6a248fc3a1995a9d6e`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/848aed468300df89d57b1b6a248fc3a1995a9d6e).
 - Permanent branch inventory: exactly `master` and `development`; no feature branches.
