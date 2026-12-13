@@ -65,7 +65,12 @@ jobs:
           grep -q 'data-move' docs/site/index.html
           grep -q 'reducedMotion' docs/site/index.html
           grep -q 'prefers-reduced-motion' docs/site/index.html
+          grep -q 'accessible-guide' docs/site/index.html
+          grep -q 'Accessible companion route' docs/site/index.html
+          grep -q 'data-guide-station' docs/site/index.html
+          grep -q 'F1' docs/site/index.html
           test -s docs/site/EXPERIENCE.md
+          grep -q 'accessible companion route' docs/site/EXPERIENCE.md
           grep -q 'immersive 3D first-person' docs/site/EXPERIENCE.md
           grep -qi 'production grammar' docs/site/index.html
           grep -qi 'typed knowledge map' docs/site/index.html
