@@ -7,7 +7,19 @@
 
 # GrammarAi — Release Review Brief
 
-> Phone-first review | Snapshot: 2026-11-20 UTC
+> Phone-first review | Historical baseline: 2026-11-20 UTC
+
+## Current evidence — 2026-12-13 UTC
+
+- Current `development` HEAD: [`224c854fecc20bb7ef89cf1f7eba662b3832c67f`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/224c854fecc20bb7ef89cf1f7eba662b3832c67f).
+- Package candidate [`7c283760da74fcbc415ff0a66e23baaccf64ad3f`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/7c283760da74fcbc415ff0a66e23baaccf64ad3f) passed [Package GrammarAI #679](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49024905551): 162/162 tests, Release build, coverage, pack, packaged docs, clean-consumer install, and artifact upload. The two later commits only refresh `assets/sith-policy.json`; this is inherited package evidence, not a new exact-HEAD run. NuGet publication was skipped.
+- [Pages run #16](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/48948241722) validated and uploaded the portal artifact at source `7f02911331d3f31889f3535a2cc384a7363670db`. The site entry point is unchanged at current HEAD; deployment was skipped and browser acceptance remains outstanding.
+- The current branch inventory is `development`, `master`, and `chore/rename-execution-adoption-doc`. Sith Policy fails closed on the extra branch/draft PR #21; cleanup is owner-controlled.
+- The implemented domain now includes production grammars, typed/versioned structural maps, deterministic wire-v2 proposal serialization with bounded legacy-v1 reads, host-snapshot external-reference resolution, observer condition/gate-intent structures, and bounded C# / ABNF / JSON / URI / HTTP / XML / SQL resources. These are structural models, not a compiler, model client, evidence evaluator, workflow engine, or executor.
+- The remaining end-to-end proof is consumer-owned: use real ProtocolAi catalog identities and the exact selected snapshot to prove unknown, unexposed, stale, and wrong-category references fail closed. The QuickStart registry is illustrative.
+- StoryBuilder retains ownership of the visitor register and public route. Keep the Structure Engine destination partial with no canonical route until browser acceptance and governed deployment are complete.
+
+**Current recommendation:** remain pre-release. No NuGet publication, Pages deployment, merge, branch deletion, or `master` write has occurred. The historical 2026-11-20 assessment below is retained for context, not current status.
 
 ## The decision in one minute
 
