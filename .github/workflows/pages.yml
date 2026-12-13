@@ -71,6 +71,8 @@ jobs:
           grep -q 'Accessible companion route' docs/site/index.html
           grep -q 'data-guide-station' docs/site/index.html
           grep -q 'F1' docs/site/index.html
+          grep -q 'experience-evidence.json' docs/site/index.html
+          grep -q 'EVIDENCE HATCH' docs/site/index.html
           test -s docs/site/EXPERIENCE.md
           grep -q 'accessible companion route' docs/site/EXPERIENCE.md
           grep -q 'immersive 3D first-person' docs/site/EXPERIENCE.md
@@ -98,6 +100,45 @@ jobs:
           Path("/tmp/grammarai-pages.mjs").write_text(module.group(1), encoding="utf-8")
           PY
           node --check /tmp/grammarai-pages.mjs
+
+      - name: Write exact Pages provenance manifest
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+          GITHUB_WORKFLOW: ${{ github.workflow }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          repository = os.environ["GITHUB_REPOSITORY"]
+          run_id = os.environ["GITHUB_RUN_ID"]
+          payload = {
+              "repository": repository,
+              "sourceSha": os.environ["GITHUB_SHA"],
+              "sourceShort": os.environ["GITHUB_SHA"][:12],
+              "branch": os.environ["GITHUB_REF_NAME"],
+              "workflow": os.environ["GITHUB_WORKFLOW"],
+              "workflowRunId": run_id,
+              "workflowRunUrl": f'{os.environ["GITHUB_SERVER_URL"]}/{repository}/actions/runs/{run_id}',
+              "artifactName": "github-pages",
+              "artifactPath": "docs/site",
+              "deployment": "not-deployed-by-artifact-build",
+              "browserAcceptance": "not-established-by-artifact-build",
+              "generatedAt": datetime.now(timezone.utc).isoformat(),
+          }
+          path = Path("docs/site/experience-evidence.json")
+          path.write_text(json.dumps(payload, indent=2) + "\\n", encoding="utf-8")
+          verified = json.loads(path.read_text(encoding="utf-8"))
+          assert verified["sourceSha"] == os.environ["GITHUB_SHA"]
+          assert verified["workflowRunId"] == run_id
+          assert verified["branch"] == "development"
+          print(f'Pages evidence manifest ready for {verified["sourceShort"]} / run {run_id}')
+          PY
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
