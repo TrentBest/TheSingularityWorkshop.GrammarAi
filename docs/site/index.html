@@ -61,7 +61,7 @@ const fault=document.querySelector('#fault');
 try{
 const THREE=await import('three');
 const root=document.querySelector('#world');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x050913);scene.fog=new THREE.FogExp2(0x07111f,.026);
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;const scene=new THREE.Scene();scene.background=new THREE.Color(0x050913);scene.fog=new THREE.FogExp2(0x07111f,.026);
 const camera=new THREE.PerspectiveCamera(76,innerWidth/innerHeight,.08,120);camera.position.set(0,1.68,10);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;root.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0x9bcfff,0x111326,1.45));
@@ -134,8 +134,8 @@ function setMove(k,on){if(on)state.keys.add(k);else state.keys.delete(k)}
 document.querySelectorAll('[data-move]').forEach(b=>{const map={forward:'KeyW',back:'KeyS',left:'KeyA',right:'KeyD'};b.addEventListener('pointerdown',e=>{e.preventDefault();setMove(map[b.dataset.move],true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>setMove(map[b.dataset.move],false)))});
 document.querySelector('#interact').addEventListener('click',interact);document.querySelector('#turn-left').addEventListener('click',()=>camera.rotation.y+=.18);document.querySelector('#turn-right').addEventListener('click',()=>camera.rotation.y-=.18);
 let last=performance.now();const clock=new THREE.Clock();function tick(now){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.04),t=now*.001;
- relayMeshes.forEach((m,i)=>{m.crystal.rotation.y+=dt*(.42+i*.12);m.crystal.rotation.x=Math.sin(t*.7+i)*.12;m.halo?.rotation&&(m.halo.rotation.z+=dt*.18);m.halo.material.opacity=m.activated?.9:.45+.18*Math.sin(t*2+i)});
- gateRings.forEach((r,i)=>{r.rotation.z=t*(i%2?-.16:.16);r.scale.setScalar(1+.025*Math.sin(t*1.3+i))});
+ relayMeshes.forEach((m,i)=>{if(!reducedMotion){m.crystal.rotation.y+=dt*(.42+i*.12);m.crystal.rotation.x=Math.sin(t*.7+i)*.12;m.halo.rotation.z+=dt*.18;m.halo.material.opacity=m.activated?.9:.45+.18*Math.sin(t*2+i)}});
+ if(!reducedMotion)gateRings.forEach((r,i)=>{r.rotation.z=t*(i%2?-.16:.16);r.scale.setScalar(1+.025*Math.sin(t*1.3+i))});
  if(state.active){const forward=(state.keys.has('KeyW')||state.keys.has('ArrowUp')?1:0)-(state.keys.has('KeyS')||state.keys.has('ArrowDown')?1:0),side=(state.keys.has('KeyD')||state.keys.has('ArrowRight')?1:0)-(state.keys.has('KeyA')||state.keys.has('ArrowLeft')?1:0);const dir=new THREE.Vector3(side,0,-forward);if(dir.lengthSq()){dir.normalize().applyAxisAngle(new THREE.Vector3(0,1,0),camera.rotation.y);const next=camera.position.clone().addScaledVector(dir,dt*5.2);next.x=THREE.MathUtils.clamp(next.x,-11.8,11.8);next.z=THREE.MathUtils.clamp(next.z,-15.2,13.5);camera.position.x=next.x;camera.position.z=next.z}
  ray.setFromCamera(new THREE.Vector2(0,0),camera);const hits=ray.intersectObjects(interactables,false);state.target=hits.length?hits[0].object:null;prompt.textContent=state.target?'LEFT-CLICK TO ACTIVATE / INSPECT':'EXPLORE THE CHAMBER · FIND THE THREE RELAYS';
  if(state.completed===3&&camera.position.z<-12){prompt.textContent='LEFT-CLICK TO CROSS THE AUTHORITY THRESHOLD'}
