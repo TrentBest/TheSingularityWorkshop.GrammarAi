@@ -76,6 +76,8 @@ jobs:
           grep -q 'userData.evidence' docs/site/index.html
           grep -q 'LEFT-CLICK / E TO OPEN EVIDENCE HATCH' docs/site/index.html
           grep -q 'Open exact Pages run' docs/site/index.html
+          grep -q 'evidence-manifest-link' docs/site/index.html
+          grep -q "button, a\\[href\\]" docs/site/index.html
           test -s docs/site/EXPERIENCE.md
           grep -q 'accessible companion route' docs/site/EXPERIENCE.md
           grep -q 'immersive 3D first-person' docs/site/EXPERIENCE.md
