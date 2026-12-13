@@ -132,7 +132,7 @@ jobs:
               "generatedAt": datetime.now(timezone.utc).isoformat(),
           }
           path = Path("docs/site/experience-evidence.json")
-          path.write_text(json.dumps(payload, indent=2) + "\\n", encoding="utf-8")
+          path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
           verified = json.loads(path.read_text(encoding="utf-8"))
           assert verified["sourceSha"] == os.environ["GITHUB_SHA"]
           assert verified["workflowRunId"] == run_id
