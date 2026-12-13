@@ -18,7 +18,7 @@ Status discipline: checked means verified in source/tests or by reproducible com
 
 ## Current implementation checkpoint — 2026-12-13 (FPS direction)
 
-The current `development` HEAD is `478f7c06f814f004185f70501fdc725bce3ea146`, a generated Sith evidence-only refresh whose only changed path is `assets/sith-policy.json`. The exact validated Pages source/workflow is `d467534983250124bb771272823ecbb17be204a2`; the spatial evidence-hatch implementation is `b50e622780a7048fb49ea29616eb31f46f881b59`, and the experience/accessibility contract is `24c2368b2ce124adfecfd3c0025417a92ca6adfe`.
+The current `development` HEAD is `d1e3a98c8d37b1af77409ea7772548008f35de0a`, a generated Sith evidence-only refresh whose only changed path is `assets/sith-policy.json`. The exact validated Pages source/workflow is `d467534983250124bb771272823ecbb17be204a2`; the spatial evidence-hatch implementation is `b50e622780a7048fb49ea29616eb31f46f881b59`, and the experience/accessibility contract is `24c2368b2ce124adfecfd3c0025417a92ca6adfe`.
 
 **Package and source contract**
 - The source candidate is `0.1.0-alpha.3` targeting `net10.0`; the published `0.1.0-alpha.2` package is the older .NET 8 baseline. Package publication remains unauthorized.
