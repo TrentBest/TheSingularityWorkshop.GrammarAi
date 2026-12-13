@@ -22,6 +22,8 @@ GrammarAi has two structural representations: an integer-backed production gramm
 | Review repository-by-repository adoption decisions and coordination status | [Ecosystem adoption audit](docs/ECOSYSTEM_ADOPTION_AUDIT.md) |
 | Read tailored integration proposals for specific consumers | [Consumer adoption guides](docs/ecosystem-adoption/README.md) |
 | Review implemented capabilities and remaining domain gaps | [Domain completeness audit](docs/DOMAIN_COMPLETENESS.md) |
+| Review the current implementation, verification evidence, and outstanding work | [Implementation and documentation roadmap](docs/IMPLEMENTATION_ROADMAP.md) |
+| Review the Language Foundry Pages experience, provider boundaries, and acceptance gates | [Language Foundry experience contract](docs/site/EXPERIENCE.md) |
 | Understand the RFC 5234 / RFC 7405 ABNF model and its validation boundary | [ABNF representation](docs/ABNF_REPRESENTATION_BOUNDARY.md) |
 | Understand host/LLM exchange ownership | [AI Exchange design note](docs/AI_EXCHANGE.md) |
 | Define and inspect a production grammar | [Examples](docs/EXAMPLES.md) |
