@@ -48,15 +48,22 @@ jobs:
       - name: Test solution
         run: dotnet test TheSingularityWorkshop.GrammarAi.slnx --configuration Release --no-build --verbosity normal
 
-      - name: Verify static Pages entry point
+      - name: Verify immersive 3D FPS Pages entry point
         run: |
           test -s docs/site/index.html
-          grep -q 'Production grammar' docs/site/index.html
-          grep -q 'Typed knowledge map' docs/site/index.html
-          grep -q 'HTTP field ABNF' docs/site/index.html
-          grep -q 'SQL SELECT core' docs/site/index.html
-          grep -q 'Proof &amp; boundaries' docs/site/index.html
-          grep -q 'FSM_Execution' docs/site/index.html
+          grep -q 'THE LANGUAGE' docs/site/index.html
+          grep -q 'three.module.js' docs/site/index.html
+          grep -q 'PerspectiveCamera' docs/site/index.html
+          grep -q 'requestPointerLock' docs/site/index.html
+          grep -q 'KeyW' docs/site/index.html
+          grep -q 'LEFT CLICK' docs/site/index.html
+          grep -qi 'production grammar' docs/site/index.html
+          grep -qi 'typed knowledge map' docs/site/index.html
+          grep -qi 'HTTP field ABNF' docs/site/index.html
+          grep -qi 'SQL SELECT core' docs/site/index.html
+          grep -q 'FSM_Execution owns workflow execution' docs/site/index.html
+          ! grep -q 'role="tablist"' docs/site/index.html
+          ! grep -q 'STRUCTURAL SYSTEM / MODEL EXPLORER' docs/site/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
