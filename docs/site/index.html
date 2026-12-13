@@ -108,7 +108,7 @@ for(const r of relays){
  const halo=new THREE.Mesh(new THREE.TorusGeometry(1.2,.035,10,64),new THREE.MeshBasicMaterial({color:r.color,transparent:true,opacity:.55}));halo.position.y=3.05;g.add(halo);
  const light=new THREE.PointLight(r.color,8,8,2);light.position.y=3;g.add(light);
  const plaque=hologram(r.title,r.lines,r.x,5.25,r.z-.25,r.hex);plaque.visible=false;holograms.push(plaque);
- const target=new THREE.Mesh(new THREE.SphereGeometry(1.55,12,12),new THREE.MeshBasicMaterial({visible:false}));target.position.set(r.x,2.4,r.z);target.userData.relay=r.id;scene.add(target);interactables.push(target);relayMeshes.push({g,crystal,halo,ringMesh,light,target,activated:false});
+ const target=new THREE.Mesh(new THREE.SphereGeometry(1.55,12,12),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}));target.position.set(r.x,2.4,r.z);target.userData.relay=r.id;scene.add(target);interactables.push(target);relayMeshes.push({g,crystal,halo,ringMesh,light,target,activated:false});
 }
 hologram('STRUCTURE IS NOT AUTHORITY',['A valid shape does not grant permission.','ProtocolAi owns vocabulary identity.','CommandAi describes bounded proposals; HeadlessAi owns model endpoint I/O.', 'FSM_Execution owns workflow execution; the host owns trust and authorization.'],0,5.4,-12,'#f4d28d').visible=true;
 // side galleries: accepted vs rejected examples as fixed holographic projections.
