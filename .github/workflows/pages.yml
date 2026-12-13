@@ -72,8 +72,8 @@ jobs:
           import re
           from pathlib import Path
           source = Path("docs/site/index.html").read_text(encoding="utf-8")
-          import_map = re.search(r'<script type="importmap>\\s*(.*?)\\s*</script>', source, re.S)
-          module = re.search(r'<script type="module">\\s*(.*?)\\s*</script>', source, re.S)
+          import_map = re.search(r'<script type="importmap">\s*(.*?)\s*</script>', source, re.S)
+          module = re.search(r'<script type="module">\s*(.*?)\s*</script>', source, re.S)
           assert import_map, "Pinned Three.js import map is missing"
           assert module, "FPS scene module is missing"
           imports = json.loads(import_map.group(1))
