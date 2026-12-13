@@ -2,96 +2,149 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d18">
-<meta name="description" content="GrammarAi: integer-backed production grammars, typed knowledge maps, ABNF structures, and explicit ownership boundaries.">
-<title>GrammarAi // The Structure Engine</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050913">
+<meta name="description" content="Enter the GrammarAi Language Foundry: an immersive first-person structural grammar exhibit.">
+<title>Language Foundry // GrammarAi</title>
 <style>
-:root{color-scheme:dark;--void:#090d18;--glass:rgba(18,27,46,.82);--edge:rgba(142,174,218,.2);--ink:#edf5ff;--muted:#9aacc5;--cyan:#79e7f2;--violet:#b9a2ff;--amber:#f3d18c;--green:#a5e8c2}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--void);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,sans-serif}
-body{background:radial-gradient(ellipse at 76% 18%,rgba(91,74,151,.27),transparent 38%),radial-gradient(ellipse at 12% 84%,rgba(31,137,157,.16),transparent 42%),linear-gradient(135deg,#090d18,#111a2a 62%,#0b1220)}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:linear-gradient(rgba(140,170,210,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,210,.12) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
-a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
-.shell{position:relative;z-index:1;width:min(1440px,100%);height:100%;margin:auto;padding:clamp(14px,2.2vw,30px);display:grid;grid-template-rows:auto 1fr auto;gap:clamp(12px,2vh,24px)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--edge);padding-bottom:14px}.brand{display:flex;align-items:center;gap:12px;font-size:.76rem;letter-spacing:.2em;font-weight:850}.sigil{width:34px;height:34px;border:1px solid rgba(121,231,242,.65);border-radius:11px;display:grid;place-items:center;color:var(--cyan);box-shadow:0 0 24px rgba(121,231,242,.14);font-size:1.15rem}.brand span{color:var(--cyan)}.links{display:flex;gap:clamp(10px,2vw,26px);font-size:.8rem;color:var(--muted)}
-.main{min-height:0;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(360px,.98fr);gap:clamp(18px,3vw,46px);align-items:center}
-.copy{max-width:680px;animation:rise .8s both}.eyebrow{color:var(--amber);font-size:.7rem;font-weight:850;letter-spacing:.22em;text-transform:uppercase}.copy h1{font-size:clamp(2.8rem,6vw,6.2rem);line-height:.91;letter-spacing:-.075em;margin:.24em 0 .3em;font-weight:850}.copy h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 38px rgba(121,231,242,.16)}.intro{font-size:clamp(1rem,1.35vw,1.22rem);color:var(--muted);max-width:58ch;margin:0 0 24px}.thesis{border-left:2px solid var(--violet);padding:10px 16px;color:#d8d4f3;background:linear-gradient(90deg,rgba(185,162,255,.1),transparent);font-size:.92rem;max-width:58ch}
-.console{border:1px solid var(--edge);background:linear-gradient(145deg,rgba(22,33,55,.9),rgba(12,19,33,.91));border-radius:24px;padding:clamp(16px,2vw,26px);box-shadow:0 24px 90px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.04);min-height:0;animation:rise .9s .12s both}
-.console-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.console-head strong{font-size:.72rem;letter-spacing:.18em}.live{font-size:.65rem;color:var(--green);letter-spacing:.14em}.live:before{content:"";display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;margin:0 8px 1px 0;box-shadow:0 0 12px var(--green)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.tab{border:1px solid var(--edge);background:rgba(255,255,255,.025);color:var(--muted);border-radius:999px;padding:7px 11px;font:inherit;font-size:.72rem;cursor:pointer;transition:.2s}.tab[aria-selected=true]{color:var(--void);background:var(--cyan);border-color:var(--cyan);font-weight:800}.tab:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-.diagram{display:grid;gap:8px}.node{position:relative;border:1px solid var(--edge);border-radius:13px;background:rgba(255,255,255,.035);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;animation:glow 4s ease-in-out infinite}.node b{font-size:.85rem}.node small{color:var(--muted);font-size:.7rem;text-align:right}.node.primary{border-color:rgba(121,231,242,.55);background:rgba(121,231,242,.07)}.node.secondary{border-color:rgba(185,162,255,.45)}.flow{height:12px;display:grid;place-items:center;color:var(--violet);font-size:.85rem;line-height:1}
-.panel{display:none}.panel.active{display:block;animation:fade .35s both}.panel-note{margin:14px 0 0;color:var(--muted);font-size:.78rem;min-height:2.5em}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.metric{border-top:1px solid var(--edge);padding-top:10px}.metric b{display:block;font-size:1.1rem;color:var(--cyan)}.metric span{font-size:.65rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--edge);padding-top:12px;color:var(--muted);font-size:.7rem}.bottom nav{display:flex;gap:18px;flex-wrap:wrap}.bottom strong{color:var(--ink);font-weight:650}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@keyframes glow{0%,100%{box-shadow:0 0 0 rgba(121,231,242,0)}50%{box-shadow:0 0 18px rgba(121,231,242,.055)}} 
-@media(max-width:850px){html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}.shell{height:auto;min-height:100svh;padding:14px;gap:12px;grid-template-rows:auto 1fr auto}.main{grid-template-columns:1fr;grid-template-rows:auto auto;gap:14px;align-content:start}.copy h1{font-size:clamp(2.6rem,9vw,4.5rem)}.intro{margin-bottom:12px}.thesis{display:none}.console{padding:15px;min-height:390px}.metrics{margin-top:12px}.links{display:none}.bottom{font-size:.64rem}.bottom nav{gap:10px}}
-@media(max-height:700px) and (min-width:851px){.copy h1{font-size:clamp(2.5rem,5vw,4.7rem)}.intro{margin-bottom:14px}.console{padding:16px}.node{padding:7px 11px}.metrics{margin-top:10px}}
-@media(max-width:430px){.brand{font-size:.65rem}.sigil{width:29px;height:29px}.node{align-items:flex-start;flex-direction:column;gap:2px}.node small{text-align:left}.bottom{align-items:flex-start;flex-direction:column;gap:6px}}
-.arrival{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 38%,rgba(91,74,151,.32),transparent 48%),linear-gradient(145deg,#080d18,#101a2b 68%,#090f1b);transition:opacity .55s,visibility .55s}.arrival[hidden]{display:none}.arrival-card{width:min(760px,100%);border:1px solid rgba(121,231,242,.3);border-radius:26px;padding:clamp(24px,5vw,54px);background:rgba(12,20,35,.88);box-shadow:0 30px 120px rgba(0,0,0,.48)}.arrival-kicker{color:var(--amber);font-size:.68rem;font-weight:850;letter-spacing:.24em;text-transform:uppercase}.arrival h2{font-size:clamp(2.2rem,6vw,4.6rem);line-height:.96;letter-spacing:-.065em;margin:14px 0}.arrival h2 em{color:var(--cyan);font-style:normal}.arrival-copy{max-width:58ch;color:var(--muted);font-size:1.04rem}.arrival-steps{display:flex;gap:7px;margin:28px 0 18px}.arrival-step{height:3px;flex:1;background:rgba(142,174,218,.2);border-radius:9px}.arrival-step[aria-current=step]{background:var(--cyan);box-shadow:0 0 14px rgba(121,231,242,.45)}.arrival-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px}.arrival-controls button{border:1px solid rgba(121,231,242,.45);border-radius:999px;background:rgba(121,231,242,.1);color:var(--ink);padding:11px 17px;font:inherit;font-weight:750;cursor:pointer}.arrival-controls button.primary{background:var(--cyan);color:var(--void)}.arrival-controls button:focus-visible{outline:2px solid var(--amber);outline-offset:4px}.arrival-controls .quiet{background:transparent;border-color:var(--edge);color:var(--muted)}.jazz{color:var(--amber)!important;font-weight:850;letter-spacing:.12em}.shell[aria-hidden=true]{visibility:hidden}@media(prefers-reduced-motion:reduce){.arrival{transition:none}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+:root{color-scheme:dark;--cyan:#7ef4f1;--violet:#c0a2ff;--amber:#f4d28d;--ink:#edf7ff;--muted:#9fb2c8;--glass:rgba(4,12,25,.78)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050913;color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,sans-serif}canvas{display:block;width:100%;height:100%;outline:0}
+#world{position:fixed;inset:0}
+#hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .6s}
+#hud.active{opacity:1}
+.brand{position:absolute;top:22px;left:26px;color:#d8eaff;font-size:11px;font-weight:850;letter-spacing:.22em;text-shadow:0 2px 14px #000}
+.brand span{color:var(--cyan)}
+.mission{position:absolute;top:20px;right:24px;width:min(300px,38vw);padding:13px 16px;border:1px solid rgba(126,244,241,.25);background:var(--glass);backdrop-filter:blur(12px);clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.mission small{display:block;color:var(--amber);font-size:9px;font-weight:850;letter-spacing:.2em;margin-bottom:6px}.mission strong{font-size:13px}.objectives{display:flex;gap:7px;margin-top:10px}.objective{height:3px;flex:1;background:rgba(255,255,255,.14)}.objective.done{background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.crosshair{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);opacity:.85}.crosshair:before,.crosshair:after{content:"";position:absolute;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}.crosshair:before{width:1px;height:18px;left:8px}.crosshair:after{height:1px;width:18px;top:8px}
+.prompt{position:absolute;left:50%;top:calc(50% + 30px);transform:translateX(-50%);padding:7px 12px;background:rgba(4,12,25,.7);border:1px solid rgba(126,244,241,.25);color:#e9ffff;font-size:11px;letter-spacing:.1em;white-space:nowrap;text-shadow:0 1px 8px #000}
+.toast{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);max-width:min(650px,88vw);padding:12px 18px;background:rgba(4,12,25,.8);border-left:2px solid var(--cyan);color:#d9edff;text-align:center;font-size:12px;opacity:0;transition:opacity .25s}.toast.show{opacity:1}
+.readout{position:absolute;left:26px;bottom:22px;color:#b3c6dc;font-size:10px;letter-spacing:.12em;text-shadow:0 2px 8px #000}.readout b{color:var(--cyan)}
+#entry,#pause,#ending,#fault{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 42%,rgba(32,95,126,.24),transparent 55%),linear-gradient(145deg,rgba(3,8,18,.96),rgba(6,13,29,.94))}
+#entry[hidden],#pause[hidden],#ending[hidden],#fault[hidden]{display:none}
+.frame{width:min(720px,94vw);padding:clamp(24px,5vw,54px);border:1px solid rgba(126,244,241,.35);background:linear-gradient(145deg,rgba(10,24,43,.94),rgba(5,12,25,.96));box-shadow:0 25px 120px #000b;position:relative}
+.frame:before,.frame:after{content:"";position:absolute;width:48px;height:2px;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}.frame:before{top:-1px;left:22px}.frame:after{bottom:-1px;right:22px}
+.kicker{color:var(--amber);font-size:10px;font-weight:850;letter-spacing:.24em;text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,76px);line-height:.92;letter-spacing:-.075em;margin:16px 0 18px}h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 32px #7ef4f133}
+.copy{max-width:58ch;color:var(--muted);font-size:15px}
+.controls{display:flex;gap:18px;flex-wrap:wrap;margin:24px 0 28px;color:#c7d9ec;font-size:11px}.controls b{color:var(--cyan)}
+button{border:1px solid rgba(126,244,241,.5);background:var(--cyan);color:#06111d;padding:13px 20px;font:inherit;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}button:hover{box-shadow:0 0 24px #7ef4f155}button:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.secondary{background:transparent;color:#d7e9fa;border-color:rgba(255,255,255,.22)}
+.note{color:#8297ae;font-size:10px;margin-top:18px;letter-spacing:.08em}
+#mobile{position:fixed;inset:auto 18px 18px 18px;display:none;justify-content:space-between;align-items:end;pointer-events:none}
+.pad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px);gap:5px;pointer-events:auto}.pad button,.look button{padding:0;background:#07172aab;color:var(--cyan);border:1px solid #7ef4f166;font-size:17px;letter-spacing:0;touch-action:none}
+.pad button:nth-child(1){grid-column:2}.pad button:nth-child(2){grid-column:1;grid-row:2}.pad button:nth-child(3){grid-column:2;grid-row:2}.pad button:nth-child(4){grid-column:3;grid-row:2}
+.look{display:flex;gap:8px;pointer-events:auto}.look button{width:52px;height:52px;font-size:10px}
+@media(pointer:coarse){#mobile{display:flex}.readout{bottom:88px}.mission{width:min(240px,55vw);right:12px;top:12px}.brand{top:14px;left:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<section class="arrival" id="arrival" aria-label="GrammarAi introduction">
-<div class="arrival-card">
-<p class="arrival-kicker">The Singularity Workshop · A five-beat arrival</p>
-<h2 id="arrival-title">Meaning has an address.<br><em>Structure gives it form.</em></h2>
-<p class="arrival-copy" id="arrival-copy" aria-live="polite">Before a system can act, its language must have a shape. Step inside the layer that makes relationships explicit—and leaves authority where it belongs.</p>
-<div class="arrival-steps" aria-label="Arrival progress"><span class="arrival-step" aria-current="step"></span><span class="arrival-step"></span><span class="arrival-step"></span><span class="arrival-step"></span><span class="arrival-step"></span></div>
-<div class="arrival-controls"><button class="primary" id="arrival-begin" type="button">Begin arrival</button><button class="quiet" id="arrival-skip" type="button">Skip to instrument</button></div>
-<p class="arrival-kicker" style="margin-top:24px">Silent by design · Keyboard accessible · Reduced-motion aware</p>
-</div></section>
-<div class="shell" id="instrument" aria-hidden="true">
-<header class="top"><div class="brand"><div class="sigil" aria-hidden="true">∴</div><div>THE SINGULARITY WORKSHOP <span>// GRAMMARAI</span></div></div><nav class="links" aria-label="Primary"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi">Source</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/tree/development/docs">Documentation</a><a href="https://github.com/TrentBest/StoryBuilder">StoryBuilder</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions">Evidence &amp; builds</a></nav></header>
-<main class="main">
-<section class="copy"><p class="eyebrow">The structure engine · Integer-first · Provider-neutral</p><h1>Give identity<br><em>a grammar.</em></h1><p class="intro">GrammarAi defines how application-owned identities may connect. It turns vocabulary into explicit structure—without taking ownership of meaning, context, or execution.</p><div class="thesis"><strong>ProtocolAi gives meaning an address.</strong><br>GrammarAi gives those addresses a language.<br>The host decides what happens next.</div></section>
-<section class="console" aria-label="Explore GrammarAi structural models"><div class="console-head"><strong>STRUCTURAL SYSTEM / MODEL EXPLORER</strong><span class="live">INTERACTIVE · LOCAL</span></div>
-<div class="tabs" role="tablist" aria-label="Structural models">
-<button class="tab" id="tab-production" role="tab" aria-selected="true" aria-controls="panel-production">Production grammar</button>
-<button class="tab" id="tab-typed" role="tab" aria-selected="false" aria-controls="panel-typed" tabindex="-1">Typed knowledge map</button>
-<button class="tab" id="tab-abnf" role="tab" aria-selected="false" aria-controls="panel-abnf" tabindex="-1">ABNF</button>
-<button class="tab" id="tab-domain" role="tab" aria-selected="false" aria-controls="panel-domain" tabindex="-1">Domain resources</button>
-<button class="tab" id="tab-boundaries" role="tab" aria-selected="false" aria-controls="panel-boundaries" tabindex="-1">Proof &amp; boundaries</button>
-<button class="tab" id="tab-analysis" role="tab" aria-selected="false" aria-controls="panel-analysis" tabindex="-1">Grammar diagnostics</button>
+<div id="world" aria-label="Three-dimensional first-person Language Foundry"></div>
+<div id="hud">
+  <div class="brand">THE SINGULARITY WORKSHOP <span>// GRAMMARAI</span></div>
+  <div class="mission"><small>FIELD DIRECTIVE 01 / LANGUAGE FOUNDRY</small><strong id="mission-title">Awaken the three structure relays</strong><div class="objectives"><i class="objective"></i><i class="objective"></i><i class="objective"></i></div></div>
+  <div class="crosshair"></div><div class="prompt" id="prompt">LOOK AT A RELAY · LEFT-CLICK TO INSPECT</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="readout">MOVE <b>W A S D</b> · LOOK <b>MOUSE</b> · INTERACT <b>LEFT CLICK</b> · PAUSE <b>ESC</b></div>
 </div>
-<div class="panel active" id="panel-production" role="tabpanel" aria-labelledby="tab-production"><div class="diagram"><div class="node primary"><b>Protocol terminal</b><small>External identity · [protocol:member]</small></div><div class="flow">↓</div><div class="node secondary"><b>Nonterminal</b><small>Grammar-owned structural identity</small></div><div class="flow">↓</div><div class="node"><b>Ordered productions</b><small>Alternatives · sequences · recursion · ε</small></div><div class="flow">↓</div><div class="node primary"><b>Validated grammar definition</b><small>Deterministic · inspectable · immutable</small></div></div><p class="panel-note">Rules describe the legal shape. They do not parse arbitrary text or prove a generated response conforms.</p></div>
-<div class="panel" id="panel-typed" role="tabpanel" aria-labelledby="tab-typed" hidden><div class="diagram"><div class="node primary"><b>Versioned definition</b><small>Node kinds + contextual slots</small></div><div class="flow">↓</div><div class="node secondary"><b>Typed relationships</b><small>Nested node OR external protocol value</small></div><div class="flow">↓</div><div class="node"><b>Cardinality + order</b><small>Required · optional · repeated · bounded</small></div><div class="flow">↓</div><div class="node primary"><b>Proposal codec</b><small>Canonical v2 · legacy v1 read</small></div></div><p class="panel-note">External references resolve through a host-supplied resolver bound to the exact request snapshot. No global vocabulary registry.</p></div>
-<div class="panel" id="panel-abnf" role="tabpanel" aria-labelledby="tab-abnf" hidden><div class="diagram"><div class="node primary"><b>ABNF expression model</b><small>RFC 5234 + RFC 7405 profile</small></div><div class="flow">↓</div><div class="node secondary"><b>Formal operators</b><small>Alternation · concatenation · repetition</small></div><div class="flow">↓</div><div class="node"><b>Octet semantics</b><small>Case modes · numeric forms · prose</small></div><div class="flow">↓</div><div class="node primary"><b>Bounded structural validation</b><small>Linking · limits · source order</small></div></div><p class="panel-note">An immutable representation—not an ABNF source importer, parser, recognizer, or automatic CFG lowering.</p></div>
-<div class="panel" id="panel-domain" role="tabpanel" aria-labelledby="tab-domain" hidden><div class="diagram"><div class="node primary"><b>C# grammar resources</b><small>Expression · type · declaration · metadata · type declaration</small></div><div class="flow">↓</div><div class="node secondary"><b>JSON · XML · URI · HTTP field ABNF</b><small>RFC 8259 · 3986 · XML 1.0 · RFC 9110 §§5.1/5.5</small></div>
-<div class="flow">↓</div>
-<div class="node"><b>SQL SELECT core</b><small>45 productions · dialect-neutral · host token IDs</small></div><div class="flow">↓</div><div class="node"><b>Observer grammar</b><small>Condition + gate-transition intent schema</small></div><div class="flow">↓</div><div class="node primary"><b>Consumer-owned semantics</b><small>Interpret · verify · authorize · execute</small></div></div><p class="panel-note">These are deliberate bounded slices—not complete language implementations or substitutes for their host runtimes.</p></div>
-<div class="panel" id="panel-boundaries" role="tabpanel" aria-labelledby="tab-boundaries" hidden>
-<div class="diagram">
-<div class="node primary"><b>Accepted · structurally complete</b><small>IfStatement → Condition + Body</small></div>
-<div class="node"><b>Rejected · required relationship absent</b><small>IfStatement → Condition only · Body missing</small></div>
-<div class="node secondary"><b>ProtocolAi</b><small>Owns vocabulary identities and meanings</small></div>
-<div class="node secondary"><b>GrammarAi</b><small>Owns shape, slots, cardinality, ordering, structural validation</small></div>
-<div class="node"><b>CommandAi</b><small>Represents atomic command proposals; does not authorize or execute</small></div>
-<div class="node"><b>HeadlessAi</b><small>Owns configured model endpoint communication</small></div>
-<div class="node"><b>Host</b><small>Context · trust · interpretation · policy · authorization · approval</small></div>
-<div class="node primary"><b>FSM_Execution</b><small>Workflow lifecycle · scheduling · state progression · execution</small></div>
-</div>
-<p class="panel-note">Accepted means structurally valid against the selected definition—not semantically true, compiler-valid, safe, authorized, or executable. A rejected shape is diagnostic input, never an action.</p>
-</div>
-<div class="panel" id="panel-analysis" role="tabpanel" aria-labelledby="tab-analysis" hidden>
-<div class="diagram">
-<div class="node primary"><b>Reachability · Can the start symbol get here?</b><small>Start → A → B</small></div>
-<div class="node secondary"><b>Recursive cycle · A → B → A</b><small>A reachable does not mean A can finish</small></div>
-<div class="node"><b>No terminal or ε exit</b><small>Neither A nor B has a finite terminal-only derivation</small></div>
-<div class="node primary"><b>FindNonGeneratingNonTerminals()</b><small>Reports the dead cycle without rejecting the grammar</small></div>
-<div class="node secondary"><b>Add one alternative: B → [protocol:member]</b><small>The terminal exit makes B, A, and Start productive</small></div>
-<div class="node"><b>ε is productive too</b><small>An empty production derives the finite empty sequence</small></div>
-<div class="node secondary"><b>Reverse-dependency worklist</b><small>Linear in rules + production symbols · repeated references counted</small></div>
-</div>
-<p class="panel-note">Two independent diagnostics: reachability asks whether the start can reach a symbol; productivity asks whether that symbol can derive terminals. A cycle-safe worklist computes the fixed point in linear time, treats external references as terminals, and does not resolve their existence or exposure.</p>
-</div>
-<div class="metrics"><div class="metric"><b>2</b><span>Structural models</span></div><div class="metric"><b>0</b><span>Execution authority</span></div><div class="metric"><b>∞*</b><span>Composable domains</span></div></div>
-</section>
-</main>
-<footer class="bottom"><div><strong>STRUCTURE ≠ SEMANTICS ≠ AUTHORITY</strong> &nbsp; · &nbsp; A host-owned boundary</div><nav aria-label="Deep dives"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/CONSUMING.md">Consume</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/KNOWLEDGE_MAPPING_MODEL.md">Architecture</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/ABNF_REPRESENTATION_BOUNDARY.md">ABNF spec</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/AI_EXCHANGE.md">AI exchange</a><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/ECOSYSTEM_STORY_VISION.md">Workshop story</a><a id="replay-arrival" href="#arrival">↺ Replay arrival</a><a class="jazz" href="https://github.com/TrentBest/StoryBuilder/issues/21">👐 JAZZ HANDS · STORYBUILDER</a></nav></footer>
-</div>
-<script>
-(()=>{const tabs=[...document.querySelectorAll('[role="tab"]')];const panels=[...document.querySelectorAll('[role="tabpanel"]')];function activate(tab,focus=false){tabs.forEach(t=>{const active=t===tab;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1});panels.forEach(p=>{const active=p.id===tab.getAttribute('aria-controls');p.hidden=!active;p.classList.toggle('active',active)});if(focus)tab.focus()}tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(tab));tab.addEventListener('keydown',event=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;event.preventDefault();let next=index;if(event.key==='ArrowRight')next=(index+1)%tabs.length;if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;activate(tabs[next],true)})});
-const arrival=document.getElementById('arrival'),instrument=document.getElementById('instrument'),title=document.getElementById('arrival-title'),copy=document.getElementById('arrival-copy'),begin=document.getElementById('arrival-begin'),skip=document.getElementById('arrival-skip'),replay=document.getElementById('replay-arrival'),progress=[...document.querySelectorAll('.arrival-step')];const beats=[['Meaning has an address.','ProtocolAi owns the vocabulary: stable identities, not structural composition.'],['Structure gives it form.','GrammarAi connects those identities through productions, typed roles, slots, and relationships.'],['Shape can be tested.','Structural validation checks the declared form, bounds, cardinality, ordering, and references.'],['Truth stays with its owner.','A valid structure is not semantic truth, compiler conformance, evidence verification, or permission.'],['The host decides what happens next.','Explore the instrument: production grammars, typed maps, ABNF, bounded domain resources, and their proof boundaries.']];let index=0,timer=null;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;function showBeat(i){index=i;title.innerHTML=beats[i][0]+'<br><em>'+['Vocabulary.','Composition.','Validation.','Authority.','Explore.'][i]+'</em>';copy.textContent=beats[i][1];progress.forEach((p,n)=>p.setAttribute('aria-current',n===i?'step':'false'));begin.textContent=i===4?'Enter the structure engine':'Next beat';}function enter(){if(timer)clearTimeout(timer);arrival.hidden=true;instrument.setAttribute('aria-hidden','false');replay.hidden=false;document.querySelector('.tab').focus()}function advance(){if(index>=4){enter();return}showBeat(index+1);if(!reduced)timer=setTimeout(advance,2600)}function start(){if(timer)clearTimeout(timer);showBeat(0);begin.textContent='Next beat';if(!reduced)timer=setTimeout(advance,2600)}begin.addEventListener('click',()=>{if(arrival.hidden){arrival.hidden=false;instrument.setAttribute('aria-hidden','true');start();begin.focus();return}if(index===0&&begin.textContent==='Begin arrival'){start();return}if(index===4){enter();return}if(timer)clearTimeout(timer);advance()});skip.addEventListener('click',enter);replay.addEventListener('click',()=>{arrival.hidden=false;instrument.setAttribute('aria-hidden','true');showBeat(0);begin.textContent='Begin arrival';begin.focus()});document.addEventListener('keydown',e=>{if(arrival.hidden)return;if(e.key==='Escape'){enter();return}if(e.key==='ArrowRight'||e.key===' '){if(e.target.tagName==='BUTTON'&&e.key===' ')return;e.preventDefault();if(timer)clearTimeout(timer);if(index===0&&begin.textContent==='Begin arrival')start();else advance()}});showBeat(0);begin.textContent='Begin arrival';})();
+<div id="entry"><div class="frame"><div class="kicker">A first-person structural expedition</div><h1>THE LANGUAGE<br><em>FOUNDRY</em></h1><p class="copy">A system can only compose what it can describe. Enter the chamber where identities become relationships, relationships become structure, and structure stops at the boundary of authority.</p><div class="controls"><span><b>W A S D</b> Move</span><span><b>MOUSE</b> Look</span><span><b>LEFT CLICK</b> Activate / inspect</span><span><b>ESC</b> Pause</span></div><button id="enter">Enter the Foundry</button><p class="note">3D immersive exhibit · local deterministic models · no live parser or execution service · sound off by design</p></div></div>
+<div id="pause" hidden><div class="frame"><div class="kicker">Connection suspended</div><h1>RETURN TO<br><em>THE CHAMBER</em></h1><p class="copy">The Foundry is paused. Your relay progress remains in this session.</p><button id="resume">Resume expedition</button></div></div>
+<div id="ending" hidden><div class="frame"><div class="kicker">Structural boundary reached</div><h1>FORM IS NOT<br><em>AUTHORITY.</em></h1><p class="copy">GrammarAi can describe a legal arrangement and validate its structure. ProtocolAi owns vocabulary identity. The consuming host owns context, trust, authorization, and execution. A valid shape is not permission to act.</p><div class="controls"><span><b>STRUCTURE</b> GrammarAi</span><span><b>IDENTITY</b> ProtocolAi</span><span><b>AUTHORITY</b> Host</span></div><button id="return">Explore the chamber again</button><p class="note">The exhibit is an illustrative local model. It does not parse arbitrary source text, compile code, authorize actions, or execute commands.</p></div></div>
+<div id="fault" hidden><div class="frame"><div class="kicker">Rendering subsystem unavailable</div><h1>THE CHAMBER<br><em>IS OFFLINE.</em></h1><p class="copy" id="fault-text">The 3D rendering module could not be loaded. This destination requires WebGL and its pinned rendering library.</p><button id="retry">Retry entry</button></div></div>
+<div id="mobile"><div class="pad"><button data-move="forward">▲</button><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div><div class="look"><button id="turn-left">LOOK ◀</button><button id="interact">ACTIVATE</button><button id="turn-right">LOOK ▶</button></div></div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}
+</script>
+<script type="module">
+const fault=document.querySelector('#fault');
+try{
+const THREE=await import('three');
+const root=document.querySelector('#world');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x050913);scene.fog=new THREE.FogExp2(0x07111f,.026);
+const camera=new THREE.PerspectiveCamera(76,innerWidth/innerHeight,.08,120);camera.position.set(0,1.68,10);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;root.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0x9bcfff,0x111326,1.45));
+const key=new THREE.DirectionalLight(0x9bdcff,2.1);key.position.set(-7,12,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
+const cyan=new THREE.PointLight(0x36e8e6,34,26,2);cyan.position.set(0,5,-3);scene.add(cyan);
+const violet=new THREE.PointLight(0x8b65ff,24,24,2);violet.position.set(0,4,-12);scene.add(violet);
+const mat=(color,metalness=.25,roughness=.42,emissive=0x000000,intensity=0)=>new THREE.MeshStandardMaterial({color,metalness,roughness,emissive,emissiveIntensity:intensity});
+const dark=mat(0x101b2d,.72,.34),edge=mat(0x203a50,.7,.28),floorMat=mat(0x0c1728,.45,.52),glow=mat(0x49e9e5,.35,.22,0x20d9d5,2.3),purple=mat(0x9b78ff,.35,.2,0x6744ff,1.8),gold=mat(0xf0c77a,.45,.3,0x8a571b,.7);
+function box(w,h,d,material,x,y,z,cast=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;scene.add(m);return m}
+function cylinder(r1,r2,h,material,x,y,z,segments=32){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),material);m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m}
+function ring(radius,tube,material,x,y,z){const m=new THREE.Mesh(new THREE.TorusGeometry(radius,tube,12,96),material);m.position.set(x,y,z);scene.add(m);return m}
+function labelTexture(title,lines,color='#7ef4f1'){const c=document.createElement('canvas');c.width=768;c.height=420;const g=c.getContext('2d');g.fillStyle='rgba(4,12,26,.88)';g.fillRect(0,0,768,420);g.strokeStyle=color;g.lineWidth=4;g.strokeRect(8,8,752,404);g.fillStyle=color;g.font='800 25px system-ui';g.fillText('GRAMMARAI / STRUCTURE ENGINE',34,52);g.fillStyle='#f0f7ff';g.font='800 42px system-ui';g.fillText(title,34,120);g.fillStyle='#b7cce1';g.font='24px system-ui';lines.forEach((line,i)=>g.fillText(line,34,188+i*43));g.fillStyle='#f0cf8b';g.font='700 18px system-ui';g.fillText('LOCAL TEACHING MODEL · NOT A LIVE EXECUTION SERVICE',34,374);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+function hologram(title,lines,x,y,z,color='#7ef4f1'){const tex=labelTexture(title,lines,color);const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,opacity:.94,depthWrite:false}));sprite.position.set(x,y,z);sprite.scale.set(4.9,2.68,1);scene.add(sprite);return sprite}
+// Architecture: a cathedral-scale structural foundry, with three bays and an authority gate.
+box(28,.5,34,floorMat,0,-.28,-2);box(28,.5,34,dark,0,8.2,-2,false);
+for(const z of [-16,-10,-4,2,8,14]){box(28,.16,.22,edge,0,7.5,z,false);box(28,.16,.22,edge,0,.08,z,false)}
+for(const x of [-13.6,13.6]){box(.5,8.5,34,dark,x,3.9,-2);for(let z=-16;z<=14;z+=5){box(.22,7.8,.24,edge,x*.985,3.9,z);const s=box(.12,5.8,.08,glow,x*.965,3.9,z);s.material=glow}}
+for(let z=-15;z<=12;z+=3){const r=ring(9,.045,edge,0,0,z);r.rotation.x=Math.PI/2}
+for(let x=-12;x<=12;x+=4){box(.08,.02,31,edge,x,.0,-2,false)}
+// Ribbed vaults and suspended light arrays.
+for(let z=-14;z<=12;z+=5){const arch=new THREE.Mesh(new THREE.TorusGeometry(11,.16,10,64,Math.PI),edge);arch.position.set(0,1.1,z);arch.rotation.z=Math.PI;scene.add(arch);for(const x of [-9,-5,5,9]){const lamp=box(.12,.12,1.8,glow,x,7.5,z,false);lamp.material=glow}}
+for(let i=0;i<140;i++){const a=new THREE.Mesh(new THREE.SphereGeometry(.025+Math.random()*.035,6,6),new THREE.MeshBasicMaterial({color:i%3?0x7ef4f1:0x9b78ff,transparent:true,opacity:.45}));a.position.set((Math.random()-.5)*25,Math.random()*7.5,-17+Math.random()*31);scene.add(a)}
+// Central dais.
+cylinder(4.8,5.3,.38,dark,0,.12,-3,64);ring(4.4,.08,glow,0,.36,-3);cylinder(3.5,3.9,.12,edge,0,.38,-3,64);ring(3.25,.045,purple,0,.47,-3);
+// Far gate: dormant until every relay has been engaged.
+const gateGroup=new THREE.Group();gateGroup.position.set(0,3.6,-16.3);scene.add(gateGroup);
+for(const x of [-4.5,4.5]){const pillar=new THREE.Mesh(new THREE.BoxGeometry(.7,7.2,.65),gold);pillar.position.set(x,0,0);gateGroup.add(pillar)}
+const lintel=new THREE.Mesh(new THREE.BoxGeometry(9.7,.7,.8),gold);lintel.position.y=3.3;gateGroup.add(lintel);
+const gateField=new THREE.Mesh(new THREE.PlaneGeometry(8.3,6.3),new THREE.MeshBasicMaterial({color:0x48dfe6,transparent:true,opacity:.055,side:THREE.DoubleSide}));gateField.position.z=.12;gateGroup.add(gateField);
+const gateRings=[];for(let i=0;i<5;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(1.2+i*.48,.025,8,64),new THREE.MeshBasicMaterial({color:0x7ef4f1,transparent:true,opacity:.2}));r.position.set(0,0,.2);gateGroup.add(r);gateRings.push(r)}
+// Three distinct structural relay stations.
+const relays=[
+ {id:0,x:-7,z:-1,title:'PRODUCTION GRAMMAR',lines:['Protocol terminal → grammar-owned rule','Alternatives · sequences · recursion · ε','Validated structure is inspectable'],color:0x55e9e2,hex:'#7ef4f1'},
+ {id:1,x:0,z:-7,title:'TYPED KNOWLEDGE MAP',lines:['Versioned nodes + contextual slots','Cardinality · order · external references','Host resolves identity in its own context'],color:0x9b78ff,hex:'#c0a2ff'},
+ {id:2,x:7,z:-1,title:'BOUNDED LANGUAGE RESOURCES',lines:['ABNF model · C# grammar resources','JSON · XML · URI · HTTP field · SQL slice','Representations are not general parsers'],color:0xf0c77a,hex:'#f4d28d'}
+];
+const interactables=[];const relayMeshes=[];const holograms=[];
+for(const r of relays){
+ const g=new THREE.Group();g.position.set(r.x,0,r.z);scene.add(g);
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(1.12,1.32,.42,48),dark);base.position.y=.2;base.castShadow=true;g.add(base);
+ const ringMesh=new THREE.Mesh(new THREE.TorusGeometry(.98,.055,12,64),new THREE.MeshStandardMaterial({color:r.color,emissive:r.color,emissiveIntensity:1.4,metalness:.4,roughness:.25}));ringMesh.rotation.x=Math.PI/2;ringMesh.position.y=.48;g.add(ringMesh);
+ const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.32,.52,2.35,12),edge);shaft.position.y=1.65;shaft.castShadow=true;g.add(shaft);
+ const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(.76,1),new THREE.MeshStandardMaterial({color:r.color,emissive:r.color,emissiveIntensity:.85,metalness:.25,roughness:.16,transparent:true,opacity:.94}));crystal.position.y=3.05;crystal.castShadow=true;g.add(crystal);
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(1.2,.035,10,64),new THREE.MeshBasicMaterial({color:r.color,transparent:true,opacity:.55}));halo.position.y=3.05;g.add(halo);
+ const light=new THREE.PointLight(r.color,8,8,2);light.position.y=3;g.add(light);
+ const plaque=hologram(r.title,r.lines,r.x,5.25,r.z-.25,r.hex);plaque.visible=false;holograms.push(plaque);
+ const target=new THREE.Mesh(new THREE.SphereGeometry(1.55,12,12),new THREE.MeshBasicMaterial({visible:false}));target.position.set(r.x,2.4,r.z);target.userData.relay=r.id;scene.add(target);interactables.push(target);relayMeshes.push({g,crystal,halo,ringMesh,light,target,activated:false});
+}
+hologram('STRUCTURE IS NOT AUTHORITY',['A valid shape does not grant permission.','ProtocolAi owns vocabulary identity.','The host owns context, trust, and action.', 'GrammarAi stops at structural validity.'],0,5.4,-12,'#f4d28d').visible=true;
+// side galleries: accepted vs rejected examples as fixed holographic projections.
+hologram('ACCEPTED SHAPE',['IfStatement → Condition + Body','Required relationships are present.','The host still decides what may happen.'],-10,3.8,-9,'#7ef4f1');
+hologram('INCOMPLETE SHAPE',['IfStatement → Condition only','Rejected: required Body relationship absent.','Structural diagnostic; no execution.'],10,3.8,-9,'#f4d28d');
+const floorMarks=[];for(let z=-14;z<=10;z+=2){const m=new THREE.Mesh(new THREE.BoxGeometry(.05,.012,1.1),glow);m.position.set(0,.0,z);scene.add(m);floorMarks.push(m)}
+const state={active:false,locked:false,completed:0,toastUntil:0,keys:new Set(),target:null};
+const hud=document.querySelector('#hud'),entry=document.querySelector('#entry'),pause=document.querySelector('#pause'),ending=document.querySelector('#ending'),prompt=document.querySelector('#prompt'),toast=document.querySelector('#toast'),mission=document.querySelector('#mission-title');
+function notify(t){toast.textContent=t;toast.classList.add('show');state.toastUntil=performance.now()+3600}
+function updateObjectives(){document.querySelectorAll('.objective').forEach((el,i)=>el.classList.toggle('done',!!relayMeshes[i]?.activated));mission.textContent=state.completed===3?'The authority threshold is open':'Awaken the three structure relays · '+state.completed+'/3'}
+function enter(){state.active=true;entry.hidden=true;pause.hidden=true;hud.classList.add('active');renderer.domElement.requestPointerLock?.()}
+document.querySelector('#enter').addEventListener('click',enter);
+document.querySelector('#resume').addEventListener('click',enter);
+document.querySelector('#return').addEventListener('click',()=>{location.reload()});
+document.querySelector('#retry').addEventListener('click',()=>location.reload());
+document.addEventListener('pointerlockchange',()=>{state.locked=document.pointerLockElement===renderer.domElement;if(state.active&&!state.locked&&!pause.hidden===false){pause.hidden=false;hud.classList.remove('active')}});
+document.addEventListener('keydown',e=>{if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){state.keys.add(e.code);e.preventDefault()}if(e.code==='Escape'&&state.active&&!pause.hidden===true){state.active=false;pause.hidden=false;hud.classList.remove('active')}if(e.code==='KeyE')interact()});
+document.addEventListener('keyup',e=>state.keys.delete(e.code));
+document.addEventListener('mousemove',e=>{if(state.locked){const sensitivity=.0021;camera.rotation.order='YXZ';camera.rotation.y-=e.movementX*sensitivity;camera.rotation.x-=e.movementY*sensitivity;camera.rotation.x=Math.max(-1.35,Math.min(1.35,camera.rotation.x))}});
+const ray=new THREE.Raycaster();function interact(){if(!state.active)return;if(state.target){const id=state.target.userData.relay,mesh=relayMeshes[id],r=relays[id];if(!mesh.activated){mesh.activated=true;state.completed++;holograms[id].visible=true;mesh.crystal.material.emissiveIntensity=2.5;mesh.light.intensity=17;notify('RELAY '+(id+1)+' ONLINE — '+r.title+' projection synchronized.');updateObjectives();if(state.completed===3){gateField.material.opacity=.34;notify('ALL STRUCTURE RELAYS ONLINE — THE AUTHORITY THRESHOLD IS OPEN.');}}else{notify(r.title+' — projection is active. Structural truth remains separate from host authority.')}}else if(state.completed===3&&camera.position.z<-12){ending.hidden=false;state.active=false;hud.classList.remove('active');document.exitPointerLock?.()}else notify('No relay in focus. Aim at a glowing structure station.')}
+renderer.domElement.addEventListener('click',()=>{if(!state.active){return}if(!state.locked){renderer.domElement.requestPointerLock?.();return}ray.setFromCamera(new THREE.Vector2(0,0),camera);const hits=ray.intersectObjects(interactables,false);state.target=hits.length?hits[0].object:null;interact()});
+function setMove(k,on){if(on)state.keys.add(k);else state.keys.delete(k)}
+document.querySelectorAll('[data-move]').forEach(b=>{const map={forward:'KeyW',back:'KeyS',left:'KeyA',right:'KeyD'};b.addEventListener('pointerdown',e=>{e.preventDefault();setMove(map[b.dataset.move],true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>setMove(map[b.dataset.move],false)))});
+document.querySelector('#interact').addEventListener('click',interact);document.querySelector('#turn-left').addEventListener('click',()=>camera.rotation.y+=.18);document.querySelector('#turn-right').addEventListener('click',()=>camera.rotation.y-=.18);
+let last=performance.now();const clock=new THREE.Clock();function tick(now){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.04),t=now*.001;
+ relayMeshes.forEach((m,i)=>{m.crystal.rotation.y+=dt*(.42+i*.12);m.crystal.rotation.x=Math.sin(t*.7+i)*.12;m.halo?.rotation&&(m.halo.rotation.z+=dt*.18);m.halo.material.opacity=m.activated?.9:.45+.18*Math.sin(t*2+i)});
+ gateRings.forEach((r,i)=>{r.rotation.z=t*(i%2?-.16:.16);r.scale.setScalar(1+.025*Math.sin(t*1.3+i))});
+ if(state.active){const forward=(state.keys.has('KeyW')||state.keys.has('ArrowUp')?1:0)-(state.keys.has('KeyS')||state.keys.has('ArrowDown')?1:0),side=(state.keys.has('KeyD')||state.keys.has('ArrowRight')?1:0)-(state.keys.has('KeyA')||state.keys.has('ArrowLeft')?1:0);const dir=new THREE.Vector3(side,0,-forward);if(dir.lengthSq()){dir.normalize().applyAxisAngle(new THREE.Vector3(0,1,0),camera.rotation.y);const next=camera.position.clone().addScaledVector(dir,dt*5.2);next.x=THREE.MathUtils.clamp(next.x,-11.8,11.8);next.z=THREE.MathUtils.clamp(next.z,-15.2,13.5);camera.position.x=next.x;camera.position.z=next.z}
+ ray.setFromCamera(new THREE.Vector2(0,0),camera);const hits=ray.intersectObjects(interactables,false);state.target=hits.length?hits[0].object:null;prompt.textContent=state.target?'LEFT-CLICK TO ACTIVATE / INSPECT':'EXPLORE THE CHAMBER · FIND THE THREE RELAYS';
+ if(state.completed===3&&camera.position.z<-12){prompt.textContent='LEFT-CLICK TO CROSS THE AUTHORITY THRESHOLD'}
+ if(now>state.toastUntil)toast.classList.remove('show');
+ }
+ renderer.render(scene,camera)}
+requestAnimationFrame(tick);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
+}catch(error){console.error(error);fault.hidden=false;document.querySelector('#entry').hidden=true;document.querySelector('#fault-text').textContent='The immersive scene could not initialize: '+(error?.message||'WebGL or the rendering module is unavailable')+'. Enable WebGL and reload.'}
 </script>
 </body>
 </html>
