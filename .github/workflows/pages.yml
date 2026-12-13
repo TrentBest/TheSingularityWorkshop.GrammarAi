@@ -66,6 +66,8 @@ jobs:
           grep -q 'reducedMotion' docs/site/index.html
           grep -q 'prefers-reduced-motion' docs/site/index.html
           grep -q 'accessible-guide' docs/site/index.html
+          grep -q 'accessible-ending' docs/site/index.html
+          grep -q 'hud.setAttribute' docs/site/index.html
           grep -q 'Accessible companion route' docs/site/index.html
           grep -q 'data-guide-station' docs/site/index.html
           grep -q 'F1' docs/site/index.html
