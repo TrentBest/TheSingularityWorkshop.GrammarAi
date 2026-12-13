@@ -11,7 +11,7 @@
 [![GrammarAi Pages](https://img.shields.io/website?url=https%3A%2F%2Ftrentbest.github.io%2FTheSingularityWorkshop.GrammarAi%2F&label=Pages&style=flat-square)](https://trentbest.github.io/TheSingularityWorkshop.GrammarAi/)
 [![Pages workflow](https://img.shields.io/github/actions/workflow/status/TrentBest/TheSingularityWorkshop.GrammarAi/pages.yml?branch=development&style=flat-square&label=Pages%20build)](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/workflows/pages.yml)
 
-**Explore the [GrammarAi structure portal](https://trentbest.github.io/TheSingularityWorkshop.GrammarAi/)** — production grammars, typed knowledge maps, and explicit ownership boundaries.
+**Enter the [Language Foundry](https://trentbest.github.io/TheSingularityWorkshop.GrammarAi/)** — an immersive 3D first-person expedition through production grammars, typed knowledge maps, bounded language resources, and the host-authority boundary.
 
 [![Build](https://img.shields.io/github/actions/workflow/status/TrentBest/TheSingularityWorkshop.GrammarAi/build.yml?branch=development&style=flat-square&logo=github)](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/workflows/build.yml)
 [![NuGet version](https://img.shields.io/nuget/v/TheSingularityWorkshop.GrammarAi?style=flat-square&logo=nuget&logoColor=white)](https://www.nuget.org/packages/TheSingularityWorkshop.GrammarAi)
@@ -64,7 +64,7 @@ Start with the [visual tour](https://github.com/TrentBest/TheSingularityWorkshop
 
 [Problem domain](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/PROBLEM_DOMAIN.md) — grammar concepts, structural validation, and non-goals.
 
-[Documentation index](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/DOCUMENTATION_INDEX.md) · [Gallery](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/GALLERY.md) · [If you only have a minute](#if-you-only-have-a-minute) · [Build a grammar](#6-build-a-grammar) · [Consuming guide](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/CONSUMING.md)
+[Documentation index](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/DOCUMENTATION_INDEX.md) · [Language Foundry experience contract](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/site/EXPERIENCE.md) · [Gallery](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/GALLERY.md) · [If you only have a minute](#if-you-only-have-a-minute) · [Build a grammar](#6-build-a-grammar) · [Consuming guide](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/CONSUMING.md)
 
 ---
 
