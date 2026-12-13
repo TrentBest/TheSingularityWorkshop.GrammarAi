@@ -33,6 +33,7 @@ The three relay projections are deterministic local teaching content. They are n
 | Left click | Activate or inspect the relay under the crosshair |
 | Escape | Pause / release pointer lock |
 | R | Replay the opening cinematic |
+| F1 | Open the accessible companion route |
 | Touch D-pad | Move on coarse-pointer devices |
 | Touch look buttons | Turn left/right |
 | Touch ACTIVATE | Activate the relay in focus |
