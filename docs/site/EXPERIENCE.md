@@ -37,7 +37,7 @@ The three relay projections are deterministic local teaching content. They are n
 | Touch look buttons | Turn left/right |
 | Touch ACTIVATE | Activate the relay in focus |
 
-The experience is silent by design. It honors `prefers-reduced-motion` by stopping ornamental 3D animation while preserving navigation and interaction.
+The experience is silent by design. It honors `prefers-reduced-motion` by stopping ornamental 3D animation while preserving navigation and interaction. The optional accessible companion route uses a focus-managed dialog with keyboard-operable station controls and a live detail region; Escape returns to the previous entry, handoff, or pause state.
 
 ## Technical implementation
 
