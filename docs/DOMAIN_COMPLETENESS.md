@@ -23,9 +23,9 @@ This audit deliberately separates implemented behavior from capabilities that ne
 
 ## Exact-revision verification — 2026-12-14
 
-- [Package GrammarAI #49186821848](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49186821848) passed on documentation/source revision `836ee0fe45f31f55854e1969cc0fc689ed3773d0`: Release build, test/coverage, package creation, packaged-documentation-path checks, clean-consumer installation, and artifact uploads. NuGet publication was skipped.
-- [Sith Policy #49186821869](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49186821869) passed on that same revision.
-- The current `development` ref subsequently advanced to `4494e2f84747c06243c679a5e9dca39ec2dc5ecb` through the automated Sith evidence refresh of `assets/sith-policy.json` only. No library implementation or documentation content changed after the package-tested revision.
+- [Package GrammarAI #49195009534](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49195009534) passed on exact `development` head `b447bd6cf98d837069148bb68e4cf3ed0c91b90b`: Release build, **162/162 tests**, coverage, package creation, packaged-documentation-path checks, clean-consumer installation, and artifact uploads. Package artifact `16709194815`; test/coverage artifact `16709558607`. NuGet publication was skipped.
+- [Sith Policy #49195009495](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49195009495) passed on that same exact head.
+- The audited branch inventory is exactly `development` + `master`; no package publication or protected-branch mutation occurred.
 
 
 ## What exists today
