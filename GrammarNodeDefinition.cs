@@ -5,6 +5,13 @@ namespace TheSingularityWorkshop.GrammarAi;
 /// </summary>
 public sealed record GrammarNodeDefinition
 {
+    /// <summary>
+    /// Initializes a grammar-owned node kind.
+    /// </summary>
+    /// <param name="id">A nonzero identity unique within the containing structure.</param>
+    /// <param name="name">A nonblank diagnostic name within the configured name limit.</param>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="id"/> is zero.</exception>
+    /// <exception cref="ArgumentException">Thrown when <paramref name="name"/> is blank or exceeds the configured limit.</exception>
     public GrammarNodeDefinition(ulong id, string name)
     {
         if (id == 0) throw new ArgumentOutOfRangeException(nameof(id));
