@@ -3,29 +3,53 @@ namespace TheSingularityWorkshop.GrammarAi;
 /// <summary>Host-vocabulary roles used by composable C# attribute and generic-constraint maps.</summary>
 public enum CSharpMetadataToken
 {
+    /// <summary>A host-tokenized metadata identifier, such as an attribute name or type-parameter name.</summary>
     Identifier,
+    /// <summary>The opening delimiter of an attribute section.</summary>
     OpenBracket,
+    /// <summary>The closing delimiter of an attribute section.</summary>
     CloseBracket,
+    /// <summary>The opening delimiter of an attribute argument or constructor-constraint list.</summary>
     OpenParenthesis,
+    /// <summary>The closing delimiter of an attribute argument or constructor-constraint list.</summary>
     CloseParenthesis,
+    /// <summary>The opening delimiter of a generic parameter list.</summary>
     OpenAngle,
+    /// <summary>The closing delimiter of a generic parameter list.</summary>
     CloseAngle,
+    /// <summary>The separator after an attribute target or generic constraint parameter.</summary>
     Colon,
+    /// <summary>The separator between attributes, attribute arguments, generic parameters, or constraints.</summary>
     Comma,
+    /// <summary>The qualification separator in a qualified attribute name.</summary>
     Dot,
+    /// <summary>The nullable marker permitted by the represented primary class constraint.</summary>
     NullableMarker,
+    /// <summary>The assignment marker available to host metadata vocabularies.</summary>
     Equals,
+    /// <summary>The host-supplied attribute target designator preceding a target colon.</summary>
     TargetSpecifier,
+    /// <summary>An opaque host-owned attribute argument structure.</summary>
     AttributeArgumentReference,
+    /// <summary>An opaque host-owned type structure used as a generic constraint.</summary>
     TypeReference,
+    /// <summary>An opaque host-owned expression structure where metadata vocabularies require one.</summary>
     ExpressionReference,
+    /// <summary>The class primary-constraint keyword.</summary>
     ClassConstraint,
+    /// <summary>The struct primary-constraint keyword.</summary>
     StructConstraint,
+    /// <summary>The unmanaged primary-constraint keyword.</summary>
     UnmanagedConstraint,
+    /// <summary>The notnull primary-constraint keyword.</summary>
     NotNullConstraint,
+    /// <summary>The default primary-constraint keyword.</summary>
     DefaultConstraint,
+    /// <summary>The constructor-constraint keyword.</summary>
     NewKeyword,
+    /// <summary>The contravariant type-parameter marker.</summary>
     InKeyword,
+    /// <summary>The covariant type-parameter marker.</summary>
     OutKeyword
 }
 
