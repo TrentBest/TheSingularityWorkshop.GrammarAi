@@ -1,3 +1,6 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
+
 # GrammarAi assessment for StoryBuilder
 
 **Consumer coordination:** [StoryBuilder issue #21 — shared Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21) · [legacy importer assessment #8](https://github.com/TrentBest/StoryBuilder/issues/8)  
@@ -7,6 +10,8 @@
 ## Shared Workshop narrative placement — 2026-12-14
 
 StoryBuilder issue [#21](https://github.com/TrentBest/StoryBuilder/issues/21) now coordinates the shared Workshop universe across repository Pages and Experiences. Its owner directive keeps StoryBuilder authoritative for narrative canon, scene/beat identity, continuity, and visitor navigation while each repository retains its own domain truth and implementation. GrammarAI has reported its role there: an AI-facing structural knowledge-mapping institution that exposes bounded grammar and typed relationship structures over ProtocolAI-owned vocabulary identities.
+
+StoryBuilder's current destination register already contains GrammarAI's destination record `grammarai-structure-engine` (`GrammarAi — The Structure Engine`), owned by this repository and currently `partial` with `canonicalRoute: null`. The Language Foundry handoff is therefore not a request to create a second destination. The outstanding narrative assignment is the existing destination's canonical route, authored place/logical-scene/current-revision identities, beat roster and order, visitor route/pacing, and exact exported `storybuilder.authored-scene-beat.v1` manifest snapshot/digest. GrammarAI has requested that assignment or an explicit defer in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7685105344).
 
 This narrative coordination does not change the technical adoption recommendation below. StoryBuilder's current fixed manifest importer and `StoryWorkspaceValidator` already own their contract-specific deserialization and cross-record validation. GrammarAI remains document-only unless StoryBuilder later identifies a reusable externally authored structural language whose shared grammar checks add demonstrable value beyond those existing domain validators. The authored-scene-beat manifest is read-only narrative input, not a reason to add a GrammarAI dependency or duplicate StoryBuilder records.
 
