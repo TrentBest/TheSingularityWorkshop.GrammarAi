@@ -50,13 +50,13 @@ The replacement is coordinated in [GrammarAi issue #24](https://github.com/Trent
 
 Existing provider seams must be reused before new APIs are proposed:
 
-- Visualize's `integrations/RendererAdapter/RendererFrameAdapter.cs` maps Renderer `RenderFrame` output to Visualize `VisualizerFrame` output with explicit resource-ID mapping.
-- The Visualize provenance sidecar now also preserves the opaque Renderer `SourceRevisionId` across that adaptation, alongside source identity and numeric revision. The exact-token regression test passes in Visualize's current `development` CI. This closes provenance loss at that adapter boundary; it does not itself submit the frame to the browser WebGPU backend.
+- Visualize's `integrations/RendererAdapter/RendererFrameAdapter.cs` maps Renderer `RenderFrame` output to Visualize `VisualizerFrame` output with explicit resource-ID mapping, but source inspection on 2026-12-14 found two additional losses: Renderer `PartId` is not represented in `VisualizerDrawCommand`, and retained `RenderFrame.ImageCompositions` are not adapted into `VisualizerFrame.ImageCompositions`. These are provider-owned adapter/contract gaps tracked in [Visualize #60](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/60); GrammarAi must not create shadow fields or silently discard part/image identity in a consumer-side workaround.
+- The Visualize provenance sidecar preserves the opaque Renderer `SourceRevisionId` across adaptation, alongside source identity and numeric revision. The exact-token regression test passes in Visualize's current `development` CI. This closes that specific provenance loss; it does not fix the distinct part/image-composition gaps or submit the frame to the browser WebGPU backend.
 - Visualize's `VisualizerSceneSnapshot` supplies immutable scene identity/revision and observer-specific frame creation.
 - Visualize's owned browser WebGPU work is under `samples/Starbase01/WebGpuRunner`.
 - Renderer already exposes observer-relative representation and frame contracts.
 
-The missing proof is the supported Experience-owned browser scene-content path and its connection to Renderer output where applicable. This is being coordinated with [Visualize issue #61](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/61) and [Renderer issue #42](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/issues/42). Source inspection confirms the current seams are not yet an end-to-end browser path: Visualize's `VisualizerSceneSnapshot` is an in-process C# model; its Starbase WebGPU runner is a fixed Starbase-specific scene and observer API; and the Renderer → Visualize adapter proof currently targets CPU/SVG output. GrammarAi must not copy Visualize's backend implementation, invent a parallel frame model, or add third-party rendering technology to bridge the gap.
+The missing proof is the supported Experience-owned browser scene-content path and its connection to Renderer output where applicable. This is being coordinated with [Visualize issue #61](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/61), [Visualize issue #60](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/60), and [Renderer issue #42](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/issues/42). Source inspection confirms the current seams are not yet an end-to-end browser path: Visualize's `VisualizerSceneSnapshot` is an in-process C# model; its Starbase WebGPU runner is a fixed Starbase-specific scene and observer API; the Renderer → Visualize adapter proof currently targets CPU/SVG output; and the adapter still needs explicit decisions/tests for per-part identity and retained image composition. GrammarAi must not copy Visualize's backend implementation, invent a parallel frame model, or add third-party rendering technology to bridge the gap.
 
 ### StoryBuilder authored-scene input
 
@@ -74,12 +74,12 @@ The replacement acceptance requires:
 
 - a documented, versioned Visualize-owned browser capability or host-supported artifact;
 - an Experience-owned, renderer-neutral scene-content input;
-- a tested Renderer-to-Visualize frame handoff where observer-relative representation is applicable, preserving source identity/revision and resource mapping;
+- a tested Renderer-to-Visualize frame handoff where observer-relative representation is applicable, preserving source identity/revision, entity and per-part identity, ordered commands, retained image compositions (or an explicit tested unsupported boundary), and resource mapping;
 - deterministic tests for scene identity/revision, observer/view/viewport changes, resource validation/lifetime, cancellation/replacement, and fail-closed unsupported content as defined by the provider contract;
 - independent desktop, coarse-pointer, keyboard-only, and reduced-motion browser acceptance;
 - visual review for clipping, legibility, scale, contrast, and spatial orientation.
 
-Build and artifact validation, browser acceptance, canonical narrative assignment, and deployment are separate evidence states. No Pages deployment is authorized by this document.
+Build and artifact validation, browser acceptance, canonical narrative assignment, and deployment are separate evidence states. The repository owner has explicitly authorized Pages deployment once the experience is ready (recorded in [GrammarAi #24](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/issues/24)); that authorization does not waive the provider, consumer, browser, provenance, or StoryBuilder acceptance gates described here.
 
 ## 05 — Choose your next step
 
