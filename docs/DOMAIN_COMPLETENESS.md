@@ -28,6 +28,12 @@ This audit deliberately separates implemented behavior from capabilities that ne
 - The audited branch inventory is exactly `development` + `master`; no package publication or protected-branch mutation occurred.
 
 
+## Latest exact-head verification — 2026-12-14
+
+The current public API documentation checkpoint is [development commit 26018a4](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/26018a4b5a0c2eaac5015a15289449e88dcf1c34). Exact-head [Package GrammarAI #49216898101](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49216898101) passed Release build, **162/162 tests**, coverage, package creation, packaged-documentation-path checks, and clean .NET 10 consumer installation/build. The library, test, and consumer builds each reported **0 warnings and 0 errors**; the previous 11 public XML-documentation warnings are cleared without suppression. [Sith Policy #49216898052](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49216898052) passed. The package artifact is a CI verification artifact only: NuGet publication was skipped and 0.1.0-alpha.3 remains unpublished. Branch inventory remains exactly `development` and `master`.
+
+This verifies the documentation/build/test/package slice, not the broader domain gaps listed below. Parser/recognizer capability, source import, semantic analysis, production ProtocolAi identity allocation, host integration, and the Workshop-native Pages rendering path remain separate work.
+
 ## What exists today
 
 | Capability | Current state | Evidence / boundary |
