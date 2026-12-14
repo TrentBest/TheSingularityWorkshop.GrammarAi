@@ -6,13 +6,12 @@
     "master"
   ],
   "actual_branches": [
-    "chore/rename-execution-adoption-doc",
     "development",
     "master"
   ],
-  "branch_count": 3,
-  "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-12-13T23:44:04Z",
-  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49180464797",
-  "triggering_commit": "9281e832da3e51cb683390b486c0ba3ba96dc698"
+  "branch_count": 2,
+  "status": "COMPLIANT",
+  "evaluated_at": "2026-12-14T00:06:37Z",
+  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49182782558",
+  "triggering_commit": "4bda3aa2529860e34d2a4d6fdb19a5e6e1e14a9a"
 }
