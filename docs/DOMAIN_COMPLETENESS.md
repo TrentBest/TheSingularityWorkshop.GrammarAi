@@ -42,6 +42,19 @@ The Language Foundry remains **blocked prototype / not deployable**. Its current
 
 This verifies documentation/build/test/package and branch-policy checkpoints, not completion of the remaining domain integration. Production ProtocolAi identity allocation and request-snapshot host integration remain host-owned consumer work; GrammarAi must not absorb them or add speculative sibling dependencies.
 
+
+## Latest source-to-test documentation checkpoint — 2026-12-14
+
+The public documentation index now maps the implemented typed knowledge-map contracts and bounded grammar resources directly to their owning source files and focused tests. See [DOCUMENTATION_INDEX.md](../DOCUMENTATION_INDEX.md), especially its **Implemented domain API and verification map**. This is a discoverability/documentation change; it does not add runtime behavior or expand the capability claims in this audit.
+
+- Documentation commit: [`9d96bcc`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/9d96bccf242a032504698e29935f1d4332c4c1b5).
+- Exact-head [Package GrammarAI #820](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49225285103) passed: Release build, **162/162 tests**, coverage upload, package creation, packaged-documentation checks, and clean .NET 10 consumer installation/build; library and consumer builds reported **0 warnings and 0 errors**.
+- Exact-head [Sith Policy #585](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49225285069) passed. NuGet publication was skipped; `0.1.0-alpha.3` remains an unpublished candidate.
+- Current `development` head is [`de2ba17`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/de2ba177c9a208663f64b0141d1d05405c74873e), a Sith-policy evidence-only update to `assets/sith-policy.json` recording the successful #585 evaluation. The package/test evidence above is for the immediately preceding source-and-documentation commit `9d96bcc`; no later package run is claimed.
+- Branch inventory remains exactly `development` + `master`. No package publication, Pages deployment, merge, release, or protected-branch mutation occurred.
+
+The source-to-test map complements, rather than replaces, this audit: each bounded resource's exact scope and omissions remain authoritative here. GrammarAi still does not parse arbitrary source text, tokenize input, compile grammars, perform semantic analysis, evaluate CI evidence, authorize actions, or execute proposals.
+
 ## What exists today
 
 | Capability | Current state | Evidence / boundary |
@@ -223,8 +236,7 @@ Lexical grammars, importers, parsers, source diagnostics, Roslyn, ANTLR, and tre
 
 ---
 
-<!-- THE SINGULARITY WORKSHOP FOOTER -->
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
+
 
 
 ### Finalizer declaration follow-up (2026-11-11)
@@ -240,3 +252,8 @@ Lexical grammars, importers, parsers, source diagnostics, Roslyn, ANTLR, and tre
 `SqlSelectGrammar` adds a 45-production, dialect-neutral SELECT core over host-supplied ProtocolAi token identities. It models ordered projection lists, wildcard and expression items, a single FROM source, optional aliases, repeated INNER/LEFT OUTER/RIGHT OUTER joins with ON predicates, optional WHERE clauses, boolean AND/OR/NOT composition with explicit NOT > AND > OR precedence, parenthesized predicates, six comparison operators, optional OUTER on LEFT/RIGHT joins, and IS [NOT] NULL.
 
 This is a reusable structural slice, not a complete SQL standard or vendor dialect. It intentionally does not claim lexical recognition, quoted-identifier or literal syntax, subqueries, grouping, ordering, aggregation, window functions, mutation statements, or dialect conformance. Tokenization, name/type resolution, operator semantics, query planning, authorization, and execution remain host responsibilities. Dialect-specific resources must pin their dialect and version rather than silently extending this shared core.
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
