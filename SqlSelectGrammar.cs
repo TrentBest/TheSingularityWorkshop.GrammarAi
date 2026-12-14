@@ -3,35 +3,65 @@ namespace TheSingularityWorkshop.GrammarAi;
 /// <summary>Vocabulary roles required by the bounded SQL SELECT structural grammar.</summary>
 public enum SqlSelectGrammarToken
 {
+    /// <summary>Begins a SELECT statement.</summary>
     Select,
+    /// <summary>Requests distinct projected rows.</summary>
     Distinct,
+    /// <summary>Retains duplicate projected rows.</summary>
     All,
+    /// <summary>Selects all columns from the source.</summary>
     Star,
+    /// <summary>Separates projection items.</summary>
     Comma,
+    /// <summary>Introduces the source table expression.</summary>
     From,
+    /// <summary>Represents a host-tokenized identifier.</summary>
     Identifier,
+    /// <summary>Introduces an explicit projection or source alias.</summary>
     As,
+    /// <summary>Introduces a join clause.</summary>
     Join,
+    /// <summary>Selects inner-join semantics.</summary>
     Inner,
+    /// <summary>Selects left-outer join semantics.</summary>
     Left,
+    /// <summary>Selects right-outer join semantics.</summary>
     Right,
+    /// <summary>Optional OUTER join modifier.</summary>
     Outer,
+    /// <summary>Introduces a join predicate.</summary>
     On,
+    /// <summary>Introduces the row-filter predicate.</summary>
     Where,
+    /// <summary>Combines predicates conjunctively.</summary>
     And,
+    /// <summary>Combines predicates disjunctively.</summary>
     Or,
+    /// <summary>Negates a predicate.</summary>
     Not,
+    /// <summary>Opens a grouped predicate.</summary>
     OpenParen,
+    /// <summary>Closes a grouped predicate.</summary>
     CloseParen,
+    /// <summary>Equality comparison operator.</summary>
     Equals,
+    /// <summary>Inequality comparison operator.</summary>
     NotEquals,
+    /// <summary>Less-than comparison operator.</summary>
     LessThan,
+    /// <summary>Less-than-or-equal comparison operator.</summary>
     LessThanOrEqual,
+    /// <summary>Greater-than comparison operator.</summary>
     GreaterThan,
+    /// <summary>Greater-than-or-equal comparison operator.</summary>
     GreaterThanOrEqual,
+    /// <summary>Introduces an IS NULL predicate.</summary>
     Is,
+    /// <summary>Represents the SQL NULL keyword.</summary>
     Null,
+    /// <summary>Represents a host-tokenized literal value.</summary>
     Literal,
+    /// <summary>Represents a host-tokenized parameter.</summary>
     Parameter
 }
 
