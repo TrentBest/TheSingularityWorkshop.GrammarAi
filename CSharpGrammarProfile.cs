@@ -13,9 +13,15 @@ public enum CSharpGrammarFeature
 /// <summary>A numeric C# language version, independent of a GrammarAi grammar/schema version.</summary>
 public readonly record struct CSharpLanguageVersion
 {
+    /// <summary>Gets the major C# language version.</summary>
     public int Major { get; }
+    /// <summary>Gets the minor C# language version.</summary>
     public int Minor { get; }
 
+    /// <summary>Initializes a numeric C# language version.</summary>
+    /// <param name="major">The positive major version.</param>
+    /// <param name="minor">The non-negative minor version.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A version component is outside its supported range.</exception>
     public CSharpLanguageVersion(int major, int minor = 0)
     {
         if (major < 1) throw new ArgumentOutOfRangeException(nameof(major));
@@ -28,6 +34,7 @@ public readonly record struct CSharpLanguageVersion
     public bool IsAtLeast(int major, int minor = 0) =>
         Major > major || (Major == major && Minor >= minor);
 
+    /// <summary>Returns the language version in its conventional C# display form.</summary>
     public override string ToString() => Minor == 0
         ? $"C# {Major}"
         : $"C# {Major}.{Minor}";
