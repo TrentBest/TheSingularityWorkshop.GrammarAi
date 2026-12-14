@@ -12,8 +12,14 @@ namespace TheSingularityWorkshop.GrammarAi;
 /// </remarks>
 public static class GrammarStructureProposalCodec
 {
+    /// <summary>Current tagged proposal wire-format version.</summary>
     public const uint CurrentWireVersion = 1;
 
+    /// <summary>Serializes a validated structural instance into its bounded compact JSON proposal.</summary>
+    /// <param name="instance">The structural instance to encode.</param>
+    /// <returns>A deterministic compact JSON representation.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="instance"/> is null.</exception>
+    /// <exception cref="ArgumentException">The encoded proposal exceeds the configured size limit.</exception>
     public static string Serialize(GrammarStructureInstance instance)
     {
         ArgumentNullException.ThrowIfNull(instance);
@@ -62,6 +68,13 @@ public static class GrammarStructureProposalCodec
         return json;
     }
 
+    /// <summary>Deserializes a bounded proposal against the exact supplied grammar definition.</summary>
+    /// <param name="json">The compact JSON proposal.</param>
+    /// <param name="definition">The active definition whose identity and version must match.</param>
+    /// <param name="externalReferenceResolver">Optional host resolver for qualified external references.</param>
+    /// <returns>A validated structural instance.</returns>
+    /// <exception cref="ArgumentNullException">The JSON or definition argument is null.</exception>
+    /// <exception cref="ArgumentException">The proposal is malformed, oversized, incompatible, or structurally invalid.</exception>
     public static GrammarStructureInstance Deserialize(
         string json,
         GrammarStructureDefinition definition,
