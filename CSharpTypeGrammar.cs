@@ -3,15 +3,25 @@ namespace TheSingularityWorkshop.GrammarAi;
 /// <summary>Protocol vocabulary roles required by the bounded C# type grammar.</summary>
 public enum CSharpTypeToken
 {
+    /// <summary>A host-tokenized named-type identifier.</summary>
     Identifier,
+    /// <summary>The qualification separator between named-type segments.</summary>
     Dot,
+    /// <summary>The opening delimiter of a generic type-argument list.</summary>
     LessThan,
+    /// <summary>The closing delimiter of a generic type-argument list.</summary>
     GreaterThan,
+    /// <summary>The separator between type arguments, tuple elements, or array-rank dimensions.</summary>
     Comma,
+    /// <summary>The opening delimiter of an array-rank specifier.</summary>
     OpenBracket,
+    /// <summary>The closing delimiter of an array-rank specifier.</summary>
     CloseBracket,
+    /// <summary>The nullable marker represented by this bounded type grammar.</summary>
     Question,
+    /// <summary>The opening delimiter of a tuple type.</summary>
     OpenParenthesis,
+    /// <summary>The closing delimiter of a tuple type.</summary>
     CloseParenthesis
 }
 
