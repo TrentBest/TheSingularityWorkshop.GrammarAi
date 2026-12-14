@@ -18,7 +18,7 @@ Status discipline: checked means verified in source/tests or by reproducible com
 
 ## Current implementation checkpoint — 2026-12-13 (Workshop-native Language Foundry)
 
-The implementation source checkpoint reviewed here is `6581a64beed718074b1f15fe751b17b27cf45154`; the current `development` HEAD is `69f741c07866e6d136e31ee2ef0ce909b5371506`, an evidence-only Sith-policy refresh. The package/domain implementation remains the bounded structural library described in [DOMAIN_COMPLETENESS.md](DOMAIN_COMPLETENESS.md); this checkpoint records the current evidence and separates that stable package contract from the blocked Pages experience.
+The implementation source checkpoint reviewed here is `6581a64beed718074b1f15fe751b17b27cf45154`; the current `development` HEAD is `4bda3aa2529860e34d2a4d6fdb19a5e6e1e14a9a`, this documentation/evidence refresh. The package/domain implementation remains the bounded structural library described in [DOMAIN_COMPLETENESS.md](DOMAIN_COMPLETENESS.md); this checkpoint records the current evidence and separates that stable package contract from the blocked Pages experience.
 
 **Package and source contract**
 - The source candidate is `0.1.0-alpha.3` targeting `net10.0`; the published `0.1.0-alpha.2` package remains the older .NET 8 baseline. Package publication is not authorized.
