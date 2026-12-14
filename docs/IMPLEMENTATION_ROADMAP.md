@@ -85,6 +85,12 @@ The public token enums for the bounded SQL SELECT, URI-reference, and XML docume
 
 This checkpoint supersedes older Pages descriptions in the numbered backlog. The checklist below remains a living audit backlog: do not mark an item complete merely because a related capability exists; close it only when its stated source, test, example, documentation, and verification evidence is actually present.
 
+### ABNF representation and final public API documentation gaps — 2026-12-14
+
+The public RFC 5234/RFC 7405 structural representation now documents its rule operators, case/radix/form/profile enums, validation findings, finite limits, expression node constructors and properties, rule-definition surface, and grammar-level validation contract. This describes the implemented immutable representation and structural/link validation only; it does not claim source import, parsing, recognizer evaluation, or language-membership testing.
+
+Exact-head [Package GrammarAI #49214964465](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49214964465) passed on [53d527f](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/53d527f9f37648ffb0bb980f4bba0587af8a2038): Release build, **162/162 tests**, coverage, package creation, packaged-documentation-path checks, and clean .NET 10 consumer installation/build. The package remains unpublished 0.1.0-alpha.3; NuGet publication was skipped. The build log contained 11 remaining CS1591 warnings, all isolated to the C# profile, external slot category, and structure-instance relationship/constructor surface. Follow-up XML comments for those members are now committed on development in [cd5412f](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/cd5412f8cb421fac7eef5da0affcf8db58563864), [af4d114](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/af4d114423f1104c6297a9e84334c283a7ee8ce1), and [f9ffa0b](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/f9ffa0b7dc9d650d8408211b585f202a58dae683). Their exact-head build is pending; no zero-warning claim is made yet. No warning suppression was introduced.
+
 ## 00 — Definition of done
 - [ ] Audit source tree, public API, tests, examples, project files, workflows, package metadata, and current NuGet artifact.
 - [ ] Map every public type/member to purpose, invariants, validation, exceptions, and tests.
