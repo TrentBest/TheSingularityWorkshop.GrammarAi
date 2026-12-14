@@ -3,16 +3,27 @@ namespace TheSingularityWorkshop.GrammarAi;
 /// <summary>Vocabulary members required by the RFC 8259 JSON grammar.</summary>
 public enum JsonGrammarToken
 {
+    /// <summary>The opening object delimiter.</summary>
     BeginObject,
+    /// <summary>The closing object delimiter.</summary>
     EndObject,
+    /// <summary>The opening array delimiter.</summary>
     BeginArray,
+    /// <summary>The closing array delimiter.</summary>
     EndArray,
+    /// <summary>The separator between an object member name and its value.</summary>
     Colon,
+    /// <summary>The separator between object members or array elements.</summary>
     Comma,
+    /// <summary>A host-tokenized JSON string value.</summary>
     String,
+    /// <summary>A host-tokenized JSON number value.</summary>
     Number,
+    /// <summary>The JSON true literal.</summary>
     True,
+    /// <summary>The JSON false literal.</summary>
     False,
+    /// <summary>The JSON null literal.</summary>
     Null
 }
 
