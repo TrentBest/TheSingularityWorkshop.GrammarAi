@@ -1,8 +1,14 @@
 # GrammarAi assessment for StoryBuilder
 
-**Consumer coordination:** [StoryBuilder issue #8](https://github.com/TrentBest/StoryBuilder/issues/8)  
-**Current recommendation:** document-only; no direct GrammarAi dependency justified by the current contract  
-**Status:** corrected source-based assessment; awaiting consumer-owner review
+**Consumer coordination:** [StoryBuilder issue #21 — shared Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21) · [legacy importer assessment #8](https://github.com/TrentBest/StoryBuilder/issues/8)  
+**Current recommendation:** document-only; no direct GrammarAi dependency justified by the current StoryBuilder manifest contract  
+**Status:** corrected source-based assessment; shared narrative placement reported to StoryBuilder; no direct package/runtime adoption
+
+## Shared Workshop narrative placement — 2026-12-14
+
+StoryBuilder issue [#21](https://github.com/TrentBest/StoryBuilder/issues/21) now coordinates the shared Workshop universe across repository Pages and Experiences. Its owner directive keeps StoryBuilder authoritative for narrative canon, scene/beat identity, continuity, and visitor navigation while each repository retains its own domain truth and implementation. GrammarAI has reported its role there: an AI-facing structural knowledge-mapping institution that exposes bounded grammar and typed relationship structures over ProtocolAI-owned vocabulary identities.
+
+This narrative coordination does not change the technical adoption recommendation below. StoryBuilder's current fixed manifest importer and `StoryWorkspaceValidator` already own their contract-specific deserialization and cross-record validation. GrammarAI remains document-only unless StoryBuilder later identifies a reusable externally authored structural language whose shared grammar checks add demonstrable value beyond those existing domain validators. The authored-scene-beat manifest is read-only narrative input, not a reason to add a GrammarAI dependency or duplicate StoryBuilder records.
 
 ## What the current source contract actually contains
 
