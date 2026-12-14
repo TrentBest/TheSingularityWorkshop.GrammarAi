@@ -53,7 +53,7 @@ public sealed class CSharp11CompilerCorpusTests
         Assert.True(LanguageVersionFacts.TryParse(version, out var parsed), $"Invalid test language version '{version}'.");
         var errors = Compile(source, parsed).GetDiagnostics()
             .Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error).ToArray();
-        Assert.NotEmpty(errors);
+        Assert.True(errors.Length > 0, $"{name} should be rejected under C# {version}.");
         Assert.Contains(errors, diagnostic => diagnostic.Id is "CS8773" or "CS8936" or "CS8400");
     }
 
