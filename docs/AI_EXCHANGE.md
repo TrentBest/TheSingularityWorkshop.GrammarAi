@@ -156,7 +156,7 @@ This keeps the grammar portable.
 
 ## Design direction: human-readable and machine-readable forms
 
-The Workshop may eventually maintain two manifestations of the same grammar. Today, GrammarDefinition.Describe() provides deterministic diagnostic text, while GrammarStructureProposalCodec serializes typed structural graph proposals as bounded, versioned JSON (canonical v2 output; v1 nested-node input remains readable). A complete serializer for grammar-definition manifests, provider-format adapter, and exchange orchestrator are not implemented in this package.
+The Workshop may eventually maintain two manifestations of the same grammar. Today, GrammarDefinition.Describe() provides deterministic diagnostic text, while GrammarStructureProposalCodec serializes typed structural graph proposals as bounded JSON using the single current tagged proposal format (marker 1); unpublished untagged development tuples are not read. A complete serializer for grammar-definition manifests, provider-format adapter, and exchange orchestrator are not implemented in this package.
 
 ### Human-readable
 
@@ -223,7 +223,7 @@ resolution    rejection
 host policy
 ```
 
-The current GrammarAi package validates grammar-definition invariants and typed structural graph instances. GrammarStructureProposalCodec.Deserialize validates the bounded v1/v2 structural proposal contract against a caller-selected definition and, for external category values, a host-supplied resolver. It does not parse arbitrary model text, validate arbitrary responses against the production grammar, or establish semantic correctness; those remain host-side responsibilities.
+The current GrammarAi package validates grammar-definition invariants and typed structural graph instances. GrammarStructureProposalCodec.Deserialize validates the single current tagged structural proposal format (marker 1) against a caller-selected definition and, for external category values, a host-supplied resolver. It does not parse arbitrary model text, validate arbitrary responses against the production grammar, or establish semantic correctness; those remain host-side responsibilities.
 
 ProtocolAI establishes what referenced identities mean.
 
@@ -401,7 +401,7 @@ GrammarAi remains free of execution, providers, GUI frameworks, and API credenti
 - [Examples](EXAMPLES.md)
 - [Grammar definition tests](../tests/GrammarAi.Tests/GrammarDefinitionTests.cs)
 - [Typed structural instance and proposal codec tests](../tests/GrammarAi.Tests/GrammarStructureInstanceTests.cs)
-- [Typed structural schema and v1/v2 wire contract](STRUCTURAL_SCHEMA.md)
+- [Typed structural schema and current tagged proposal contract](STRUCTURAL_SCHEMA.md)
 
 ---
 
