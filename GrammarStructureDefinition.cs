@@ -12,6 +12,17 @@ public sealed class GrammarStructureDefinition
     private readonly IReadOnlyList<GrammarNodeDefinition> _nodes;
     private readonly IReadOnlyList<GrammarSlotDefinition> _slots;
 
+    /// <summary>
+    /// Initializes an immutable typed node-and-slot schema.
+    /// </summary>
+    /// <param name="id">A nonzero identity for this structure definition.</param>
+    /// <param name="name">A nonblank human-readable name within the configured name limit.</param>
+    /// <param name="nodes">The grammar-owned node kinds, with unique identities.</param>
+    /// <param name="slots">The typed slots, with unique identities and references to declared owner/target nodes.</param>
+    /// <param name="version">A positive schema version; defaults to <c>1</c>.</param>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="id"/> or <paramref name="version"/> is zero.</exception>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="nodes"/> or <paramref name="slots"/> is null.</exception>
+    /// <exception cref="ArgumentException">Thrown when names, counts, identities, null entries, or slot node references violate the schema constraints.</exception>
     public GrammarStructureDefinition(
         ulong id,
         string name,
