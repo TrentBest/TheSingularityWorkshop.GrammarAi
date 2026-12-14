@@ -6,6 +6,7 @@ namespace TheSingularityWorkshop.GrammarAi;
 /// <summary>Identifies a ProtocolAi event contract without copying or owning its payload type.</summary>
 public sealed record ObserverProtocolReference
 {
+    /// <summary>Creates a reference to a versioned ProtocolAi event schema and payload identity.</summary>
     public ObserverProtocolReference(string schema, int schemaVersion, string eventKind, string payloadType)
     {
         Schema = Required(schema, nameof(schema), 256);
@@ -15,9 +16,13 @@ public sealed record ObserverProtocolReference
         PayloadType = Required(payloadType, nameof(payloadType), 256);
     }
 
+    /// <summary>Gets the opaque schema identifier owned by ProtocolAi.</summary>
     public string Schema { get; }
+    /// <summary>Gets the positive version of the referenced event schema.</summary>
     public int SchemaVersion { get; }
+    /// <summary>Gets the event kind within the referenced schema.</summary>
     public string EventKind { get; }
+    /// <summary>Gets the opaque payload type identity.</summary>
     public string PayloadType { get; }
 
     internal static string Required(string value, string parameter, int max)
@@ -31,6 +36,7 @@ public sealed record ObserverProtocolReference
 /// <summary>Exact repository candidate to which an observer definition is bound.</summary>
 public sealed record ObserverCandidateScope
 {
+    /// <summary>Creates an exact repository, fully qualified Git ref, and commit binding.</summary>
     public ObserverCandidateScope(string repository, string candidateRef, string candidateSha)
     {
         Repository = ObserverProtocolReference.Required(repository, nameof(repository), 256);
@@ -47,20 +53,38 @@ public sealed record ObserverCandidateScope
         CandidateSha = CandidateSha.ToLowerInvariant();
     }
 
+    /// <summary>Gets the canonical owner/name repository identity.</summary>
     public string Repository { get; }
+    /// <summary>Gets the fully qualified, non-wildcard Git ref.</summary>
     public string CandidateRef { get; }
+    /// <summary>Gets the normalized full Git object identifier.</summary>
     public string CandidateSha { get; }
 }
 
 /// <summary>Supported scalar evidence types. No arbitrary expression or executable value is accepted.</summary>
-public enum ObserverEvidenceValueKind { Boolean, Integer, Text }
+public enum ObserverEvidenceValueKind
+{
+    /// <summary>A Boolean scalar.</summary>
+    Boolean,
+    /// <summary>A signed 64-bit integer scalar.</summary>
+    Integer,
+    /// <summary>A bounded non-empty text scalar.</summary>
+    Text
+}public enum ObserverEvidenceValueKind { Boolean, Integer, Text }
 
 /// <summary>Supported evidence comparison operations.</summary>
-public enum ObserverEvidenceOperator { Present, Equals }
+public enum ObserverEvidenceOperator
+{
+    /// <summary>Requires the named evidence field to be present.</summary>
+    Present,
+    /// <summary>Requires the named evidence field to equal a typed literal.</summary>
+    Equals
+}public enum ObserverEvidenceOperator { Present, Equals }
 
 /// <summary>A typed scalar literal used by a bounded evidence predicate.</summary>
 public sealed record ObserverEvidenceValue
 {
+    /// <summary>Creates a scalar evidence literal with exactly one value matching <paramref name="kind"/>.</summary>
     public ObserverEvidenceValue(ObserverEvidenceValueKind kind, bool? boolean, long? integer, string? text)
     {
         if (!Enum.IsDefined(kind)) throw new ArgumentOutOfRangeException(nameof(kind));
@@ -81,13 +105,20 @@ public sealed record ObserverEvidenceValue
         Text = text;
     }
 
+    /// <summary>Gets the declared scalar kind.</summary>
     public ObserverEvidenceValueKind Kind { get; }
+    /// <summary>Gets the Boolean value when <see cref="Kind"/> is <see cref="ObserverEvidenceValueKind.Boolean"/>.</summary>
     public bool? Boolean { get; }
+    /// <summary>Gets the integer value when <see cref="Kind"/> is <see cref="ObserverEvidenceValueKind.Integer"/>.</summary>
     public long? Integer { get; }
+    /// <summary>Gets the text value when <see cref="Kind"/> is <see cref="ObserverEvidenceValueKind.Text"/>.</summary>
     public string? Text { get; }
 
+    /// <summary>Creates a Boolean evidence literal.</summary>
     public static ObserverEvidenceValue FromBoolean(bool value) => new(ObserverEvidenceValueKind.Boolean, value, null, null);
+    /// <summary>Creates an integer evidence literal.</summary>
     public static ObserverEvidenceValue FromInteger(long value) => new(ObserverEvidenceValueKind.Integer, null, value, null);
+    /// <summary>Creates a bounded text evidence literal.</summary>
     public static ObserverEvidenceValue FromText(string value)
     {
         if (string.IsNullOrWhiteSpace(value)) throw new ArgumentException("Evidence text cannot be empty.", nameof(value));
@@ -99,6 +130,7 @@ public sealed record ObserverEvidenceValue
 /// <summary>One typed requirement over a named field in an external evidence packet referenced by protocol provenance.</summary>
 public sealed record ObserverEvidencePredicate
 {
+    /// <summary>Creates a typed presence or equality requirement over one externally supplied evidence field.</summary>
     public ObserverEvidencePredicate(string evidenceId, string evidenceField, ObserverEvidenceValueKind valueKind,
         ObserverEvidenceOperator operation, ObserverEvidenceValue? expectedValue = null)
     {
@@ -117,16 +149,22 @@ public sealed record ObserverEvidencePredicate
         ExpectedValue = expectedValue;
     }
 
+    /// <summary>Gets the unique evidence identity referenced by the predicate.</summary>
     public string EvidenceId { get; }
+    /// <summary>Gets the field name within the externally defined evidence packet.</summary>
     public string EvidenceField { get; }
+    /// <summary>Gets the required scalar kind for the evidence field.</summary>
     public ObserverEvidenceValueKind ValueKind { get; }
+    /// <summary>Gets the presence or equality operation.</summary>
     public ObserverEvidenceOperator Operation { get; }
+    /// <summary>Gets the typed equality literal, or <see langword="null"/> for a presence check.</summary>
     public ObserverEvidenceValue? ExpectedValue { get; }
 }
 
 /// <summary>Named intent to request a gate transition; it does not change the gate.</summary>
 public sealed record ObserverGateTransitionIntent
 {
+    /// <summary>Creates a non-executing intent targeting a versioned external gate.</summary>
     public ObserverGateTransitionIntent(string gateId, string gateVersion, string successState = "Satisfied")
     {
         GateId = ObserverProtocolReference.Required(gateId, nameof(gateId), 256);
@@ -136,24 +174,43 @@ public sealed record ObserverGateTransitionIntent
             throw new ArgumentException("The first observer grammar version may only express the Satisfied success intent.", nameof(successState));
     }
 
+    /// <summary>Gets the external gate identity.</summary>
     public string GateId { get; }
+    /// <summary>Gets the external gate version.</summary>
     public string GateVersion { get; }
+    /// <summary>Gets the permitted success-state intent.</summary>
     public string SuccessState { get; }
 }
 
 /// <summary>Defines what a consumer should do when the predicate is not definitively true.</summary>
-public enum ObserverNonSuccessBehavior { NoTransition, DiagnosticOnly }
+public enum ObserverNonSuccessBehavior
+{
+    /// <summary>Requests no transition when evidence is not definitively true.</summary>
+    NoTransition,
+    /// <summary>Allows a consumer to emit a diagnostic without requesting a transition.</summary>
+    DiagnosticOnly
+}public enum ObserverNonSuccessBehavior { NoTransition, DiagnosticOnly }
 
 /// <summary>Defines how a failed, cancelled, or otherwise unsuccessful source event is handled.</summary>
-public enum ObserverFailureBehavior { NoTransition, DiagnosticOnly }
+public enum ObserverFailureBehavior
+{
+    /// <summary>Requests no transition when the source event fails or is cancelled.</summary>
+    NoTransition,
+    /// <summary>Allows a consumer to emit a diagnostic for an unsuccessful source event.</summary>
+    DiagnosticOnly
+}public enum ObserverFailureBehavior { NoTransition, DiagnosticOnly }
 
 /// <summary>Versioned, bounded observer condition/action data. It never evaluates evidence or executes an action.</summary>
 public sealed record ObserverGrammarDefinition
 {
+    /// <summary>Gets the stable schema identifier for observer definitions.</summary>
     public const string CurrentSchema = "TheSingularityWorkshop.GrammarAi.Observer";
+    /// <summary>Gets the current observer-definition schema version.</summary>
     public const int CurrentSchemaVersion = 1;
+    /// <summary>Gets the maximum number of evidence predicates permitted in one definition.</summary>
     public const int MaxEvidencePredicates = 64;
 
+    /// <summary>Creates a bounded observer definition from opaque protocol references and typed evidence requirements.</summary>
     public ObserverGrammarDefinition(string observerId, string observerVersion, ObserverProtocolReference registrationRequest,
         ObserverProtocolReference sourceEvent, ObserverCandidateScope candidate,
         IReadOnlyList<ObserverEvidencePredicate> evidence,
@@ -181,16 +238,27 @@ public sealed record ObserverGrammarDefinition
         FailureBehavior = failureBehavior;
     }
 
+    /// <summary>Gets the stable schema identifier.</summary>
     public string Schema => CurrentSchema;
+    /// <summary>Gets the schema version.</summary>
     public int SchemaVersion => CurrentSchemaVersion;
+    /// <summary>Gets the observer identity.</summary>
     public string ObserverId { get; }
+    /// <summary>Gets the observer-definition version.</summary>
     public string ObserverVersion { get; }
+    /// <summary>Gets the ProtocolAi registration-request contract reference.</summary>
     public ObserverProtocolReference RegistrationRequest { get; }
+    /// <summary>Gets the ProtocolAi source-event contract reference.</summary>
     public ObserverProtocolReference SourceEvent { get; }
+    /// <summary>Gets the exact candidate repository/ref/SHA binding.</summary>
     public ObserverCandidateScope Candidate { get; }
+    /// <summary>Gets the immutable ordered evidence requirements.</summary>
     public IReadOnlyList<ObserverEvidencePredicate> Evidence { get; }
+    /// <summary>Gets the external gate transition intent requested on success.</summary>
     public ObserverGateTransitionIntent SuccessAction { get; }
+    /// <summary>Gets the behavior requested when evidence is false, unknown, or incomplete.</summary>
     public ObserverNonSuccessBehavior NonSuccessBehavior { get; }
+    /// <summary>Gets the behavior requested when the source event is unsuccessful.</summary>
     public ObserverFailureBehavior FailureBehavior { get; }
 
     /// <summary>Rejects an event whose repository, ref, or candidate SHA differs from this observer's exact binding.</summary>
@@ -216,11 +284,22 @@ public sealed record ObserverGrammarDefinition
 }
 
 /// <summary>Explicit result vocabulary shared with ProtocolAi; values are data, not computed here.</summary>
-public enum ObserverEvaluationState { True, False, Unknown, Incomplete }
+public enum ObserverEvaluationState
+{
+    /// <summary>All required evidence predicates evaluated true by an external evaluator.</summary>
+    True,
+    /// <summary>At least one required predicate evaluated false.</summary>
+    False,
+    /// <summary>The available evidence does not establish a true or false result.</summary>
+    Unknown,
+    /// <summary>One or more required evidence identities are missing.</summary>
+    Incomplete
+}public enum ObserverEvaluationState { True, False, Unknown, Incomplete }
 
 /// <summary>Strict JSON codec for the versioned observer grammar document.</summary>
 public static class ObserverGrammarJson
 {
+    /// <summary>Gets the maximum accepted serialized observer document length.</summary>
     public const int MaxDocumentCharacters = 65_536;
 
     private static readonly JsonSerializerOptions Options = new()
@@ -231,12 +310,14 @@ public static class ObserverGrammarJson
         Converters = { new JsonStringEnumConverter() }
     };
 
+    /// <summary>Serializes an observer definition using the strict versioned JSON representation.</summary>
     public static string Serialize(ObserverGrammarDefinition definition)
     {
         ArgumentNullException.ThrowIfNull(definition);
         return JsonSerializer.Serialize(definition, Options);
     }
 
+    /// <summary>Deserializes and validates a strict versioned observer definition document.</summary>
     public static ObserverGrammarDefinition Deserialize(string json)
     {
         if (string.IsNullOrWhiteSpace(json)) throw new ArgumentException("Observer grammar JSON is required.", nameof(json));
