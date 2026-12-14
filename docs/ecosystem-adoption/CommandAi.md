@@ -1,3 +1,6 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
+
 # GrammarAi assessment for CommandAi
 
 **Consumer coordination:** [CommandAi issue #10](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/issues/10)  
@@ -9,11 +12,11 @@
 
 CommandAi owns atomic command and proposal contracts, codecs, compatibility, limits, and command semantics. Its enriched atomic-command candidate now supports an optional opaque GrammarAi body:
 
-- `body.grammarWireVersion` carries a positive wire-version value;
+- `body.grammarWireVersion` carries the positive current GrammarAI proposal marker (`1`);
 - `body.payloadBase64` carries the canonical Base64 representation of the exact GrammarAi body wire bytes;
 - the decoded payload is bounded at 32 KiB per command and 128 KiB per proposal, independently of existing envelope/literal limits;
 - body-absent enriched commands and the compact legacy `Command=` representation remain unchanged;
-- unknown positive GrammarAi wire versions are preserved opaquely for GrammarAi to accept or reject;
+- CommandAi preserves unknown positive markers opaquely; GrammarAI currently accepts only marker `1` and does not decode an alternate development-era tuple shape;
 - CommandAi validates framing, canonical Base64, non-empty bytes, and resource bounds, but does not parse grammar nodes, resolve grammar definitions, or validate node/slot/protocol references.
 
 This is the correct ownership split: CommandAi transports a bounded optional grammar payload; GrammarAi owns grammar decoding and structural validation; the trusted host owns active-definition resolution, request context, live-state policy, authorization, approval, and execution.
