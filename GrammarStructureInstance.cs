@@ -8,6 +8,10 @@ namespace TheSingularityWorkshop.GrammarAi;
 /// </remarks>
 public sealed record GrammarNodeInstance
 {
+    /// <summary>Creates a node instance associated with a schema node definition.</summary>
+    /// <param name="id">Non-zero identity of this instance within its containing structure.</param>
+    /// <param name="nodeDefinitionId">Non-zero identity of the schema node kind represented.</param>
+    /// <exception cref="ArgumentOutOfRangeException">Either identity is zero.</exception>
     public GrammarNodeInstance(ulong id, ulong nodeDefinitionId)
     {
         if (id == 0) throw new ArgumentOutOfRangeException(nameof(id));
@@ -32,6 +36,11 @@ public sealed record GrammarNodeInstance
 /// </remarks>
 public sealed record GrammarRelationship
 {
+    /// <summary>Creates a relationship whose value is another node instance.</summary>
+    /// <param name="parentInstanceId">Non-zero parent node-instance identity.</param>
+    /// <param name="slotId">Non-zero schema slot identity.</param>
+    /// <param name="childInstanceId">Non-zero child node-instance identity.</param>
+    /// <exception cref="ArgumentOutOfRangeException">Any supplied identity is zero.</exception>
     public GrammarRelationship(ulong parentInstanceId, ulong slotId, ulong childInstanceId)
     {
         if (parentInstanceId == 0) throw new ArgumentOutOfRangeException(nameof(parentInstanceId));
@@ -42,6 +51,11 @@ public sealed record GrammarRelationship
         ChildInstanceIdValue = childInstanceId;
     }
 
+    /// <summary>Creates a relationship whose value is an externally resolved protocol reference.</summary>
+    /// <param name="parentInstanceId">Non-zero parent node-instance identity.</param>
+    /// <param name="slotId">Non-zero schema slot identity.</param>
+    /// <param name="externalReference">Non-zero protocol and symbol identities for the external value.</param>
+    /// <exception cref="ArgumentOutOfRangeException">The parent, slot, protocol, or symbol identity is zero.</exception>
     public GrammarRelationship(ulong parentInstanceId, ulong slotId, GrammarProtocolReference externalReference)
     {
         if (parentInstanceId == 0) throw new ArgumentOutOfRangeException(nameof(parentInstanceId));
@@ -53,12 +67,16 @@ public sealed record GrammarRelationship
         ExternalReference = externalReference;
     }
 
+    /// <summary>Gets the parent node-instance identity.</summary>
     public ulong ParentInstanceId { get; }
+    /// <summary>Gets the schema slot identity that types this relationship.</summary>
     public ulong SlotId { get; }
     /// <summary>Gets the child node identity; throws when this relationship carries an external value.</summary>
     public ulong ChildInstanceId => ChildInstanceIdValue ??
         throw new InvalidOperationException("This relationship carries an external protocol reference, not a child node.");
+    /// <summary>Gets the external protocol value, or null when this relationship targets a child node.</summary>
     public GrammarProtocolReference? ExternalReference { get; }
+    /// <summary>Gets whether this relationship carries an external protocol value.</summary>
     public bool IsExternal => ExternalReference.HasValue;
     private ulong? ChildInstanceIdValue { get; }
 }
@@ -78,6 +96,13 @@ public sealed class GrammarStructureInstance
     private readonly IReadOnlyList<GrammarRelationship> _relationships;
     private readonly IReadOnlyDictionary<ulong, GrammarNodeInstance> _nodesById;
 
+    /// <summary>Creates an immutable graph and validates every node, relationship, slot, and required occurrence.</summary>
+    /// <param name="definition">Schema defining node kinds and typed relationship slots.</param>
+    /// <param name="nodes">Node instances in their preserved declaration order.</param>
+    /// <param name="relationships">Typed relationships in their preserved order.</param>
+    /// <param name="externalReferenceResolver">Host-supplied resolver required when any relationship carries an external protocol reference.</param>
+    /// <exception cref="ArgumentNullException">A required input collection or schema is null.</exception>
+    /// <exception cref="ArgumentException">An identity, target, external reference, or occurrence constraint is invalid.</exception>
     public GrammarStructureInstance(
         GrammarStructureDefinition definition,
         IEnumerable<GrammarNodeInstance> nodes,
