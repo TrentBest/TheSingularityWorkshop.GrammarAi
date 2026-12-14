@@ -70,7 +70,7 @@ public enum ObserverEvidenceValueKind
     Integer,
     /// <summary>A bounded non-empty text scalar.</summary>
     Text
-} { Boolean, Integer, Text }
+}
 
 /// <summary>Supported evidence comparison operations.</summary>
 public enum ObserverEvidenceOperator
@@ -79,7 +79,7 @@ public enum ObserverEvidenceOperator
     Present,
     /// <summary>Requires the named evidence field to equal a typed literal.</summary>
     Equals
-} { Present, Equals }
+}
 
 /// <summary>A typed scalar literal used by a bounded evidence predicate.</summary>
 public sealed record ObserverEvidenceValue
@@ -189,7 +189,7 @@ public enum ObserverNonSuccessBehavior
     NoTransition,
     /// <summary>Allows a consumer to emit a diagnostic without requesting a transition.</summary>
     DiagnosticOnly
-} { NoTransition, DiagnosticOnly }
+}
 
 /// <summary>Defines how a failed, cancelled, or otherwise unsuccessful source event is handled.</summary>
 public enum ObserverFailureBehavior
@@ -198,7 +198,7 @@ public enum ObserverFailureBehavior
     NoTransition,
     /// <summary>Allows a consumer to emit a diagnostic for an unsuccessful source event.</summary>
     DiagnosticOnly
-} { NoTransition, DiagnosticOnly }
+}
 
 /// <summary>Versioned, bounded observer condition/action data. It never evaluates evidence or executes an action.</summary>
 public sealed record ObserverGrammarDefinition
@@ -294,7 +294,7 @@ public enum ObserverEvaluationState
     Unknown,
     /// <summary>One or more required evidence identities are missing.</summary>
     Incomplete
-} { True, False, Unknown, Incomplete }
+}
 
 /// <summary>Strict JSON codec for the versioned observer grammar document.</summary>
 public static class ObserverGrammarJson
