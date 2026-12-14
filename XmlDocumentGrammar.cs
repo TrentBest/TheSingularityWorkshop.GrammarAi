@@ -3,15 +3,25 @@ namespace TheSingularityWorkshop.GrammarAi;
 /// <summary>Vocabulary roles required by the bounded XML 1.0 document-structure grammar.</summary>
 public enum XmlDocumentGrammarToken
 {
+    /// <summary>Represents the opaque XML declaration token.</summary>
     XmlDeclaration,
+    /// <summary>Represents the opaque document type declaration token.</summary>
     DoctypeDeclaration,
+    /// <summary>Represents an XML comment token.</summary>
     Comment,
+    /// <summary>Represents an XML processing instruction token.</summary>
     ProcessingInstruction,
+    /// <summary>Represents an opaque non-empty element start tag.</summary>
     StartTag,
+    /// <summary>Represents an opaque empty-element tag.</summary>
     EmptyElementTag,
+    /// <summary>Represents an opaque element end tag.</summary>
     EndTag,
+    /// <summary>Represents an opaque character-data token.</summary>
     CharacterData,
+    /// <summary>Represents an opaque entity or character reference token.</summary>
     Reference,
+    /// <summary>Represents an opaque CDATA section token.</summary>
     CDataSection
 }
 
