@@ -55,8 +55,12 @@ public sealed class CSharpGrammarProfile
     public static CSharpGrammarProfile WorkshopBaseline { get; } =
         new(new CSharpLanguageVersion(11));
 
+    /// <summary>Gets the language version described by this profile.</summary>
     public CSharpLanguageVersion LanguageVersion { get; }
 
+    /// <summary>Creates a profile for the supplied C# language version.</summary>
+    /// <param name="languageVersion">Version whose selected feature availability is described.</param>
+    /// <exception cref="ArgumentOutOfRangeException">The language version has an invalid major or minor component.</exception>
     public CSharpGrammarProfile(CSharpLanguageVersion languageVersion)
     {
         if (languageVersion.Major < 1 || languageVersion.Minor < 0)
