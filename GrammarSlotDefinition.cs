@@ -8,6 +8,15 @@ public sealed record GrammarSlotDefinition
         int minimumOccurrences = 1, int? maximumOccurrences = 1)
         : this(id, ownerNodeId, name, GrammarSlotTarget.Node(targetNodeId), minimumOccurrences, maximumOccurrences) { }
 
+    /// <summary>Initializes a typed relationship slot.</summary>
+    /// <param name="id">Stable non-zero slot identity.</param>
+    /// <param name="ownerNodeId">Stable identity of the owning node definition.</param>
+    /// <param name="name">Human-readable slot name.</param>
+    /// <param name="target">Node or external ProtocolAi category accepted by the slot.</param>
+    /// <param name="minimumOccurrences">Minimum number of relationships required.</param>
+    /// <param name="maximumOccurrences">Maximum number of relationships, or null for unbounded.</param>
+    /// <exception cref="ArgumentException">The name is invalid or the occurrence bounds conflict.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">An identity, target, or occurrence bound is invalid.</exception>
     public GrammarSlotDefinition(ulong id, ulong ownerNodeId, string name, GrammarSlotTarget target,
         int minimumOccurrences = 1, int? maximumOccurrences = 1)
     {
@@ -32,9 +41,13 @@ public sealed record GrammarSlotDefinition
         MaximumOccurrences = maximumOccurrences;
     }
 
+    /// <summary>Gets the stable slot identity.</summary>
     public ulong Id { get; }
+    /// <summary>Gets the owning node-definition identity.</summary>
     public ulong OwnerNodeId { get; }
+    /// <summary>Gets the slot's human-readable name.</summary>
     public string Name { get; }
+    /// <summary>Gets the typed node or external-category target.</summary>
     public GrammarSlotTarget Target { get; }
     /// <summary>Gets the node target for legacy callers; throws for an external-category slot.</summary>
     public ulong TargetNodeId => Target.Kind == GrammarSlotTargetKind.Node
@@ -43,6 +56,8 @@ public sealed record GrammarSlotDefinition
     public ulong TargetProtocolCategoryId => Target.Kind == GrammarSlotTargetKind.ExternalProtocolCategory
         ? Target.Id
         : throw new InvalidOperationException("This slot targets a GrammarAi node kind.");
+    /// <summary>Gets the minimum number of relationships required by this slot.</summary>
     public int MinimumOccurrences { get; }
+    /// <summary>Gets the maximum number of relationships, or null when unbounded.</summary>
     public int? MaximumOccurrences { get; }
 }
