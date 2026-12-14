@@ -3,7 +3,7 @@
 
 # GrammarAi domain completeness audit
 
-**Audit scope:** current `development` implementation and documentation (snapshot 2026-12-12 UTC)  
+**Audit scope:** current `development` implementation and documentation (snapshot 2026-12-14 UTC)  
 **Current source package candidate:** `0.1.0-alpha.3` (`net10.0`); published package remains `0.1.0-alpha.2` (.NET 8)  
 **Status:** integer-first typed structural mapping, versioned proposal codec, bounded ABNF representation, and multiple domain-specific grammar resources are implemented; parsing, semantic analysis, and broader host integration remain outside the core or in progress.
 
@@ -20,6 +20,13 @@ Cross-repository ownership: ProtocolAi owns global vocabulary/category/member id
 See the [Knowledge Mapping Model](KNOWLEDGE_MAPPING_MODEL.md) for the intended architecture and conceptual C# control-flow mapping. Compiler/parser integrations may be useful optional adapters, but they are not the definition of GrammarAi.
 
 This audit deliberately separates implemented behavior from capabilities that need design and implementation.
+
+## Exact-revision verification — 2026-12-14
+
+- [Package GrammarAI #49186821848](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49186821848) passed on documentation/source revision `836ee0fe45f31f55854e1969cc0fc689ed3773d0`: Release build, test/coverage, package creation, packaged-documentation-path checks, clean-consumer installation, and artifact uploads. NuGet publication was skipped.
+- [Sith Policy #49186821869](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49186821869) passed on that same revision.
+- The current `development` ref subsequently advanced to `4494e2f84747c06243c679a5e9dca39ec2dc5ecb` through the automated Sith evidence refresh of `assets/sith-policy.json` only. No library implementation or documentation content changed after the package-tested revision.
+
 
 ## What exists today
 
