@@ -138,7 +138,6 @@ public sealed class AbnfRuleReference : AbnfExpression
     /// <param name="name">Rule name; references are linked case-insensitively.</param>
     public AbnfRuleReference(string name) { AbnfNames.RequireValid(name, nameof(name)); Name = name; }
     /// <summary>Gets the referenced rule name, preserving its supplied spelling.</summary>
-    /// <summary>Gets the rule name, preserving its supplied spelling.</summary>
     public string Name { get; }
 }
 /// <summary>ASCII character string with explicit RFC 5234/RFC 7405 case behavior.</summary>
@@ -212,7 +211,6 @@ public sealed class AbnfGroup : AbnfExpression
     /// <param name="expression">Grouped expression.</param>
     public AbnfGroup(AbnfExpression expression) => Expression = expression ?? throw new ArgumentNullException(nameof(expression));
     /// <summary>Gets the grouped expression.</summary>
-    /// <summary>Gets the expression contributed by this definition.</summary>
     public AbnfExpression Expression { get; }
 }
 /// <summary>Explicit optional expression, equivalent in recognition to repetition 0..1.</summary>
@@ -221,6 +219,7 @@ public sealed class AbnfOption : AbnfExpression
     /// <summary>Creates an optional expression node (zero or one occurrence).</summary>
     /// <param name="expression">Optional expression.</param>
     public AbnfOption(AbnfExpression expression) => Expression = expression ?? throw new ArgumentNullException(nameof(expression));
+    /// <summary>Gets the optional expression.</summary>
     public AbnfExpression Expression { get; }
 }
 /// <summary>One source-ordered definition or incremental contribution to an ABNF rule.</summary>
@@ -236,9 +235,11 @@ public sealed class AbnfRuleDefinition
         if (!Enum.IsDefined(@operator)) throw new ArgumentOutOfRangeException(nameof(@operator));
         Name = name; Operator = @operator; Expression = expression ?? throw new ArgumentNullException(nameof(expression));
     }
+    /// <summary>Gets the rule name, preserving its supplied spelling.</summary>
     public string Name { get; }
     /// <summary>Gets whether this is an initial or incremental rule definition.</summary>
     public AbnfRuleOperator Operator { get; }
+    /// <summary>Gets the expression contributed by this definition.</summary>
     public AbnfExpression Expression { get; }
 }
 
