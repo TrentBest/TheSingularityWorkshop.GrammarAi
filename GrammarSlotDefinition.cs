@@ -53,6 +53,7 @@ public sealed record GrammarSlotDefinition
     public ulong TargetNodeId => Target.Kind == GrammarSlotTargetKind.Node
         ? Target.Id
         : throw new InvalidOperationException("This slot targets an external ProtocolAi category.");
+    /// <summary>Gets the external ProtocolAi category identity; throws for a node-target slot.</summary>
     public ulong TargetProtocolCategoryId => Target.Kind == GrammarSlotTargetKind.ExternalProtocolCategory
         ? Target.Id
         : throw new InvalidOperationException("This slot targets a GrammarAi node kind.");
