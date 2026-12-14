@@ -171,9 +171,44 @@ jobs:
           fi
           echo "PASS: publication branch policy is satisfied."
 
+  workshop-rendering-publication-gate:
+    name: Reject the provisional renderer before publication
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy == true
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Require a non-Three.js visitor runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          page = Path("docs/site/index.html").read_text(encoding="utf-8")
+          forbidden = (
+              r"three\\.module\\.js",
+              r"\\bthree\\.js\\b",
+              r"from\\s+[\"']three[\"']",
+              r"<script\\s+type=[\"']importmap[\"']",
+          )
+          matches = [pattern for pattern in forbidden if re.search(pattern, page, re.IGNORECASE)]
+          if matches:
+              raise SystemExit(
+                  "Publication blocked: docs/site/index.html still contains the rejected "
+                  "Three.js/import-map prototype. Replace it with the documented, "
+                  "versioned Workshop Renderer → Visualize path before deployment."
+              )
+          print("PASS: no rejected Three.js runtime/import-map markers remain in the visitor entry point.")
+          PY
+
   deploy:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true
-    needs: [verify, sith-publication-gate]
+    needs: [verify, sith-publication-gate, workshop-rendering-publication-gate]
     permissions:
       pages: write
       id-token: write
