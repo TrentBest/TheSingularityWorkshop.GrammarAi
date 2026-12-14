@@ -3,28 +3,51 @@ namespace TheSingularityWorkshop.GrammarAi;
 /// <summary>Vocabulary members required by the layered C# expression grammar.</summary>
 public enum CSharpExpressionToken
 {
+    /// <summary>A host-tokenized identifier used as an expression primary or member name.</summary>
     Identifier,
+    /// <summary>A host-tokenized literal expression value.</summary>
     Literal,
+    /// <summary>The opening delimiter of a parenthesized expression or argument list.</summary>
     OpenParenthesis,
+    /// <summary>The closing delimiter of a parenthesized expression or argument list.</summary>
     CloseParenthesis,
+    /// <summary>The assignment operator token.</summary>
     Assignment,
+    /// <summary>The logical OR operator token.</summary>
     LogicalOr,
+    /// <summary>The logical AND operator token.</summary>
     LogicalAnd,
+    /// <summary>An equality or inequality operator token.</summary>
     Equality,
+    /// <summary>A relational comparison operator token.</summary>
     Relational,
+    /// <summary>An addition or subtraction operator token.</summary>
     Additive,
+    /// <summary>A multiplication, division, or remainder operator token.</summary>
     Multiplicative,
+    /// <summary>A unary prefix operator token.</summary>
     Unary,
+    /// <summary>The member-access separator.</summary>
     Dot,
+    /// <summary>The separator between invocation arguments.</summary>
     Comma,
+    /// <summary>The opening delimiter of an element-access argument list.</summary>
     OpenBracket,
+    /// <summary>The closing delimiter of an element-access argument list.</summary>
     CloseBracket,
+    /// <summary>The null-coalescing operator token.</summary>
     NullCoalescing,
+    /// <summary>The question marker introducing a conditional expression's true branch.</summary>
     ConditionalQuestion,
+    /// <summary>The separator between conditional-expression branches.</summary>
     Colon,
+    /// <summary>The bitwise OR operator token.</summary>
     BitwiseOr,
+    /// <summary>The bitwise exclusive-OR operator token.</summary>
     BitwiseXor,
+    /// <summary>The bitwise AND operator token.</summary>
     BitwiseAnd,
+    /// <summary>A left- or right-shift operator token.</summary>
     Shift
 }
 
