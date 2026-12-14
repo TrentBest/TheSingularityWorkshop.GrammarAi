@@ -3,17 +3,29 @@ namespace TheSingularityWorkshop.GrammarAi;
 /// <summary>Vocabulary members required by the bounded RFC 3986 URI-reference grammar.</summary>
 public enum UriReferenceGrammarToken
 {
+    /// <summary>Represents the opaque URI scheme component.</summary>
     Scheme,
+    /// <summary>Represents the opaque URI authority component.</summary>
     Authority,
+    /// <summary>Represents a possibly empty path segment.</summary>
     Segment,
+    /// <summary>Represents a non-empty path segment.</summary>
     SegmentNz,
+    /// <summary>Represents a non-empty path segment without a colon.</summary>
     SegmentNzNoColon,
+    /// <summary>Represents the opaque query component.</summary>
     Query,
+    /// <summary>Represents the opaque fragment component.</summary>
     Fragment,
+    /// <summary>URI scheme delimiter.</summary>
     Colon,
+    /// <summary>Introduces an authority component.</summary>
     DoubleSlash,
+    /// <summary>Separates hierarchical path segments.</summary>
     Slash,
+    /// <summary>Introduces a query component.</summary>
     QuestionMark,
+    /// <summary>Introduces a fragment component.</summary>
     Hash
 }
 
