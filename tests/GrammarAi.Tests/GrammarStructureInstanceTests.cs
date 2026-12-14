@@ -255,7 +255,7 @@ public sealed class GrammarStructureInstanceTests
 
 
     [Fact]
-    public void External_values_round_trip_as_canonical_v2_and_keep_category_qualified_identity()
+    public void External_values_round_trip_as_canonical_current_format_and_keep_category_qualified_identity()
     {
         var schema = new GrammarStructureDefinition(
             703, "QualifiedExternalValues",
@@ -277,7 +277,7 @@ public sealed class GrammarStructureInstanceTests
         var json = GrammarStructureProposalCodec.Serialize(instance);
         var decoded = GrammarStructureProposalCodec.Deserialize(json, schema, resolver);
 
-        Assert.Equal("""{"v":2,"g":703,"gv":1,"n":[[100,1]],"r":[[100,10,1,900,42],[100,11,1,901,42]]}""", json);
+        Assert.Equal("""{"v":1,"g":703,"gv":1,"n":[[100,1]],"r":[[100,10,1,900,42],[100,11,1,901,42]]}""", json);
         Assert.Equal(instance.Relationships, decoded.Relationships);
         Assert.Equal(json, GrammarStructureProposalCodec.Serialize(decoded));
     }
