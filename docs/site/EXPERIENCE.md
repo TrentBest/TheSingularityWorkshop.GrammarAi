@@ -81,6 +81,10 @@ The replacement acceptance requires:
 
 Build and artifact validation, browser acceptance, canonical narrative assignment, and deployment are separate evidence states. The repository owner has explicitly authorized Pages deployment once the experience is ready (recorded in [GrammarAi #24](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/issues/24)); that authorization does not waive the provider, consumer, browser, provenance, or StoryBuilder acceptance gates described here.
 
+### Publication safety gate (2026-12-14)
+
+The Pages workflow now includes a deploy-only `workshop-rendering-publication-gate`. Before publication, it rejects the visitor entry point if the rejected Three.js module/import-map markers remain. This is a necessary safety check, not proof that the replacement renderer is present or correct. Ordinary artifact validation remains separate and may still produce a diagnostic artifact from the provisional prototype; that artifact is not eligible for deployment. Removing the markers alone is also insufficient: the versioned Visualize-owned browser capability, exact-pinned Renderer/Visualize consumer proof, independent browser/device acceptance, and StoryBuilder's canonical scene/beat assignment and exported manifest must all be satisfied.
+
 ## 05 — Choose your next step
 
 - Follow [GrammarAi #24](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/issues/24) for the consumer replacement.
