@@ -51,6 +51,37 @@ The theory pages explain concepts and map claims to current source and tests. Op
 | `GrammarSymbol` | [Class guide](GrammarSymbol.md) | [UML](GrammarSymbolUML.md) |
 | `GrammarProtocolReference` | [Class guide](GrammarProtocolReference.md) | [UML](GrammarProtocolReferenceUML.md) |
 
+## Implemented domain API and verification map
+
+The umbrella guides explain the models; the source and focused tests below define the implemented resource boundaries. These are structural definitions and validators, not source parsers or execution engines.
+
+### Typed knowledge-map API
+
+| Contract | Implementation | Focused verification |
+|---|---|---|
+| Node-kind identity and descriptors | [GrammarNodeDefinition.cs](GrammarNodeDefinition.cs) | [GrammarStructureDefinitionTests.cs](tests/GrammarAi.Tests/GrammarStructureDefinitionTests.cs) |
+| Contextual slots, target kinds, and qualified external references | [GrammarSlotDefinition.cs](GrammarSlotDefinition.cs) · [GrammarSlotTarget.cs](GrammarSlotTarget.cs) · [GrammarProtocolReference.cs](GrammarProtocolReference.cs) | [GrammarStructureDefinitionTests.cs](tests/GrammarAi.Tests/GrammarStructureDefinitionTests.cs) · [GrammarStructureInstanceTests.cs](tests/GrammarAi.Tests/GrammarStructureInstanceTests.cs) |
+| Versioned schema composition | [GrammarStructureDefinition.cs](GrammarStructureDefinition.cs) | [GrammarStructureDefinitionTests.cs](tests/GrammarAi.Tests/GrammarStructureDefinitionTests.cs) |
+| Bounded ordered graph instances | [GrammarStructureInstance.cs](GrammarStructureInstance.cs) | [GrammarStructureInstanceTests.cs](tests/GrammarAi.Tests/GrammarStructureInstanceTests.cs) |
+| Deterministic integer-first proposal wire contract | [GrammarStructureProposalCodec.cs](GrammarStructureProposalCodec.cs) | [GrammarStructureInstanceTests.cs](tests/GrammarAi.Tests/GrammarStructureInstanceTests.cs) |
+| Resource limits | [GrammarLimits.cs](GrammarLimits.cs) | [GrammarStructureDefinitionTests.cs](tests/GrammarAi.Tests/GrammarStructureDefinitionTests.cs) · [GrammarStructureInstanceTests.cs](tests/GrammarAi.Tests/GrammarStructureInstanceTests.cs) |
+
+### Bounded grammar and language resources
+
+| Resource | Implementation | Focused verification / contract |
+|---|---|---|
+| C# expression, type, member, metadata, and type-declaration slices | [CSharpExpressionGrammar.cs](CSharpExpressionGrammar.cs) · [CSharpTypeGrammar.cs](CSharpTypeGrammar.cs) · [CSharpDeclarationGrammar.cs](CSharpDeclarationGrammar.cs) · [CSharpMetadataGrammar.cs](CSharpMetadataGrammar.cs) · [CSharpTypeDeclarationGrammar.cs](CSharpTypeDeclarationGrammar.cs) | [C# grammar profile](docs/CSharp_GRAMMAR_PROFILE.md) · [C# compiler corpus](tests/GrammarAi.Tests/CSharp11CompilerCorpusTests.cs) |
+| C# language-version descriptor | [CSharpGrammarProfile.cs](CSharpGrammarProfile.cs) | [CSharpGrammarProfileTests.cs](tests/GrammarAi.Tests/CSharpGrammarProfileTests.cs) |
+| RFC 5234 / RFC 7405 ABNF expression model | [AbnfGrammarDefinition.cs](AbnfGrammarDefinition.cs) | [AbnfGrammarDefinitionTests.cs](tests/GrammarAi.Tests/AbnfGrammarDefinitionTests.cs) · [ABNF boundary](docs/ABNF_REPRESENTATION_BOUNDARY.md) |
+| RFC 9110 HTTP field-line slice | [HttpFieldSyntaxAbnf.cs](HttpFieldSyntaxAbnf.cs) | [HttpFieldSyntaxAbnfTests.cs](tests/GrammarAi.Tests/HttpFieldSyntaxAbnfTests.cs) |
+| RFC 8259 JSON grammar | [JsonGrammar.cs](JsonGrammar.cs) | [JsonGrammarTests.cs](tests/GrammarAi.Tests/JsonGrammarTests.cs) |
+| RFC 3986 URI-reference grammar | [UriReferenceGrammar.cs](UriReferenceGrammar.cs) | [UriReferenceGrammarTests.cs](tests/GrammarAi.Tests/UriReferenceGrammarTests.cs) |
+| XML 1.0 document-structure slice | [XmlDocumentGrammar.cs](XmlDocumentGrammar.cs) | [XmlDocumentGrammarTests.cs](tests/GrammarAi.Tests/XmlDocumentGrammarTests.cs) |
+| Dialect-neutral SQL SELECT slice | [SqlSelectGrammar.cs](SqlSelectGrammar.cs) | [SqlSelectGrammarTests.cs](tests/GrammarAi.Tests/SqlSelectGrammarTests.cs) |
+| Observer condition and gate-intent schema | [ObserverGrammarDefinition.cs](ObserverGrammarDefinition.cs) | [ObserverGrammarTests.cs](tests/GrammarAi.Tests/ObserverGrammarTests.cs) · [Observer grammar guide](docs/OBSERVER_GRAMMAR.md) |
+
+The [Domain Completeness Audit](docs/DOMAIN_COMPLETENESS.md) is the authoritative scope ledger: it records what each resource models, what it omits, and which responsibilities remain with ProtocolAi, the host, or optional future adapters. The [Typed Structural Schema](docs/STRUCTURAL_SCHEMA.md) defines the proposal wire shape and compatibility behavior. Test presence does not imply full language conformance; consult each resource's limitations before treating it as a general-purpose grammar.
+
 ## AI agent onboarding
 
 Before changing this repository, read [AGENTS.md](AGENTS.md) and the [shared FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/DOCUMENTATION_STANDARD.md).
