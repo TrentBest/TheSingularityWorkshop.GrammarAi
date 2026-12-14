@@ -3,41 +3,77 @@ namespace TheSingularityWorkshop.GrammarAi;
 /// <summary>Host-owned vocabulary roles required by the bounded C# member declaration grammar.</summary>
 public enum CSharpDeclarationToken
 {
+    /// <summary>A host-tokenized member, type, parameter, or member-name identifier.</summary>
     Identifier,
+    /// <summary>A host-supplied declaration modifier; its legality is outside this grammar.</summary>
     Modifier,
+    /// <summary>An opaque host-owned type structure.</summary>
     TypeReference,
+    /// <summary>An opaque host-owned expression structure.</summary>
     ExpressionReference,
+    /// <summary>An opaque host-owned block/body structure.</summary>
     BlockReference,
+    /// <summary>The expression-body arrow token.</summary>
     Arrow,
+    /// <summary>The assignment operator token used by field and initializer shapes.</summary>
     Assignment,
+    /// <summary>The opening delimiter of a parameter or argument list.</summary>
     OpenParenthesis,
+    /// <summary>The closing delimiter of a parameter or argument list.</summary>
     CloseParenthesis,
+    /// <summary>The separator between parameters or constructor arguments.</summary>
     Comma,
+    /// <summary>The terminator used by field-like and expression-bodied declaration shapes.</summary>
     Semicolon,
+    /// <summary>The opening delimiter of an accessor or event-accessor list.</summary>
     OpenBrace,
+    /// <summary>The closing delimiter of an accessor or event-accessor list.</summary>
     CloseBrace,
+    /// <summary>The get accessor keyword.</summary>
     GetAccessor,
+    /// <summary>The set accessor keyword.</summary>
     SetAccessor,
+    /// <summary>The init accessor keyword.</summary>
     InitAccessor,
+    /// <summary>The this keyword used by indexer declarations.</summary>
     ThisKeyword,
+    /// <summary>The base keyword used by constructor initializers.</summary>
     BaseKeyword,
+    /// <summary>The separator introducing a base-constructor initializer.</summary>
     Colon,
+    /// <summary>The opening delimiter of an indexer parameter list.</summary>
     OpenBracket,
+    /// <summary>The closing delimiter of an indexer parameter list.</summary>
     CloseBracket,
+    /// <summary>The event declaration keyword.</summary>
     EventKeyword,
+    /// <summary>The add accessor keyword for a custom event.</summary>
     AddAccessor,
+    /// <summary>The remove accessor keyword for a custom event.</summary>
     RemoveAccessor,
+    /// <summary>The operator declaration keyword.</summary>
     OperatorKeyword,
+    /// <summary>The host-tokenized operator symbol for an overload declaration.</summary>
     OperatorToken,
+    /// <summary>The implicit conversion declaration keyword.</summary>
     ImplicitKeyword,
+    /// <summary>The explicit conversion declaration keyword.</summary>
     ExplicitKeyword,
+    /// <summary>The checked conversion or operator declaration modifier.</summary>
     CheckedKeyword,
+    /// <summary>The host-tokenized checked-operator form.</summary>
     CheckedOperatorToken,
+    /// <summary>An opaque host-owned declaration attribute-section structure.</summary>
     AttributeSectionReference,
+    /// <summary>An opaque host-owned generic method parameter-list structure.</summary>
     GenericParameterListReference,
+    /// <summary>An opaque host-owned generic method constraint-clause structure.</summary>
     ConstraintClauseReference,
+    /// <summary>An opaque host-owned parameter attribute-section structure.</summary>
     ParameterAttributeSectionReference,
+    /// <summary>An opaque host-owned explicit-interface specifier structure.</summary>
     ExplicitInterfaceSpecifierReference,
+    /// <summary>The destructor declaration marker.</summary>
     Tilde
 }
 
