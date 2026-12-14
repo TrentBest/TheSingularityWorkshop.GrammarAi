@@ -3,22 +3,39 @@ namespace TheSingularityWorkshop.GrammarAi;
 /// <summary>Host-vocabulary roles required by the bounded C# type-declaration grammar.</summary>
 public enum CSharpTypeDeclarationToken
 {
+    /// <summary>A host-tokenized type or type-parameter identifier.</summary>
     Identifier,
+    /// <summary>An opaque host-tokenized declaration modifier; legality is validated by the host.</summary>
     Modifier,
+    /// <summary>An opaque host-owned return-type structure used by delegate declarations.</summary>
     TypeReference,
+    /// <summary>An opaque host-owned attribute-section structure.</summary>
     AttributeSectionReference,
+    /// <summary>An opaque host-owned generic parameter-list structure.</summary>
     GenericParameterListReference,
+    /// <summary>An opaque host-owned generic constraint-clause structure.</summary>
     ConstraintClauseReference,
+    /// <summary>An opaque host-owned base-type-list structure.</summary>
     BaseTypeListReference,
+    /// <summary>An opaque host-owned type-body structure.</summary>
     TypeBodyReference,
+    /// <summary>An opaque host-owned parameter-list structure.</summary>
     ParameterListReference,
+    /// <summary>The class declaration keyword.</summary>
     ClassKeyword,
+    /// <summary>The struct declaration keyword.</summary>
     StructKeyword,
+    /// <summary>The interface declaration keyword.</summary>
     InterfaceKeyword,
+    /// <summary>The record declaration keyword.</summary>
     RecordKeyword,
+    /// <summary>The delegate declaration keyword.</summary>
     DelegateKeyword,
+    /// <summary>The opening delimiter of a record primary-parameter or delegate parameter list.</summary>
     OpenParenthesis,
+    /// <summary>The closing delimiter of a record primary-parameter or delegate parameter list.</summary>
     CloseParenthesis,
+    /// <summary>The declaration terminator used by the bounded delegate shape.</summary>
     Semicolon
 }
 
