@@ -5,14 +5,14 @@ namespace TheSingularityWorkshop.GrammarAi;
 
 /// <summary>Encodes bounded, deterministic integer-first structural proposals.</summary>
 /// <remarks>
-/// v1 relationships are [parent,slot,child]. v2 relationships are tagged:
+/// The sole current proposal format uses tagged relationships:
 /// [parent,slot,0,child] for a node, [parent,slot,1,protocolId,symbolId] for an external value.
+/// Earlier untagged development payloads were never published and are not accepted.
 /// External values are checked against a host-supplied resolver bound to the request's catalog snapshot.
 /// </remarks>
 public static class GrammarStructureProposalCodec
 {
-    public const uint CurrentWireVersion = 2;
-    private const uint LegacyWireVersion = 1;
+    public const uint CurrentWireVersion = 1;
 
     public static string Serialize(GrammarStructureInstance instance)
     {
@@ -86,7 +86,7 @@ public static class GrammarStructureProposalCodec
                 throw new ArgumentException("A proposal must contain exactly v, g, gv, n, and r properties.", nameof(json));
 
             var wireVersion = root.GetProperty("v").GetUInt32();
-            if (wireVersion is not (LegacyWireVersion or CurrentWireVersion))
+            if (wireVersion != CurrentWireVersion)
                 throw new ArgumentException($"Unsupported proposal wire version '{wireVersion}'.", nameof(json));
             var grammarId = root.GetProperty("g").GetUInt64();
             var grammarVersion = root.GetProperty("gv").GetUInt32();
@@ -115,16 +115,8 @@ public static class GrammarStructureProposalCodec
             {
                 if (item.ValueKind != JsonValueKind.Array)
                     throw new ArgumentException("Each r entry must be an array tuple.", nameof(json));
-                if (wireVersion == LegacyWireVersion)
-                {
-                    if (item.GetArrayLength() != 3)
-                        throw new ArgumentException("Each v1 r entry must be a three-integer tuple.", nameof(json));
-                    relationships.Add(new GrammarRelationship(item[0].GetUInt64(), item[1].GetUInt64(), item[2].GetUInt64()));
-                    continue;
-                }
-
                 if (item.GetArrayLength() < 4)
-                    throw new ArgumentException("Each v2 r entry must contain a value tag and value.", nameof(json));
+                    throw new ArgumentException("Each r entry must contain a value tag and value.", nameof(json));
                 var tag = item[2].GetByte();
                 if (tag == 0 && item.GetArrayLength() == 4)
                     relationships.Add(new GrammarRelationship(item[0].GetUInt64(), item[1].GetUInt64(), item[3].GetUInt64()));
@@ -132,7 +124,7 @@ public static class GrammarStructureProposalCodec
                     relationships.Add(new GrammarRelationship(item[0].GetUInt64(), item[1].GetUInt64(),
                         new GrammarProtocolReference(item[3].GetUInt64(), item[4].GetUInt64())));
                 else
-                    throw new ArgumentException("Each v2 relationship must be a valid tagged node or external-reference tuple.", nameof(json));
+                    throw new ArgumentException("Each relationship must be a valid tagged node or external-reference tuple.", nameof(json));
             }
 
             return new GrammarStructureInstance(definition, nodes, relationships, externalReferenceResolver);

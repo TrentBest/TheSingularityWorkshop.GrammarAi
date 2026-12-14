@@ -182,7 +182,7 @@ public sealed class GrammarStructureInstanceTests
         var decoded = GrammarStructureProposalCodec.Deserialize(json, schema);
 
         Assert.Equal(
-            "{\"v\":2,\"g\":9001,\"gv\":1,\"n\":[[1,1],[2,4],[3,5],[4,2],[5,4],[6,5]],\"r\":[[1,101,0,2],[1,102,0,3],[1,103,0,4],[4,201,0,5],[4,202,0,6]]}",
+            "{\"v\":1,\"g\":9001,\"gv\":1,\"n\":[[1,1],[2,4],[3,5],[4,2],[5,4],[6,5]],\"r\":[[1,101,0,2],[1,102,0,3],[1,103,0,4],[4,201,0,5],[4,202,0,6]]}",
             json);
         Assert.Equal(instance.Nodes, decoded.Nodes);
         Assert.Equal(instance.Relationships, decoded.Relationships);
@@ -190,14 +190,11 @@ public sealed class GrammarStructureInstanceTests
     }
 
     [Fact]
-    public void Proposal_codec_rejects_a_stale_definition_version_for_legacy_and_current_wire_formats()
+    public void Proposal_codec_rejects_a_stale_definition_version()
     {
         var schema = CreateConditionalSchema();
-        var legacyProposal = "{\"v\":1,\"g\":9001,\"gv\":2,\"n\":[],\"r\":[]}";
-        var currentProposal = "{\"v\":2,\"g\":9001,\"gv\":2,\"n\":[],\"r\":[]}";
-
-        Assert.Throws<ArgumentException>(() => GrammarStructureProposalCodec.Deserialize(legacyProposal, schema));
-        Assert.Throws<ArgumentException>(() => GrammarStructureProposalCodec.Deserialize(currentProposal, schema));
+        const string proposal = "{\"v\":1,\"g\":9001,\"gv\":2,\"n\":[],\"r\":[]}";
+        Assert.Throws<ArgumentException>(() => GrammarStructureProposalCodec.Deserialize(proposal, schema));
     }
 
     [Fact]
@@ -205,26 +202,24 @@ public sealed class GrammarStructureInstanceTests
     {
         var schema = CreateConditionalSchema();
         Assert.Throws<ArgumentException>(() => GrammarStructureProposalCodec.Deserialize(
-            "{\"v\":3,\"g\":9001,\"gv\":1,\"n\":[],\"r\":[]}", schema));
+            "{\"v\":2,\"g\":9001,\"gv\":1,\"n\":[],\"r\":[]}", schema));
         Assert.Throws<ArgumentException>(() => GrammarStructureProposalCodec.Deserialize(
-            "{\"v\":2,\"v\":2,\"g\":9001,\"gv\":1,\"n\":[],\"r\":[]}", schema));
+            "{\"v\":1,\"v\":1,\"g\":9001,\"gv\":1,\"n\":[],\"r\":[]}", schema));
     }
 
     [Fact]
     public void Proposal_codec_rejects_invalid_structure_after_decoding()
     {
         var schema = CreateConditionalSchema();
-        var proposal = "{\"v\":1,\"g\":9001,\"gv\":1,\"n\":[[1,1],[2,5],[3,5]],\"r\":[[1,101,2],[1,102,3]]}";
+        var proposal = "{\"v\":1,\"g\":9001,\"gv\":1,\"n\":[[1,1],[2,5],[3,5]],\"r\":[[1,101,0,2],[1,102,0,3]]}";
         Assert.Throws<ArgumentException>(() => GrammarStructureProposalCodec.Deserialize(proposal, schema));
     }
     [Fact]
-    public void Proposal_codec_continues_to_read_legacy_v1_nested_relationships()
+    public void Proposal_codec_rejects_untagged_development_relationship_tuples()
     {
         var schema = CreateConditionalSchema();
-        const string legacy = "{\"v\":1,\"g\":9001,\"gv\":1,\"n\":[[1,1],[2,4],[3,5]],\"r\":[[1,101,2],[1,102,3]]}";
-        var decoded = GrammarStructureProposalCodec.Deserialize(legacy, schema);
-        Assert.Equal(new ulong[] { 2 }, decoded.GetRelationships(1, 101).Select(x => x.ChildInstanceId));
-        Assert.StartsWith("{\"v\":2,", GrammarStructureProposalCodec.Serialize(decoded));
+        const string untagged = "{\"v\":1,\"g\":9001,\"gv\":1,\"n\":[[1,1],[2,4],[3,5]],\"r\":[[1,101,2],[1,102,3]]}";
+        Assert.Throws<ArgumentException>(() => GrammarStructureProposalCodec.Deserialize(untagged, schema));
     }
 
     [Fact]
@@ -251,10 +246,10 @@ public sealed class GrammarStructureInstanceTests
     }
 
     [Fact]
-    public void Proposal_codec_rejects_unknown_v2_relationship_tags()
+    public void Proposal_codec_rejects_unknown_relationship_tags()
     {
         var schema = CreateConditionalSchema();
-        const string invalid = "{\"v\":2,\"g\":9001,\"gv\":1,\"n\":[[1,1],[2,4],[3,5]],\"r\":[[1,101,9,2],[1,102,0,3]]}";
+        const string invalid = "{\"v\":1,\"g\":9001,\"gv\":1,\"n\":[[1,1],[2,4],[3,5]],\"r\":[[1,101,9,2],[1,102,0,3]]}";
         Assert.Throws<ArgumentException>(() => GrammarStructureProposalCodec.Deserialize(invalid, schema));
     }
 

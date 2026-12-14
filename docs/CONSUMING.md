@@ -140,13 +140,13 @@ When a graph contains an external protocol/category member, the host supplies an
 
 Only `GrammarExternalReferenceStatus.ResolvedAndExposed` is accepted. The other defined outcomes are `UnknownProtocol`, `UnknownSymbol`, and `NotExposed`; each fails closed. GrammarAi has no global registry and cannot widen the selected request view.
 
-The proposal includes separate version dimensions:
+The proposal includes separate identity dimensions:
 
-- `v`: wire encoding version;
+- `v`: the single current proposal-format marker (1), required by CommandAi's opaque-body transport;
 - `g`: grammar definition identity;
 - `gv`: grammar definition/schema version.
 
-The current serializer emits canonical wire v2 and can read the supported legacy v1 nested-node form. Old v1-only readers cannot consume v2; the host must negotiate the wire version before sending. GrammarAi does not migrate schemas automatically.
+The current serializer and reader use the same tagged relationship format: tag 0 for a nested node and tag 1 for a qualified external ProtocolAi value. The earlier untagged development tuple form was never published and is not retained as a legacy reader. While the package remains pre-release, evolve this one format in place; introduce another compatibility generation only after a published boundary genuinely requires coexistence or migration. GrammarAi does not migrate schemas automatically.
 
 ### What structural validation establishes
 
@@ -154,11 +154,11 @@ It establishes that the graph matches the selected definition's structural contr
 
 ## 4. Use with CommandAi
 
-CommandAi is an independent command-proposal contract. Its enriched atomic-command representation can carry an optional opaque GrammarAi body, including a positive grammar wire version and bounded payload bytes. CommandAi validates framing and resource limits; it does not decode or validate the grammar body.
+CommandAi is an independent command-proposal contract. Its enriched atomic-command representation can carry an optional opaque GrammarAi body, including the current positive grammar-format marker (1) and bounded payload bytes. CommandAi validates framing and resource limits; it does not decode or validate the grammar body.
 
 A trusted consumer must pin the expected GrammarAi definition ID/schema version, decode the body with that exact definition, and resolve external references against the request's exact snapshot. The older compact `Command=` proposal form does not gain this enriched body capability automatically.
 
-See [CommandAi usage](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/docs/USAGE.md). The observer schema token `TheSingularityWorkshop.GrammarAi.Observer@1` is a separate observer contract identity; it must not be confused with the typed structural schema's definition ID/version or wire version.
+See [CommandAi usage](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/docs/USAGE.md). The observer schema token `TheSingularityWorkshop.GrammarAi.Observer@1` is a separate observer contract identity; it must not be confused with the typed structural schema's definition ID/version or the proposal-format marker.
 
 ## 5. SingularityBot integration status
 

@@ -91,9 +91,9 @@ A compact conceptual identity representation might look like:
                   [Body]      -> [BlockNode: invocation#DoFallback]
 ~~~
 
-The canonical wire contract is now implemented by GrammarStructureProposalCodec. It carries a wire version, structure-definition ID/version, node tuples, and relationship tuples; see [Typed Structural Schema](STRUCTURAL_SCHEMA.md) for the exact format.
+The current proposal contract is implemented by GrammarStructureProposalCodec. It carries the single current format marker, structure-definition ID/version, node tuples, and relationship tuples; see [Typed Structural Schema](STRUCTURAL_SCHEMA.md) for the exact format.
 
-The v2 relationship tags distinguish nested GrammarAi nodes from external ProtocolAi values. External references are accepted only when a host-supplied IGrammarExternalReferenceResolver.Resolve(GrammarProtocolReference) returns ResolvedAndExposed; UnknownProtocol, UnknownSymbol, and NotExposed are rejected. The host binds that resolver to the exact catalog/capability snapshot used for the model request. The snapshot identifier remains in the host envelope, not in GrammarAi state. The codec reads legacy v1 nested-node payloads and emits canonical v2. Old v1 readers cannot consume v2, so the host must negotiate the wire version.
+Tagged relationship tuples distinguish nested GrammarAi nodes from external ProtocolAi values. External references are accepted only when a host-supplied IGrammarExternalReferenceResolver.Resolve(GrammarProtocolReference) returns ResolvedAndExposed; UnknownProtocol, UnknownSymbol, and NotExposed are rejected. The host binds that resolver to the exact catalog/capability snapshot used for the model request. The snapshot identifier remains in the host envelope, not in GrammarAi state. The sole current proposal format uses marker 1 and tagged relationships. Earlier untagged development tuples were never published and are not accepted as a legacy format.
 
 The QuickStart demonstrates the bounded expression, type, and member-declaration grammar resources, then instantiates the complete conditional shape rather than only an if node: one required condition and body, an ordered repeated ElseIf slot, and an optional single Else slot. It serializes and validates that graph, then separately demonstrates host-scoped identifier reuse and a snapshot-bound external ProtocolAi reference. These examples are illustrative host adapters, not a production registry or language-wide C# map.
 
@@ -165,8 +165,8 @@ The upstream C# language version and provenance still matter for accuracy. Compi
 | Cross-repository category metadata | GrammarAi consumes opaque category/member IDs; ProtocolAi remains the identity owner | Coordinate the concrete ProtocolAi category metadata contract; GrammarAi must not duplicate it |
 | Typed grammar nodes and slots | Implemented as grammar-owned node kinds and contextual slots | Extend the map with domain-specific structural definitions |
 | Optional/repeated relationships | Implemented through slot cardinality and ordered graph relationships | Preserve ordering and constraints in future domain maps |
-| Stable grammar and mapping versions | Definition ID/version and independent wire version are implemented | Exact schema matching; legacy wire-v1 read compatibility; canonical wire-v2 output; no implicit schema migration |
-| Compact deterministic exchange | Implemented by GrammarStructureProposalCodec | Keep canonical encoding stable within a wire version |
+| Definition and proposal identity | Definition ID/version and the single current proposal marker are implemented | Exact schema matching; one tagged proposal format; no unpublished legacy compatibility path; no implicit schema migration |
+| Compact deterministic exchange | Implemented by GrammarStructureProposalCodec | Keep one current encoding while pre-release; add a new compatibility generation only when a published boundary requires coexistence |
 | Identifier lifecycle and scope | Example demonstrates host-owned scoped reuse; no production registry service is included | Host owns persistence, collision handling, scope, and context manifest |
 | Structural proposal validation | Implemented for identity, slots, cardinality, order, definition version, and resource limits | Add host-specific scope and policy validation outside GrammarAi |
 | C# mapping resources | Five independently composable slices are implemented: expression (39), type (21), member declaration (98), metadata (40), and type declaration (25) productions; the C# 11 profile and pinned representative Roslyn 4.11.0 corpus are also implemented | Extend only for concrete consumer needs; keep compiler parsing and semantics outside GrammarAi, and state the bounded coverage explicitly |
@@ -177,33 +177,31 @@ The upstream C# language version and provenance still matter for accuracy. Compi
 | SQL SELECT grammar | Implemented as a bounded 45-production dialect-neutral SELECT core | `SqlSelectGrammar`; no complete SQL standard/vendor dialect, lexer, semantic analysis, query planning, or execution |
 | Cross-request continuity | Later turns must reuse known identities | Host supplies the active mapping/context on each request |
 
-### Version compatibility and migration policy
+### Definition identity and proposal-format policy
 
-GrammarAi deliberately separates the **grammar definition version** from the **proposal wire version**. They answer different questions and must never be treated as interchangeable.
+GrammarAi keeps two distinct identity questions separate:
 
-- The definition identity is the exact pair `(g, gv)`. A consumer supplies the active `GrammarStructureDefinition`; deserialization rejects a proposal whose grammar ID or definition version differs. A matching numeric ID with a different version is stale, not “close enough.”
-- The wire version (`v`) describes only the serialized tuple layout. The current writer emits wire version 2. The reader retains bounded compatibility with legacy wire version 1.
-- Wire version 1 contains only nested-node relationships. Wire version 2 uses explicit relationship tags for nested nodes and qualified external protocol references. Reading a valid v1 proposal and serializing the resulting instance emits canonical v2. This is a wire-format upgrade, not a grammar-schema migration.
-- GrammarAi does not guess, upgrade, downgrade, or transform one definition version into another. A structural schema change that is not backward-compatible requires the owner to publish a new definition version. Consumers must pin the intended definition ID/version and reject stale proposals.
-- If a host needs to migrate stored proposals or definitions, it must implement an explicit, separately versioned migration adapter with declared source and target definition identities, bounded inputs, deterministic behavior, and positive/negative contract tests. The adapter must not reinterpret unknown identities or silently discard relationships.
-- Unknown wire versions, mismatched definition identities/versions, malformed tuples, and structurally invalid graphs fail closed. External references must still resolve against the host's exact active catalog/capability snapshot.
+- The definition identity is `(g, gv)`: grammar definition ID plus its consumer-owned structural definition version. A consumer supplies the active `GrammarStructureDefinition`; deserialization rejects a proposal whose grammar ID or definition version differs. A matching numeric ID with a different definition version is stale, not “close enough.”
+- The proposal marker (`v`) is the positive format identity carried through CommandAi's opaque-body transport. GrammarAi currently uses marker 1 and tagged relationship tuples: tag 0 carries a nested node instance; tag 1 carries a qualified external ProtocolAi reference.
+- The earlier untagged node-only tuple layout existed only during unpublished development. It is not a released compatibility contract, so GrammarAi does not retain a legacy reader or claim a v1-to-v2 migration history.
+- While the package remains pre-release, changes to the current proposal format evolve in place and keep the current marker. A new compatibility generation is introduced only after a real published contract creates a boundary where old and new representations must coexist or migrate.
+- GrammarAi does not guess, upgrade, downgrade, or transform one definition into another. Consumers pin the intended definition ID/version and reject stale proposals. If a host needs to migrate stored proposals or definitions after a real release boundary, it must implement an explicit adapter with declared source/target identities, bounded inputs, deterministic behavior, and positive/negative contract tests.
+- Unsupported markers/tags, mismatched definition identities/versions, malformed tuples, and structurally invalid graphs fail closed. External references must still resolve against the host's exact active catalog/capability snapshot.
 
-The compatibility matrix is therefore:
+The current tuple contract is:
 
-| Dimension | Supported behavior |
+| Value | Relationship tuple |
 |---|---|
-| Definition identity/version | Exact match only |
-| Wire v1 input | Read legacy node-only relationship tuples |
-| Wire v2 input | Read tagged node and external-reference tuples |
-| Serialization | Always emit canonical wire v2 |
-| Automatic schema migration | Not supported |
-| Host migration | Explicit adapter outside GrammarAi |
+| Nested GrammarAi node | [parent, slot, 0, child instance] |
+| External ProtocolAi value | [parent, slot, 1, protocol/category ID, member symbol ID] |
+
+There is one accepted proposal format; no development-only alternate tuple generation is treated as a compatibility promise.
 
 ## 10. Recommended implementation sequence
 
 1. **Completed:** preserve ProtocolAi vocabulary/category/member identity separately from GrammarAi node-kind, slot, and instance identities. GrammarAi consumes opaque qualified references; the host resolver validates them against the request snapshot. Any richer global category metadata remains ProtocolAi-owned.
 2. **Completed:** implement typed structural roles, required/optional/repeated cardinality, and ordered graph relationships.
-3. **Completed:** implement a compact deterministic proposal contract with separate definition and wire versions.
+3. **Completed:** implement a compact deterministic proposal contract with a current proposal marker and separate definition identity/version.
 4. **Completed first vertical slice:** define and test IfStatement, ElseIfClause, ElseClause, Condition, and Body.
 5. **Example added:** demonstrate host-owned scoped identifier reuse across requests. This is illustrative; production persistence and allocation remain host responsibilities.
 6. **Implemented:** add independently composable expression, type, and member-declaration grammar resources over host-supplied ProtocolAi token identities. Continue with additional declaration families and a pinned positive/negative C# 11 conformance corpus; do not attempt a full compiler grammar.
