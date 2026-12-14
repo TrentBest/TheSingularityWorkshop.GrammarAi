@@ -16,7 +16,7 @@ GrammarAi has two structural representations: an integer-backed production gramm
 | Understand the problem and the WHAT/HOW boundary | [README](README.md) |
 | Install and consume the current package/source candidate | [Consuming GrammarAi](docs/CONSUMING.md) |
 | Understand the integer-first knowledge-mapping model | [Knowledge mapping model](docs/KNOWLEDGE_MAPPING_MODEL.md) |
-| Review typed node/slot graphs and the v1/v2 proposal contract | [Typed structural schema](docs/STRUCTURAL_SCHEMA.md) |
+| Review typed node/slot graphs and the current proposal contract | [Typed structural schema](docs/STRUCTURAL_SCHEMA.md) |
 | See how GrammarAi could fit SingularityBot without misrepresenting current adoption | [GrammarAi and SingularityBot](docs/INTEGRATION_SINGULARITYBOT.md) |
 | Find where GrammarAi can help other Workshop repositories | [Ecosystem applications](docs/ECOSYSTEM_APPLICATIONS.md) |
 | Review repository-by-repository adoption decisions and coordination status | [Ecosystem adoption audit](docs/ECOSYSTEM_ADOPTION_AUDIT.md) |

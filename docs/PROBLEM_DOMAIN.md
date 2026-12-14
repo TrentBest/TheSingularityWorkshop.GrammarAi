@@ -40,7 +40,7 @@ A slot such as `Condition`, `Body`, `Repository`, or `Trigger` is a contextual r
 
 The host supplies an external-reference resolver bound to the exact catalog/capability snapshot used for the request. Only a `ResolvedAndExposed` reference is accepted. GrammarAi has no global registry and does not decide which values a host should expose.
 
-See [Typed Structural Schema](STRUCTURAL_SCHEMA.md) for the full graph and wire contract, including v1/v2 compatibility boundaries.
+See [Typed Structural Schema](STRUCTURAL_SCHEMA.md) for the full graph and wire contract, including the single current tagged proposal format.
 
 ## Responsibilities and ownership
 
@@ -59,7 +59,7 @@ A valid identity, grammar, graph, or command proposal is not proof that its cont
 
 The production grammar applies explicit limits before retaining untrusted collections: at most 4,096 rules, 1,024 symbols per production, and 65,536 right-hand-side symbols across a grammar. Grammar names are limited to 256 UTF-16 characters.
 
-The typed structural model separately bounds node/relationship collections and serialized proposal size through `GrammarLimits`. The codec rejects malformed or unsupported wire versions, unexpected/duplicate properties, invalid tuple shapes, stale definition identity/version, oversized payloads, and structurally invalid graphs. The exact limits and wire rules are maintained in [Typed Structural Schema](STRUCTURAL_SCHEMA.md); do not infer that the production-grammar limits are the graph limits.
+The typed structural model separately bounds node/relationship collections and serialized proposal size through `GrammarLimits`. The codec rejects unsupported proposal markers, unexpected/duplicate properties, invalid tuple shapes, stale definition identity/version, oversized payloads, and structurally invalid graphs. The exact limits and wire rules are maintained in [Typed Structural Schema](STRUCTURAL_SCHEMA.md); do not infer that the production-grammar limits are the graph limits.
 
 These are representation and resource bounds, not semantic correctness guarantees or authorization controls.
 
