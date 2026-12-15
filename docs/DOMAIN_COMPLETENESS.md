@@ -3,7 +3,7 @@
 
 # GrammarAi domain completeness audit
 
-**Audit scope:** current `development` implementation and documentation (snapshot 2026-12-14 UTC)  
+**Audit scope:** current `development` implementation and documentation (snapshot 2026-12-15 UTC)  
 **Current source package candidate:** `0.1.0-alpha.3` (`net10.0`); published package remains `0.1.0-alpha.2` (.NET 8)  
 **Status:** integer-first typed structural mapping, versioned proposal codec, bounded ABNF representation, and multiple domain-specific grammar resources are implemented; parsing, semantic analysis, and broader host integration remain outside the core or in progress.
 
@@ -20,6 +20,15 @@ Cross-repository ownership: ProtocolAi owns global vocabulary/category/member id
 See the [Knowledge Mapping Model](KNOWLEDGE_MAPPING_MODEL.md) for the intended architecture and conceptual C# control-flow mapping. Compiler/parser integrations may be useful optional adapters, but they are not the definition of GrammarAi.
 
 This audit deliberately separates implemented behavior from capabilities that need design and implementation.
+
+## Latest exact-head verification — 2026-12-15
+
+- The current package/source verification is [Package GrammarAI #830](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49434108920) on exact source revision [`20bb92e`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/20bb92e121d095f55a4f73c8fc9bb564f0a4b83b). Its Release build, test/coverage, package creation, packaged-documentation-path verification, clean .NET 10 consumer installation/build, and artifact uploads all passed. The `sith_policy_gate` and `publish_nuget` jobs in that package workflow were skipped; package publication did not occur.
+- [Sith Policy #596](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49434108776) passed for the same source checkpoint and recorded exactly `development` + `master`.
+- The current `development` head is [`9837f24`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/9837f24fa64ba4df5cf5c1dea9f91160c7117556), a generated Sith-policy evidence refresh only. It changes `assets/sith-policy.json` to record the successful #596 evaluation; it does not change package source or tests. No package run is claimed for this evidence-only head.
+- The package candidate remains unpublished `0.1.0-alpha.3` targeting `.NET 10 (net10.0)`; the published `0.1.0-alpha.2` remains the older .NET 8 package. No NuGet publication, Pages deployment, merge, release, or `master` mutation occurred.
+
+The package workflow's green result verifies the package/source revision `20bb92e`; the later policy-only head is not mislabeled as a separately package-tested revision.
 
 ## Exact-revision verification — 2026-12-14
 
