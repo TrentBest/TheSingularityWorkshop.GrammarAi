@@ -19,6 +19,15 @@ Status discipline: checked means verified in source/tests or by reproducible com
 ## Current implementation checkpoint — 2026-12-14 (Workshop-native Language Foundry)
 
 ### Latest exact-head source and policy evidence — 2026-12-15
+### Latest Pages/provider and consumer evidence — 2026-12-15
+
+- GrammarAi [Package GrammarAI #835](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49460308220) passed on exact revision [`f2139ae`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/f2139ae7761801bc45ef063367dbb39cf4ad768d): Release build, tests/coverage, pack, packaged-documentation checks, and clean .NET 10 consumer installation/build. NuGet publication was skipped.
+- GrammarAi [Pages artifact #60](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49460308653) passed build/test, entry-point/module validation, provenance-manifest generation, and artifact upload on the same revision. The renderer-rejection and canonical-branch deployment gates and deploy job were skipped on this artifact-validation run; this is not browser acceptance or a deployment.
+- [Sith Policy #601](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49460308252) passed. This is branch-policy evidence, not package or Pages acceptance.
+- Visualize's provider adapter/provenance source at [`01a7e4b`](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/commit/01a7e4bbdbdff128c0fc6868f616e9a24d8fa41b) has passing exact-head Build/test #49433951809, Capsule Clinic #49433951479, observer-driven proof #49433951383, and Sith Policy #49433951389. These runs verify the adapter/provenance increment, not the still-missing generic Experience-owned browser scene-content/host contract.
+- StoryBuilder has the authored-scene-beat v1 contract, but the existing `grammarai-structure-engine` destination still has no confirmed canonical route/scene/revision/beat assignment or exported destination manifest. GrammarAi's handoff remains open under [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21); do not invent identities or claim a completed visitor-map placement.
+- The current Pages index still contains the rejected Three.js prototype. Pages artifact success is not permission to deploy it. The Visualize #61 browser-content/host contract, Renderer #42 applicable frame handoff, exact-pinned GrammarAi consumer proof, and independent browser/device acceptance remain outstanding. No deployment or package publication occurred.
+
 
 - Package GrammarAI [#830](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49434108920) passed on exact source revision [`20bb92e`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/20bb92e121d095f55a4f73c8fc9bb564f0a4b83b): Release build, tests/coverage, pack, packaged-documentation-path verification, clean .NET 10 consumer installation/build, and artifact uploads.
 - Sith Policy [#596](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49434108776) passed and confirmed the permanent `development` + `master` branch pair.
