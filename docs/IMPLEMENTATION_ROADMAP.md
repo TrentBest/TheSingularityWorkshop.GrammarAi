@@ -111,6 +111,9 @@ Exact-head [Package GrammarAI #49214964465](https://github.com/TrentBest/TheSing
 
 The follow-up XML documentation for the C# profile, external slot category, and structure-instance relationship/constructor surface is now verified. Exact-head Package GrammarAI #49215979068 passed Release build, 162/162 tests, coverage, pack, packaged-documentation checks, and clean .NET 10 consumer installation/build; all three builds reported 0 warnings and 0 errors. Sith Policy #49215979084 passed. The prior 11 CS1591 warnings are cleared without suppression. The package artifact is retained as a CI artifact only; NuGet publication remains skipped and 0.1.0-alpha.3 remains unpublished.
 
+## Documentation-commit verification — 2026-12-15
+
+The follow-up documentation commits have completed their exact-head gates: [Package GrammarAI #831](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49459150137) and [Sith Policy #597](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49459150149) passed on `52ffa85`; [Package GrammarAI #832](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49459153721) and [Sith Policy #598](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49459153823) passed on `22200dd`. These runs verify documentation commits only; they do not claim a new runtime-source change or supersede the source checkpoint above. NuGet publication and Pages deployment remain skipped.
 ## 00 — Definition of done
 - [ ] Audit source tree, public API, tests, examples, project files, workflows, package metadata, and current NuGet artifact.
 - [ ] Map every public type/member to purpose, invariants, validation, exceptions, and tests.
