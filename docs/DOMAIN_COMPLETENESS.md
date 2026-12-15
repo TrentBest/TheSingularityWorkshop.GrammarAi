@@ -30,6 +30,16 @@ This audit deliberately separates implemented behavior from capabilities that ne
 
 The package workflow's green result verifies the package/source revision `20bb92e`; the later policy-only head is not mislabeled as a separately package-tested revision.
 
+## Documentation-commit verification — 2026-12-15
+
+The two follow-up documentation commits are now independently verified:
+
+- [Package GrammarAI #831](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49459150137) passed on exact documentation revision [`52ffa85`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/52ffa858a2e0875f5a5a4fa697be0a8aa4d3968a). This closes the earlier in-progress status; the clean .NET 10 consumer verification completed successfully.
+- [Sith Policy #597](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49459150149) passed on the same revision.
+- [Package GrammarAI #832](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49459153721) passed on exact documentation revision [`22200dd`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/22200ddad78edd3cfbc1a7cd521dda9ecce00ec8).
+- [Sith Policy #598](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49459153823) passed on that same revision.
+
+These are documentation/evidence commits, not new runtime-source checkpoints. They do not supersede the exact source/package evidence above. NuGet publication, Pages deployment, merge, release, and `master` mutation remain unperformed.
 ## Exact-revision verification — 2026-12-14
 
 - [Package GrammarAI #49195009534](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49195009534) passed on exact `development` head `b447bd6cf98d837069148bb68e4cf3ed0c91b90b`: Release build, **162/162 tests**, coverage, package creation, packaged-documentation-path checks, clean-consumer installation, and artifact uploads. Package artifact `16709194815`; test/coverage artifact `16709558607`. NuGet publication was skipped.
