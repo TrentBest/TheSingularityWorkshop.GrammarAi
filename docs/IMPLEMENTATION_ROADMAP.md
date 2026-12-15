@@ -18,6 +18,14 @@ Status discipline: checked means verified in source/tests or by reproducible com
 
 ## Current implementation checkpoint — 2026-12-14 (Workshop-native Language Foundry)
 
+### Latest exact-head source and policy evidence — 2026-12-15
+
+- Package GrammarAI [#830](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49434108920) passed on exact source revision [`20bb92e`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/20bb92e121d095f55a4f73c8fc9bb564f0a4b83b): Release build, tests/coverage, pack, packaged-documentation-path verification, clean .NET 10 consumer installation/build, and artifact uploads.
+- Sith Policy [#596](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49434108776) passed and confirmed the permanent `development` + `master` branch pair.
+- Current `development` head [`9837f24`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/9837f24fa64ba4df5cf5c1dea9f91160c7117556) is a policy-evidence-only refresh of `assets/sith-policy.json`; it does not alter the package source. No package run is claimed for that later metadata-only commit.
+- NuGet publication was skipped. The package remains an unpublished `0.1.0-alpha.3` candidate. Pages deployment, merge, release, and `master` mutation were not performed.
+
+
 The package implementation and documentation were verified on exact `development` head `b447bd6cf98d837069148bb68e4cf3ed0c91b90b`: [Package GrammarAI #49195009534](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49195009534) passed Release build, **162/162 tests**, coverage, pack, packaged-documentation-path checks, clean-consumer installation, and artifact uploads. Package artifact `16709194815`; test/coverage artifact `16709558607`. NuGet publication was skipped. [Sith Policy #49195009495](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49195009495) passed on the same head. The audited branch inventory is exactly `development` + `master`. The package/domain implementation remains the bounded structural library described in [DOMAIN_COMPLETENESS.md](DOMAIN_COMPLETENESS.md); this checkpoint separates that stable package contract from the blocked Pages experience.
 
 ### Latest domain/readiness documentation checkpoint — 2026-12-14
