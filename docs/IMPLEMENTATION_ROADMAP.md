@@ -18,6 +18,13 @@ Status discipline: checked means verified in source/tests or by reproducible com
 
 ## Current implementation checkpoint — 2026-12-14 (Workshop-native Language Foundry)
 
+### Latest exact-head source and documentation evidence — 2026-12-15
+
+- Package GrammarAI [#49490219511](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49490219511) passed on exact revision [`36807494`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/36807494a96f134d8544fa3969d901e6a3dca8a3), including Release build, tests/coverage, pack, packaged-documentation checks, and clean .NET 10 consumer installation/build. NuGet publication was skipped.
+- Sith Policy [#49490219180](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49490219180) passed on the same revision and generated policy-only commit [`4a3d6e9`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/4a3d6e98f106a9f2af1283a9ab75bd487a404182). Its recorded branch inventory is exactly `development` + `master`; no package run is claimed for the policy-only commit.
+- The release-readiness evidence wording was corrected in [`7b7a635`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/7b7a635bf412caa6411be393717e2cc9cce470c6). Exact-head Package GrammarAI [#49492578597](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49492578597) and Sith Policy [#49492578612](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49492578612) were queued when this note was written; record their final results separately.
+- Consumer-owned proof remains open in GrammarAi #14 and CiAi #59. The Language Foundry Pages replacement remains blocked on StoryBuilder's canonical scene/beat manifest, Visualize #61 and Renderer #42 provider contracts, and independent browser/device acceptance. No NuGet publication or Pages deployment occurred.
+
 ### Earlier exact-head source and policy evidence — 2026-12-15
 
 - Package GrammarAI [#830](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49434108920) passed on exact source revision [`20bb92e`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/20bb92e121d095f55a4f73c8fc9bb564f0a4b83b): Release build, tests/coverage, pack, packaged-documentation-path verification, clean .NET 10 consumer installation/build, and artifact uploads.
