@@ -276,6 +276,18 @@ The next meaningful implementation milestone is a real exact-pinned consumer tes
 | 2026-10-19 | Corrected test/example exclusion globs and added a CI package-content assertion after pack: fail if no Markdown guide is present under `docs/` or if the duplicated `docs/images/docs/images/` prefix returns. The latest workflow edit is committed; successful execution and rebuilt artifact inspection are still required before readiness changes. | [Build workflow](../.github/workflows/build.yml) · [Project file](../TheSingularityWorkshop.GrammarAi.csproj) |
 | 2026-10-19 | Pinned all six external GitHub Actions references to upstream-verified immutable commit SHAs. The resulting development workflow run passed build, tests, coverage upload, pack, packaged-documentation-path checks, clean-consumer installation, and artifact upload; the NuGet publish job was skipped. Three PRs remain open and extra branches remain for owner review; no branch was deleted or merged. | [Pinned workflow commit](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/4aebd3638fc18c64228de21776ff258c71e7abf7) · [CI run #39334906091](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/39334906091) · [Build workflow](../.github/workflows/build.yml) | 65% |
 
+
+### Exact-head documentation verification refresh — 2026-12-14
+
+The source-to-test documentation alignment recorded above was reconciled across the domain audit and this roadmap. The final documentation head, [`9a8c4842f0a64ae1cf362ce1f8d782fbb940eadb`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/9a8c4842f0a64ae1cf362ce1f8d782fbb940eadb), passed both exact-head workflows:
+
+- [Package GrammarAI #49228759508](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49228759508) — successful.
+- [Sith Policy #49228759480](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49228759480) — successful.
+
+The subsequent current `development` head, [`df2907059cf6a596a1eec56f6a98b56f4b9556c0`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/df2907059cf6a596a1eec56f6a98b56f4b9556c0), is an automated Sith-policy evidence refresh only; it does not change GrammarAi runtime behavior or invalidate the package verification. The branch pair remains `development` + `master`. NuGet publication remains skipped.
+
+This checkpoint closes the documentation/evidence reconciliation for the current structural implementation. The next substantive domain milestone remains the exact-pinned consumer integration at the host boundary (GrammarAi #14); it must use real ProtocolAi/CommandAi/host adapters and preserve the existing ownership boundaries. No parser, tokenizer, semantic evaluator, authorization, or execution capability is implied by this documentation update.
+
 ---
 
 <p align="center">
