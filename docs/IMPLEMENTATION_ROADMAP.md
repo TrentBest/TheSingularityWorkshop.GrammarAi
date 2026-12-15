@@ -18,7 +18,7 @@ Status discipline: checked means verified in source/tests or by reproducible com
 
 ## Current implementation checkpoint — 2026-12-14 (Workshop-native Language Foundry)
 
-### Latest exact-head source and policy evidence — 2026-12-15
+### Earlier exact-head source and policy evidence — 2026-12-15
 
 - Package GrammarAI [#830](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49434108920) passed on exact source revision [`20bb92e`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/20bb92e121d095f55a4f73c8fc9bb564f0a4b83b): Release build, tests/coverage, pack, packaged-documentation-path verification, clean .NET 10 consumer installation/build, and artifact uploads.
 - Sith Policy [#596](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49434108776) passed and confirmed the permanent `development` + `master` branch pair.
