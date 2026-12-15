@@ -21,7 +21,7 @@ See the [Knowledge Mapping Model](KNOWLEDGE_MAPPING_MODEL.md) for the intended a
 
 This audit deliberately separates implemented behavior from capabilities that need design and implementation.
 
-## Latest exact-head verification — 2026-12-15
+## Earlier exact-head verification — 2026-12-15
 
 - The current package/source verification is [Package GrammarAI #830](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49434108920) on exact source revision [`20bb92e`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/20bb92e121d095f55a4f73c8fc9bb564f0a4b83b). Its Release build, test/coverage, package creation, packaged-documentation-path verification, clean .NET 10 consumer installation/build, and artifact uploads all passed. The `sith_policy_gate` and `publish_nuget` jobs in that package workflow were skipped; package publication did not occur.
 - [Sith Policy #596](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49434108776) passed for the same source checkpoint and recorded exactly `development` + `master`.
