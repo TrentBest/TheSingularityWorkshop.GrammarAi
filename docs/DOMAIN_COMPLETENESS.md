@@ -30,7 +30,7 @@ This audit deliberately separates implemented behavior from capabilities that ne
 
 ## C# and C++ language-resource direction
 
-The five implemented C# resources—expression, type, member declaration, metadata, and type declaration—contain 223 productions in total. The declared baseline is C# 11. A test-only Roslyn 4.11.0 corpus checks representative positive snippets, selected earlier-version feature boundaries, and malformed/incomplete declarations. Roslyn is not a runtime dependency, and compiler acceptance is dialect evidence rather than proof that GrammarAI parses source or completely models C#.
+The five implemented C# resources—expression, type, member declaration, metadata, and type declaration—contain 229 productions in total. The declared baseline is C# 11. A test-only Roslyn 4.11.0 corpus checks representative positive snippets, selected earlier-version feature boundaries, and malformed/incomplete declarations. Roslyn is not a runtime dependency, and compiler acceptance is dialect evidence rather than proof that GrammarAI parses source or completely models C#.
 
 The next proposed step is a source-backed C# syntax-family coverage matrix. Each family should be classified as represented, partially represented, intentionally opaque/host-owned, or not modeled, then gap-ranked before any public grammar expansion. The proposal is tracked in [issue #19](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/issues/19#issuecomment-7728163689).
 
