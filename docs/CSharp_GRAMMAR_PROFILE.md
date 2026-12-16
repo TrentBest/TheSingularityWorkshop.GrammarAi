@@ -1,3 +1,6 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
+
 # C# 11 grammar profile and compiler corpus
 
 ## Declared baseline
@@ -18,7 +21,7 @@ The bounded C# grammar resources in GrammarAi declare **C# 11** as their current
 
 The C# mapping is split into independently composable resources:
 
-- `CSharpExpressionGrammar`: 39 productions for a bounded precedence/associativity hierarchy, including assignment, conditional/null-coalescing, logical/bitwise, equality/relational/shift/arithmetic, unary, and recursive postfix member/invocation/element access.
+- `CSharpExpressionGrammar`: 45 productions for a bounded precedence/associativity hierarchy, including assignment, conditional/null-coalescing, logical/bitwise, equality/relational/shift/arithmetic, unary, recursive postfix member/invocation/element access, and implicit-parameter expression-bodied lambdas (`x => e`, `() => e`, `(x, y) => e`). Typed/modifier-bearing parameters, async lambdas, anonymous methods, and block-bodied lambda bodies remain outside this slice.
 - `CSharpTypeGrammar`: 21 productions for qualified names, generic arguments, nullable forms, array ranks, and tuple types.
 - `CSharpDeclarationGrammar`: 98 productions for selected member declarations. It includes methods, properties, fields, constructors and initializers, parameters/defaults, indexers, field-like/custom events, ordinary and checked unary/binary operators, implicit/explicit conversions, explicit-interface methods/properties/indexers/custom events, and block/expression-bodied finalizers.
 - `CSharpMetadataGrammar`: 40 productions for attribute sections/targets, qualified attribute names and argument boundaries, generic parameter lists with optional `in`/`out` variance, and constraint families including `class`, `class?`, `struct`, `unmanaged`, `notnull`, `default`, type constraints, and `new()`.
@@ -44,3 +47,9 @@ The profile is metadata; it does not filter or rewrite productions. Future langu
 - Explicit-interface member alternatives use an opaque host-owned interface-specifier reference; ordinary modifier lists are intentionally absent from those forms.
 - Finalizers have block and expression-body alternatives with a dedicated tilde token role.
 - The production counts above reflect the current implementation after these follow-ups.
+
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
