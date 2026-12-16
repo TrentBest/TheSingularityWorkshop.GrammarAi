@@ -13,7 +13,7 @@ public sealed class CSharpExpressionGrammarTests
     {
         var grammar = CSharpExpressionGrammar.Create(3002, 1001, Tokens());
 
-        Assert.Equal(45, grammar.Rules.Count);
+        Assert.Equal(47, grammar.Rules.Count);
         Assert.Empty(grammar.FindUnreachableNonTerminals());
         Assert.All(grammar.Rules.SelectMany(rule => rule.RightHandSide)
             .Where(symbol => symbol.ProtocolReference.HasValue),
@@ -104,6 +104,32 @@ public sealed class CSharpExpressionGrammarTests
             rule.RightHandSide[0].IsNonTerminal && rule.RightHandSide[0].Id == 20 &&
             rule.RightHandSide[1].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.Comma] &&
             rule.RightHandSide[2].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.Identifier]);
+        Assert.Empty(grammar.FindUnreachableNonTerminals());
+    }
+
+
+    [Fact]
+    public void Object_creation_supports_empty_and_nonempty_constructor_arguments()
+    {
+        var tokens = Tokens();
+        var grammar = CSharpExpressionGrammar.Create(3002, 1001, tokens);
+
+        // new TypeReference()
+        Assert.Contains(grammar.Rules, rule => rule.LeftHandSide == 16 &&
+            rule.RightHandSide.Count == 4 &&
+            rule.RightHandSide[0].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.NewKeyword] &&
+            rule.RightHandSide[1].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.TypeReference] &&
+            rule.RightHandSide[2].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.OpenParenthesis] &&
+            rule.RightHandSide[3].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.CloseParenthesis]);
+
+        // new TypeReference(argument, ...)
+        Assert.Contains(grammar.Rules, rule => rule.LeftHandSide == 16 &&
+            rule.RightHandSide.Count == 5 &&
+            rule.RightHandSide[0].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.NewKeyword] &&
+            rule.RightHandSide[1].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.TypeReference] &&
+            rule.RightHandSide[2].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.OpenParenthesis] &&
+            rule.RightHandSide[3].IsNonTerminal && rule.RightHandSide[3].Id == 18 &&
+            rule.RightHandSide[4].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.CloseParenthesis]);
         Assert.Empty(grammar.FindUnreachableNonTerminals());
     }
 
