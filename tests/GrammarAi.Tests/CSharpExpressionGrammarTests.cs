@@ -141,6 +141,18 @@ public sealed class CSharpExpressionGrammarTests
         Assert.Throws<ArgumentException>(() => CSharpExpressionGrammar.Create(1, 1, tokens));
 
         tokens = Tokens().ToDictionary(pair => pair.Key, pair => pair.Value);
+        tokens.Remove(CSharpExpressionToken.LambdaArrow);
+        Assert.Throws<ArgumentException>(() => CSharpExpressionGrammar.Create(1, 1, tokens));
+
+        tokens = Tokens().ToDictionary(pair => pair.Key, pair => pair.Value);
+        tokens.Remove(CSharpExpressionToken.NewKeyword);
+        Assert.Throws<ArgumentException>(() => CSharpExpressionGrammar.Create(1, 1, tokens));
+
+        tokens = Tokens().ToDictionary(pair => pair.Key, pair => pair.Value);
+        tokens[CSharpExpressionToken.TypeReference] = 0;
+        Assert.Throws<ArgumentException>(() => CSharpExpressionGrammar.Create(1, 1, tokens));
+
+        tokens = Tokens().ToDictionary(pair => pair.Key, pair => pair.Value);
         tokens[CSharpExpressionToken.Comma] = 0;
         Assert.Throws<ArgumentException>(() => CSharpExpressionGrammar.Create(1, 1, tokens));
     }
