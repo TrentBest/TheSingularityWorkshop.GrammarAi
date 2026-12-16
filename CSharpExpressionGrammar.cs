@@ -50,7 +50,11 @@ public enum CSharpExpressionToken
     /// <summary>A left- or right-shift operator token.</summary>
     Shift,
     /// <summary>The lambda-expression arrow token.</summary>
-    LambdaArrow
+    LambdaArrow,
+    /// <summary>The C# object-creation keyword token.</summary>
+    NewKeyword,
+    /// <summary>An opaque host-supplied type reference used by object creation.</summary>
+    TypeReference
 }
 
 /// <summary>
@@ -61,9 +65,10 @@ public enum CSharpExpressionToken
 /// vocabulary category and member IDs from its selected ProtocolAi catalog. Productions encode precedence
 /// and associativity; token spelling, overload resolution, type checking, and language-version policy remain
 /// outside GrammarAi. This slice includes bitwise and shift operators, null-coalescing and conditional
-/// expressions, postfix member access/invocation/element access, and implicit-parameter expression-bodied lambdas.
+/// expressions, postfix member access/invocation/element access, implicit-parameter expression-bodied lambdas, and explicit-type object creation with constructor arguments.
 /// Typed or modifier-bearing lambda parameters, async lambdas, anonymous methods, and block-bodied lambda bodies
-/// are intentionally outside this slice; block bodies remain host-owned structures.
+/// are intentionally outside this slice. Object initializers, target-typed creation, and array creation are also
+/// outside this slice; the host supplies the object-creation type reference.
 /// </remarks>
 public static class CSharpExpressionGrammar
 {
@@ -154,6 +159,8 @@ public static class CSharpExpressionGrammar
             .Rule(43, Lambda, T(CSharpExpressionToken.OpenParenthesis), N(LambdaParameters), T(CSharpExpressionToken.CloseParenthesis), T(CSharpExpressionToken.LambdaArrow), N(Assignment))
             .Rule(44, LambdaParameters, T(CSharpExpressionToken.Identifier))
             .Rule(45, LambdaParameters, N(LambdaParameters), T(CSharpExpressionToken.Comma), T(CSharpExpressionToken.Identifier))
+            .Rule(46, Primary, T(CSharpExpressionToken.NewKeyword), T(CSharpExpressionToken.TypeReference), T(CSharpExpressionToken.OpenParenthesis), T(CSharpExpressionToken.CloseParenthesis))
+            .Rule(47, Primary, T(CSharpExpressionToken.NewKeyword), T(CSharpExpressionToken.TypeReference), T(CSharpExpressionToken.OpenParenthesis), N(ArgumentList), T(CSharpExpressionToken.CloseParenthesis))
             .Build();
     }
 }
