@@ -33,7 +33,7 @@ The C# 11 profile is explicit metadata. It does not filter productions or establ
 
 ## Pinned compiler corpus
 
-`CSharp11CompilerCorpusTests` is a **test-only** compiler-backed corpus pinned to Roslyn 4.11.0 and explicit language-version settings. Positive cases cover representative member forms, attributes, generic constraints, generic type declarations, variance, positional records, explicit-interface implementations, and block/expression-bodied finalizers. Earlier-version cases check selected feature gates; negative C# 11 cases cover malformed declarations and attributes, wrong operator arity, incomplete custom events, and recursive constructor initializers.
+`CSharp11CompilerCorpusTests` is a **test-only** compiler-backed corpus pinned to Roslyn 4.11.0 and explicit language-version settings. Positive cases cover representative member forms, attributes, generic constraints, generic type declarations, variance, positional records, explicit-interface implementations, block/expression-bodied finalizers, implicit-parameter lambdas, and explicit-type object creation. Earlier-version cases check selected feature gates; negative C# 11 cases cover malformed declarations and attributes, wrong operator arity, incomplete custom events, and recursive constructor initializers.
 
 The Roslyn dependency is confined to the test project, not the GrammarAi runtime or package.
 
