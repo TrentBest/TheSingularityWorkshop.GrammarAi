@@ -20,6 +20,7 @@ public sealed class CSharp11CompilerCorpusTests
         { "checked unary operator pair", "public sealed class Number { public static Number operator ++(Number value) => value; public static Number operator checked ++(Number value) => value; }" },
         { "method expression body and optional parameter", "public sealed class Sample { public int Add(int value, int amount = 1) => value + amount; }" },
         { "implicit lambda parameter forms", "using System; public sealed class Sample { public Func<int, int> Double() => value => value * 2; public Func<int, int, int> Add() => (left, right) => left + right; public Func<int> Constant() => () => 42; }" },
+        { "explicit-type object creation with constructor arguments", "public sealed class Sample { public System.Collections.Generic.List<int> Create() => new System.Collections.Generic.List<int>(4); public object Empty() => new object(); }" },
         { "indexer with init accessor", "public sealed class Sample { public int this[int index] { get => index; init { } } }" },
         { "custom event accessors", "public sealed class Sample { public event System.Action Changed { add { } remove { } } }" },
         { "explicit-interface member implementations", "using System; public interface IContract { void Run(); int Value { get; } int this[int index] { get; } event Action Changed; } public sealed class Sample : IContract { void IContract.Run() { } int IContract.Value => 1; int IContract.this[int index] => index; event Action IContract.Changed { add { } remove { } } }" },
