@@ -1,3 +1,6 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
+
 # C# 11 structural coverage matrix
 
 ## Purpose and evidence rules
@@ -20,7 +23,7 @@ Classification:
 
 | Resource | Production count | Classification | Represented surface | Material omissions / boundaries |
 |---|---:|---|---|---|
-| Expressions | 39 | Partial | Assignment by identifier; conditional and null-coalescing; logical, bitwise, equality, relational, shift, additive and multiplicative precedence; unary operators; identifiers/literals as primaries; parenthesized expressions; recursive member access, invocation and element access. | Assignment left side is identifier-only. No explicit productions for lambdas, anonymous methods, object/array creation, casts, is/as, patterns, switch expressions, await, throw, new, typeof, default, nameof, interpolated strings, ranges/index-from-end, null-forgiving, with, query expressions, or stackalloc. Literal and identifier lexical forms are host-tokenized. |
+| Expressions | 45 | Partial | Assignment by identifier; conditional and null-coalescing; logical, bitwise, equality, relational, shift, additive and multiplicative precedence; unary operators; identifiers/literals as primaries; parenthesized expressions; recursive member access, invocation and element access; single-identifier and parenthesized implicit-parameter expression-bodied lambdas. | Assignment left side is identifier-only. Lambda support excludes typed/modifier-bearing parameters, async lambdas, anonymous methods, and block-bodied lambda bodies. Object/array creation, casts, is/as, patterns, switch expressions, await, throw, new, typeof, default, nameof, interpolated strings, ranges/index-from-end, null-forgiving, with, query expressions, and stackalloc remain unmodeled. Literal and identifier lexical forms are host-tokenized. |
 | Types | 21 | Partial | Qualified named types, generic type arguments, nullable forms, array ranks, tuple types. | Aliases, predefined-type spellings as distinct forms, pointer/function-pointer types, tuple element names, nullable-reference annotations, dynamic, ref-like type forms, and other newer/special type syntax are not explicitly modeled. Array rank limits are semantic/host concerns. |
 | Member declarations | 98 | Partial | Methods, properties, fields, constructors and base/this initializers, parameters/defaults, indexers, field-like and custom events, ordinary and checked unary/binary operators, implicit/explicit conversions, explicit-interface method/property/indexer/event forms, finalizers; declaration and parameter attribute references are composed. | Type, expression, block, attribute, generic-method parameter/constraint, parameter-attribute, and explicit-interface structures are opaque host references. Generic method metadata is composed through references, not parsed here. Generic constraints and parameter modifiers are not expanded into this member slice. Modifier, operator-symbol, accessor and contextual legality are host-owned. |
 | Metadata | 40 | Partial | Attribute sections/targets, qualified attribute names, attribute argument boundaries, generic parameter lists and in/out variance, class/class?, struct, unmanaged, notnull, default, type and new() constraint families. | Attribute argument contents are opaque references. Target designators, names, type/expression references and contextual validity are host-owned. Metadata roots are independently composable; they are not automatically attached to every declaration. Constraint ordering, satisfiability and language-context legality are external. |
@@ -34,7 +37,7 @@ The production counts above are source-derived from the current definitions and 
 |---|---|---|---|
 | Expression precedence and associativity | Partial | Expression grammar | Core operator hierarchy exists; not every C# expression form or assignment target exists. |
 | Primary/postfix expressions | Partial | Expression grammar | Identifier/literal, grouping, member access, invocation and element access; object creation and other primary forms are absent. |
-| Lambda and anonymous-function forms | Not modeled | Future expression-resource decision | No lambda, anonymous-method, parameter-list/body production family in this expression resource. |
+| Lambda expressions | Partial | Expression grammar | Supports `x => expression`, `() => expression`, and `(x, y) => expression` with implicit identifier parameters and expression bodies. Typed/modifier-bearing parameters, async forms, anonymous methods, and block bodies are not modeled. |
 | Pattern matching / switch expressions | Not modeled | Future expression-resource decision | No pattern grammar or switch-expression arms. |
 | Query expressions | Not modeled | Future expression-resource decision | No query-clause family. |
 | Named/generic/qualified types | Partial | Type grammar | Explicit recursive qualified names and generic argument lists. |
@@ -50,7 +53,7 @@ The production counts above are source-derived from the current definitions and 
 
 ## Existing focused test evidence
 
-- CSharpExpressionGrammarTests: postfix member/invocation/element access; empty and non-empty invocation argument lists; required nonzero host token identities.
+- CSharpExpressionGrammarTests: postfix member/invocation/element access; empty and non-empty invocation argument lists; implicit-parameter lambda forms and ordered parameter lists; required nonzero host token identities.
 - CSharpTypeGrammarTests: named/qualified/generic/nullable/array/tuple forms; array-rank comma shape; required token identities.
 - CSharpDeclarationGrammarTests: member kinds and parameter shapes; explicit-interface references; finalizer body forms; empty/repeated lists; token identity validation.
 - CSharpMetadataGrammarTests: attribute sections/argument boundaries; generic parameters and constraint families; token identity validation.
@@ -64,7 +67,7 @@ These tests are representative and focused; they do not enumerate or prove compl
 The following order prioritizes reusable structural value and testability, not raw syntax volume.
 
 1. **Close the inventory with paired structural tests for existing claims.** For every currently represented family, add/retain positive and negative GrammarAi-owned structural instances/proposals where the API supports them. Compiler snippets should be mapped to the structural resource(s) they are intended to exercise; a compiler pass alone must never be counted as GrammarAi coverage.
-2. **Expression gaps: lambdas and object creation first.** These are common composition forms and will stress whether the existing opaque-reference approach is sufficient for parameter lists, bodies, initializers and nested expressions. Evaluate patterns/switch expressions next; query expressions and newer forms can remain separately scoped.
+2. **Expression gaps: object creation next.** A first bounded implicit-parameter, expression-bodied lambda slice is now represented and tested. Next evaluate object/array creation with explicit host-owned initializer/body boundaries; typed/modifier-bearing and async lambdas, block bodies, patterns/switch expressions, query expressions, and newer forms remain separately scoped.
 3. **Type gaps: predefined/alias and pointer-family decision.** Decide whether these are worthwhile independent structural shapes or should remain host-normalized references. Do not silently broaden the current named-type contract.
 4. **Declaration completeness: namespaces, enums and compilation-unit shells.** Treat these as a separate resource or explicit higher-level composition rather than expanding member declarations beyond their domain.
 5. **Only after C# gaps are prioritized, design the separate C++ baseline.** Use C++20 as a proposed target, not a support claim. Template/dependent-name forms, nested declarators and preprocessing boundaries should stress-test the generic structural model before any C++-specific escape hatch is introduced.
@@ -76,3 +79,9 @@ The following order prioritizes reusable structural value and testability, not r
 - No duplicate vocabulary registry: stable token identities remain ProtocolAi-owned and host-supplied.
 - No claim of complete C# 11 conformance or C++ support from representative compiler fixtures.
 - Each new language/resource family must have an explicit baseline, source provenance, structural tests, compiler-dialect fixtures where useful, and documented omissions.
+
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
