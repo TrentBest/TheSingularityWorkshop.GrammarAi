@@ -48,7 +48,9 @@ public enum CSharpExpressionToken
     /// <summary>The bitwise AND operator token.</summary>
     BitwiseAnd,
     /// <summary>A left- or right-shift operator token.</summary>
-    Shift
+    Shift,
+    /// <summary>The lambda-expression arrow token.</summary>
+    LambdaArrow
 }
 
 /// <summary>
@@ -59,7 +61,9 @@ public enum CSharpExpressionToken
 /// vocabulary category and member IDs from its selected ProtocolAi catalog. Productions encode precedence
 /// and associativity; token spelling, overload resolution, type checking, and language-version policy remain
 /// outside GrammarAi. This slice includes bitwise and shift operators, null-coalescing and conditional
-/// expressions, plus postfix member access, invocation, and element access.
+/// expressions, postfix member access/invocation/element access, and implicit-parameter expression-bodied lambdas.
+/// Typed or modifier-bearing lambda parameters, async lambdas, anonymous methods, and block-bodied lambda bodies
+/// are intentionally outside this slice; block bodies remain host-owned structures.
 /// </remarks>
 public static class CSharpExpressionGrammar
 {
@@ -81,6 +85,8 @@ public static class CSharpExpressionGrammar
     private const ulong Primary = 16;
     private const ulong Postfix = 17;
     private const ulong ArgumentList = 18;
+    private const ulong Lambda = 19;
+    private const ulong LambdaParameters = 20;
 
     /// <summary>Creates a version-independent grammar definition for the core expression hierarchy.</summary>
     public static GrammarDefinition Create(
@@ -142,6 +148,12 @@ public static class CSharpExpressionGrammar
             .Rule(37, Postfix, N(Postfix), T(CSharpExpressionToken.OpenBracket), N(Expression), T(CSharpExpressionToken.CloseBracket))
             .Rule(38, ArgumentList, N(Assignment))
             .Rule(39, ArgumentList, N(ArgumentList), T(CSharpExpressionToken.Comma), N(Assignment))
+            .Rule(40, Assignment, N(Lambda))
+            .Rule(41, Lambda, T(CSharpExpressionToken.Identifier), T(CSharpExpressionToken.LambdaArrow), N(Assignment))
+            .Rule(42, Lambda, T(CSharpExpressionToken.OpenParenthesis), T(CSharpExpressionToken.CloseParenthesis), T(CSharpExpressionToken.LambdaArrow), N(Assignment))
+            .Rule(43, Lambda, T(CSharpExpressionToken.OpenParenthesis), N(LambdaParameters), T(CSharpExpressionToken.CloseParenthesis), T(CSharpExpressionToken.LambdaArrow), N(Assignment))
+            .Rule(44, LambdaParameters, T(CSharpExpressionToken.Identifier))
+            .Rule(45, LambdaParameters, N(LambdaParameters), T(CSharpExpressionToken.Comma), T(CSharpExpressionToken.Identifier))
             .Build();
     }
 }
