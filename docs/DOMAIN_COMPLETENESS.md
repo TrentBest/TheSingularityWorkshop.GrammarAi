@@ -3,7 +3,7 @@
 
 # GrammarAi domain completeness audit
 
-**Audit scope:** current `development` implementation and documentation (snapshot 2026-12-15 UTC)  
+**Audit scope:** current `development` implementation and documentation (snapshot 2026-12-16 UTC)  
 **Current source package candidate:** `0.1.0-alpha.3` (`net10.0`); published package remains `0.1.0-alpha.2` (.NET 8)  
 **Status:** integer-first typed structural mapping, versioned proposal codec, bounded ABNF representation, and multiple domain-specific grammar resources are implemented; parsing, semantic analysis, and broader host integration remain outside the core or in progress.
 
@@ -21,18 +21,19 @@ See the [Knowledge Mapping Model](KNOWLEDGE_MAPPING_MODEL.md) for the intended a
 
 This audit deliberately separates implemented behavior from capabilities that need design and implementation.
 
-## Latest exact-head verification — 2026-12-15
+## Latest exact-head verification — 2026-12-16
 
-- [Package GrammarAI #49492728474](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49492728474) passed on exact source/documentation revision [`d4e4124`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/d4e4124b03b86b4613daa2e6e73ed0717d3ecd01): Release build, tests/coverage, package creation, packaged-documentation checks, clean .NET 10 consumer installation/build, and artifact upload. NuGet publication was skipped.
-- [Sith Policy #49492728563](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49492728563) passed on that same exact revision. The subsequent [`d5899f3`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/d5899f329fabc6f1f0c75eb0060a4a60f26859f0) and current [`2f13a44`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/2f13a440c300eafd149e47d01351da4831af023d) commits are policy-evidence-only updates to `assets/sith-policy.json`; they do not alter the source/docs tested at `d4e4124`.
-- Current branch inventory is exactly `development` + `master`. The package candidate remains unpublished `0.1.0-alpha.3` targeting `net10.0`; the published package remains `0.1.0-alpha.2` targeting .NET 8.
-- This verification covers the source/package candidate and its documentation. It does not close the real consumer-owned observer integration in GrammarAI #14 / CiAi #59, the StoryBuilder canonical destination manifest, Visualize #61 / Renderer #42 provider contracts, or production Pages acceptance. No NuGet publication or Pages deployment occurred.
+- Current `development` head: [`841e9bb6dd49c2c91a44fae7bed0471db808e81b`](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/841e9bb6dd49c2c91a44fae7bed0471db808e81b).
+- [Package GrammarAI #49693499540](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49693499540) passed on that exact head: restore, Release build, tests with coverage, coverage upload, pack, packaged-documentation path verification, clean .NET 10 consumer installation/build, and package/test artifact uploads all succeeded. The workflow's NuGet publication job was skipped.
+- [Sith Policy #49693499537](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/49693499537) passed on the same exact head and verified the permanent branch policy. The branch inventory is exactly `development` + `master`.
+- The five C# resources contain 231 productions (47 expression, 21 type, 98 member declaration, 40 metadata, 25 type declaration). The C# 11 syntax-family matrix is implemented in [CSharp_COVERAGE_MATRIX.md](CSharp_COVERAGE_MATRIX.md), with the bounded subset, opaque host-owned references, omissions, and focused-test evidence recorded. The test-only Roslyn 4.11.0 corpus remains compiler-dialect evidence; it does not mean GrammarAI parses source or completely models C#.
+- This exact-head verification does not close the consumer-owned observer integration in GrammarAI #14 / CiAi #59, StoryBuilder's canonical destination manifest, Visualize #61 / Renderer #42 provider contracts, or production Pages acceptance. No NuGet publication, Pages deployment, merge, or `master` mutation occurred.
 
 ## C# and C++ language-resource direction
 
 The five implemented C# resources—expression, type, member declaration, metadata, and type declaration—contain 231 productions in total. The declared baseline is C# 11. A test-only Roslyn 4.11.0 corpus checks representative positive snippets, selected earlier-version feature boundaries, and malformed/incomplete declarations. Roslyn is not a runtime dependency, and compiler acceptance is dialect evidence rather than proof that GrammarAI parses source or completely models C#.
 
-The next proposed step is a source-backed C# syntax-family coverage matrix. Each family should be classified as represented, partially represented, intentionally opaque/host-owned, or not modeled, then gap-ranked before any public grammar expansion. The proposal is tracked in [issue #19](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/issues/19#issuecomment-7728163689).
+The source-backed C# syntax-family coverage matrix is now implemented in [CSharp_COVERAGE_MATRIX.md](CSharp_COVERAGE_MATRIX.md). It classifies each family as represented, partial, opaque/host-owned, or not modeled, records the corresponding source/test evidence, and identifies gaps before further public grammar expansion. The matrix is a gap-ranking instrument, not a claim of complete language coverage.
 
 C++ is a separate future grammar family, not a claim of current support. A bounded, explicitly named standard baseline (for example, C++20) can later stress recursive templates, dependent names, declarators, and preprocessing boundaries. Compiler-backed fixtures and GrammarAI structural tests must remain distinct. Preprocessing, macro expansion, name lookup, semantic analysis, and compilation remain outside GrammarAI unless separately designed and owned.
 
