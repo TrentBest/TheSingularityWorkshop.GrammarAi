@@ -13,7 +13,7 @@ public sealed class CSharpExpressionGrammarTests
     {
         var grammar = CSharpExpressionGrammar.Create(3002, 1001, Tokens());
 
-        Assert.Equal(39, grammar.Rules.Count);
+        Assert.Equal(45, grammar.Rules.Count);
         Assert.Empty(grammar.FindUnreachableNonTerminals());
         Assert.All(grammar.Rules.SelectMany(rule => rule.RightHandSide)
             .Where(symbol => symbol.ProtocolReference.HasValue),
@@ -63,6 +63,48 @@ public sealed class CSharpExpressionGrammarTests
         Assert.Contains(grammar.Rules, rule => rule.LeftHandSide == 18 &&
             rule.RightHandSide.Count == 3 && rule.RightHandSide[0].Id == 18 &&
             rule.RightHandSide[2].Id == 2);
+    }
+
+
+    [Fact]
+    public void Lambda_expressions_cover_single_empty_and_parenthesized_implicit_parameter_lists()
+    {
+        var tokens = Tokens();
+        var grammar = CSharpExpressionGrammar.Create(3002, 1001, tokens);
+
+        Assert.Contains(grammar.Rules, rule => rule.LeftHandSide == 2 &&
+            rule.RightHandSide.Count == 1 && rule.RightHandSide[0].IsNonTerminal &&
+            rule.RightHandSide[0].Id == 19);
+
+        // x => expression
+        Assert.Contains(grammar.Rules, rule => rule.LeftHandSide == 19 &&
+            rule.RightHandSide.Count == 3 &&
+            rule.RightHandSide[0].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.Identifier] &&
+            rule.RightHandSide[1].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.LambdaArrow] &&
+            rule.RightHandSide[2].IsNonTerminal && rule.RightHandSide[2].Id == 2);
+
+        // () => expression
+        Assert.Contains(grammar.Rules, rule => rule.LeftHandSide == 19 &&
+            rule.RightHandSide.Count == 4 &&
+            rule.RightHandSide[0].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.OpenParenthesis] &&
+            rule.RightHandSide[1].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.CloseParenthesis] &&
+            rule.RightHandSide[2].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.LambdaArrow] &&
+            rule.RightHandSide[3].IsNonTerminal && rule.RightHandSide[3].Id == 2);
+
+        // (x, y) => expression; recursive list preserves source order.
+        Assert.Contains(grammar.Rules, rule => rule.LeftHandSide == 19 &&
+            rule.RightHandSide.Count == 5 &&
+            rule.RightHandSide[0].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.OpenParenthesis] &&
+            rule.RightHandSide[1].IsNonTerminal && rule.RightHandSide[1].Id == 20 &&
+            rule.RightHandSide[2].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.CloseParenthesis] &&
+            rule.RightHandSide[3].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.LambdaArrow] &&
+            rule.RightHandSide[4].IsNonTerminal && rule.RightHandSide[4].Id == 2);
+        Assert.Contains(grammar.Rules, rule => rule.LeftHandSide == 20 &&
+            rule.RightHandSide.Count == 3 &&
+            rule.RightHandSide[0].IsNonTerminal && rule.RightHandSide[0].Id == 20 &&
+            rule.RightHandSide[1].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.Comma] &&
+            rule.RightHandSide[2].ProtocolReference?.SymbolId == tokens[CSharpExpressionToken.Identifier]);
+        Assert.Empty(grammar.FindUnreachableNonTerminals());
     }
 
     [Fact]
