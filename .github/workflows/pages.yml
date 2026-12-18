@@ -52,8 +52,6 @@ jobs:
         run: |
           test -s docs/site/index.html
           grep -q 'THE LANGUAGE' docs/site/index.html
-          grep -q 'three.module.js' docs/site/index.html
-          grep -q 'PerspectiveCamera' docs/site/index.html
           grep -q 'requestPointerLock' docs/site/index.html
           grep -q 'KeyW' docs/site/index.html
           grep -q 'LEFT CLICK' docs/site/index.html
@@ -89,19 +87,14 @@ jobs:
           ! grep -q 'role="tablist"' docs/site/index.html
           ! grep -q 'STRUCTURAL SYSTEM / MODEL EXPLORER' docs/site/index.html
 
-      - name: Validate the embedded 3D scene module
+      - name: Validate the visitor experience module syntax
         run: |
           python3 - <<'PY'
-          import json
           import re
           from pathlib import Path
           source = Path("docs/site/index.html").read_text(encoding="utf-8")
-          import_map = re.search(r'<script type="importmap">\s*(.*?)\s*</script>', source, re.S)
           module = re.search(r'<script type="module">\s*(.*?)\s*</script>', source, re.S)
-          assert import_map, "Pinned Three.js import map is missing"
-          assert module, "FPS scene module is missing"
-          imports = json.loads(import_map.group(1))
-          assert imports["imports"]["three"].endswith("/three.module.js"), "Three.js module path is not explicit"
+          assert module, "Visitor experience module is missing"
           Path("/tmp/grammarai-pages.mjs").write_text(module.group(1), encoding="utf-8")
           PY
           node --check /tmp/grammarai-pages.mjs
