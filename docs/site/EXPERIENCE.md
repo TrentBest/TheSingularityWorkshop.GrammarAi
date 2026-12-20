@@ -169,3 +169,14 @@ As of this brief's 2026-12-20 checkpoint:
 
 Next publication milestone: consume the exact pinned Visualize browser-content contract through the applicable Renderer handoff, preserve only provenance actually supplied by those providers, obtain StoryBuilder's canonical destination/beat assignment, pass exact-head consumer and accessibility/browser acceptance, and then let the existing fail-closed publication gates decide whether the replacement is deployable. Do not remove the Three.js markers merely to make the rejection gate pass.
 
+
+### Provider contract re-audit — 2026-12-20
+
+The Visualize provider has advanced beyond the earlier pinned checkpoint. Its current `development` head is [245a7a52](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/commit/245a7a52eab9a066d6b52715207ff1bcbfbf67d7), which adds a frame-level Vulkan multi-draw pixel proof. The provider-owned browser submission parser/backend remain at the versioned `visualize.browser-submission.v1` boundary and are available at that immutable revision.
+
+A source-level handoff audit now distinguishes two adjacent contracts:
+
+- Renderer `RenderFrame` and Visualize's `RendererFrameAdapter.AdaptWithProvenance` / `RendererVisualizerFrame` can carry source identity/revision/token, observer identity/revision, coordinate-frame identity, and spatial unit together. The Visualize adapter preserves those values in its C# sidecar.
+- The current `VisualizerFrameSubmissionExporter.Export` still accepts `VisualizerFrameProvenance` containing only source identity/revision/token. Its v1 JSON envelope emits source provenance and observer matrices/position, but does not serialize the sidecar's observer identity/revision or coordinate-frame/unit fields. The browser parser likewise validates only the v1 source/view fields. Therefore the browser path cannot yet claim the complete Renderer observer/spatial provenance chain, even though the C# adapter sidecar can preserve it.
+
+The next bounded provider step is to expose and test a versioned export path that accepts the full Renderer sidecar provenance (or an equivalent provider-owned provenance record), then extend the browser envelope/parser in a schema-compatible, explicitly versioned way. GrammarAi will not append guessed fields to v1, serialize Visualize internals independently, or invent observer identity, coordinate-frame, or unit values. The existing Renderer/Visualize and StoryBuilder ownership boundaries remain in force. The current Three.js entry point is still rejected and undeployable; no Pages deployment or browser/device acceptance is implied by this source audit.
