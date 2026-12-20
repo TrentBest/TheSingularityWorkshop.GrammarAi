@@ -99,3 +99,73 @@ Until the provider path, consumer proof, browser acceptance, and StoryBuilder ca
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
+
+## 06 — Opening cinematic, interaction contract, and accessibility
+
+This section makes the visitor promise concrete without claiming that the rejected prototype is production-ready. The five-beat opening is the intended, repository-specific 25-second cinematic. It is silent-first: captions carry the complete meaning, and no sound asset or audio playback is required.
+
+| Beat | Target window | Visual / teaching action | Caption meaning |
+|---|---:|---|---|
+| **Threshold** | 0–4 s | Enter a dark, quiet foundry; isolated identity marks appear before any connecting structure. | A vocabulary needs identities with an owner. |
+| **Reveal** | 4–9 s | Identity marks connect into a visible production path; alternatives and sequence become distinguishable. | Grammar gives identities a legal structural arrangement. |
+| **Demonstration** | 9–15 s | The production relay exposes ordered productions; a typed node/slot projection reveals roles, cardinality, order, and qualified external references. | Structure can be composed, inspected, and structurally validated. |
+| **Purpose / identity** | 15–20 s | The projection separates ProtocolAi-owned symbols from GrammarAi-owned relationships. | ProtocolAi defines **what**; GrammarAi describes **how**. |
+| **Handoff** | 20–25 s | The projection stops at a visible authority boundary; the host remains beyond it. | A valid structure is not truth, permission, or execution. The consuming host decides what may happen. |
+
+The timings are targets for the cinematic composition, not measured browser-performance claims. The sequence must be skippable, replayable, captioned, and understandable with audio muted. After the opening, visitor-controlled exploration—not a continuously moving camera—owns navigation.
+
+### Interaction mode and input mapping
+
+**First-person exploration (FPS) is the justified mode.** The visitor walks between structural exhibits and inspects them at human scale; there is no vehicle, cockpit, or simulated driving task to justify a cockpit interface.
+
+| Visitor action | Desktop input | Touch / keyboard alternative | Semantic boundary |
+|---|---|---|---|
+| Move | WASD or arrow keys | On-screen directional pad | Host movement intent; no grammar execution. |
+| Look | Mouse movement | Explicit left/right look controls | Host view/observer update. |
+| Inspect / activate | Left-click focused exhibit | Activate button; keyboard Enter/Space on focused exhibit | A user interaction request, not authorization to execute the exhibit's subject. |
+| Pause / release look capture | Escape | Visible pause control | Host lifecycle and pointer-capture responsibility. |
+| Replay opening | R or visible replay control | Visible replay control | Presentation action only. |
+| Read without locomotion | Tab to the accessible companion route; Enter/Space to select | Same companion route | Text-first exhibit access, not a second semantic implementation. |
+
+The Workshop interaction boundary belongs to [FSM_UserIO](https://github.com/TrentBest/FSM_UserIO): raw keyboard, pointer, and touch input should be translated by the host/input adapter into its supported semantic interaction contracts. GrammarAi does not own device input, pointer capture, movement, camera control, or interaction dispatch. The labels in this table are visitor-facing intent descriptions, not newly invented FSM_UserIO API names. No direct FSM_UserIO integration is claimed until a real host adapter and exact consumer test demonstrate it.
+
+### Accessibility acceptance
+
+The eventual published experience must provide all of the following:
+
+- **Skip and replay:** the opening can be skipped at any time and replayed from the entry, pause, or completion state.
+- **Captions and silent path:** all essential cinematic information is visible as text; sound is optional and never the sole carrier of meaning.
+- **Reduced motion:** honor the prefers-reduced-motion setting; avoid forced camera travel, rapid flashes, shake, and motion-dependent comprehension. Use static transitions and preserve user-controlled movement.
+- **Keyboard-only operation:** every action, overlay, exhibit, pause/resume path, and return path is reachable with visible focus and meaningful labels; Escape returns from the companion guide.
+- **Touch operation:** provide reachable movement and look controls plus a distinct activation control; do not make hover or pointer lock the only way to inspect content.
+- **Text companion:** provide the same four core exhibits—production grammar, typed knowledge map, bounded language resources, and authority boundary—with concise explanations and source links.
+- **Legibility:** maintain readable captions, contrast, focus indicators, and a non-color-only indication of progress and selected state.
+
+The existing index.html contains provisional entry, cinematic, touch, and text-guide markup, but it remains part of the rejected Three.js prototype. These are design/acceptance requirements, not a claim that those prototype controls have passed accessibility or browser/device acceptance. Validate the replacement against keyboard-only, coarse-pointer, reduced-motion, silent, and desktop scenarios after the approved Workshop renderer path exists.
+
+### Contextual Workshop handoffs
+
+The Foundry should link visitors to the owning domain rather than imply that GrammarAi implements its neighbors:
+
+- [ProtocolAi](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi) — canonical vocabulary and protocol identities.
+- [GrammarAi consuming guide](../CONSUMING.md) — define, compose, inspect, and structurally validate grammar resources.
+- [CommandAi](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi) — bounded capability and proposal contracts; proposals do not grant permission.
+- [HeadlessAi](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi) — configured model-endpoint communication.
+- [FSM_UserIO](https://github.com/TrentBest/FSM_UserIO) — host-owned semantic interaction boundary.
+- [FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution) — workflow lifecycle and execution.
+- [Renderer](https://github.com/TrentBest/TheSingularityWorkshop.Renderer) and [Visualize](https://github.com/TrentBest/TheSingularityWorkshop.Visualize) — observer-relative representation and visualization execution.
+
+The handoff sequence must preserve the central invariant: ProtocolAi owns identity, GrammarAi owns structure, domain consumers own meaning and domain validation, and the host owns trust, policy, authorization, and execution.
+
+### Pages artifact, deployment, and public-route state
+
+As of this brief's 2026-12-20 checkpoint:
+
+- The latest recorded GrammarAi Pages artifact validation is [run #50576870366](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/50576870366), on source revision [df003f7](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/df003f78627747652b00627a9735b046e010782b). The run passed .NET 10 restore/build/test, entry-point and visitor-module checks, provenance-manifest generation, and artifact upload.
+- The canonical branch-pair gate, rejected-renderer gate, and deployment job were skipped. This was **artifact validation, not a Pages deployment**.
+- The inspected docs/site/index.html still imports Three.js from a CDN. The deploy-only rejection gate correctly prevents that prototype from being published as the Workshop experience.
+- No live GrammarAi public Pages route or browser/device acceptance is claimed by this checkpoint. A public route must be recorded only after a successful authorized deployment and an independent URL/device check.
+- The existing StoryBuilder destination grammarai-structure-engine remains partial with canonicalRoute null. Do not invent a route, scene identity, beat roster, or substitute destination while the canonical owner assignment and exact exported manifest snapshot/digest are missing.
+
+Next publication milestone: consume the exact pinned Visualize browser-content contract through the applicable Renderer handoff, preserve only provenance actually supplied by those providers, obtain StoryBuilder's canonical destination/beat assignment, pass exact-head consumer and accessibility/browser acceptance, and then let the existing fail-closed publication gates decide whether the replacement is deployable. Do not remove the Three.js markers merely to make the rejection gate pass.
+
