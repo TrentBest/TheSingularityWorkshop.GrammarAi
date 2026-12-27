@@ -64,7 +64,7 @@ Start with the [visual tour](https://github.com/TrentBest/TheSingularityWorkshop
 
 [Problem domain](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/PROBLEM_DOMAIN.md) — grammar concepts, structural validation, and non-goals.
 
-[Documentation index](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/DOCUMENTATION_INDEX.md) · [Language Foundry experience contract](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/site/EXPERIENCE.md) · [Gallery](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/GALLERY.md) · [If you only have a minute](#if-you-only-have-a-minute) · [Build a grammar](#6-build-a-grammar) · [Consuming guide](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/CONSUMING.md)
+[Documentation index](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/DOCUMENTATION_INDEX.md) · [Language Foundry experience contract](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/site/EXPERIENCE.md) · [renderer-neutral exhibit catalog](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/LANGUAGE_FOUNDRY_EXHIBIT_CATALOG.md) · [Gallery](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/GALLERY.md) · [If you only have a minute](#if-you-only-have-a-minute) · [Build a grammar](#6-build-a-grammar) · [Consuming guide](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/CONSUMING.md)
 
 ---
 
