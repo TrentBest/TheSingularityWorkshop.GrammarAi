@@ -53,7 +53,8 @@ public sealed class LanguageFoundryExhibitCatalogTests
     [Fact]
     public void Bounded_resources_exhibit_lists_only_existing_GrammarAi_resource_contracts()
     {
-        var exhibit = Assert.NotNull(LanguageFoundryExhibitCatalog.Find("grammarai.language-foundry.bounded-resources"));
+        var exhibit = LanguageFoundryExhibitCatalog.Find("grammarai.language-foundry.bounded-resources");
+        Assert.NotNull(exhibit);
 
         Assert.Equal(
             new[]
