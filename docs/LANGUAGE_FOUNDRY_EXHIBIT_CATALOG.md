@@ -2,7 +2,7 @@
 
 ## Purpose and ownership
 
-\`LanguageFoundryExhibitCatalog\` is the renderer-neutral source of the Language Foundry's four structural teaching exhibits. GrammarAi owns the structural teaching claims and the stable local exhibit content identities. The catalog deliberately does not depend on Renderer, Visualize, GUI, a browser framework, or a host runtime.
+`LanguageFoundryExhibitCatalog` is the renderer-neutral source of the Language Foundry's four structural teaching exhibits. GrammarAi owns the structural teaching claims and the stable local exhibit content identities. The catalog deliberately does not depend on Renderer, Visualize, GUI, a browser framework, or a host runtime.
 
 The catalog is **content, not a scene format**. It contains no geometry, transforms, camera/observer state, resource IDs, draw commands, input bindings, authorization decisions, or executable actions. A host may map its content into an existing provider-owned scene and rendering contract without asking GrammarAi to define a second scene graph.
 
@@ -12,18 +12,18 @@ The exhibit IDs are local GrammarAi content identities. They are not StoryBuilde
 
 | Local exhibit ID | Exhibit | GrammarAi source |
 |---|---|---|
-| \`grammarai.language-foundry.production-grammar\` | Production Grammar | \`GrammarBuilder\`, \`GrammarDefinition\`, \`GrammarRule\`, \`GrammarSymbol\` |
-| \`grammarai.language-foundry.typed-knowledge-map\` | Typed Knowledge Map | \`GrammarStructureDefinition\`, \`GrammarStructureInstance\`, node and slot definitions |
-| \`grammarai.language-foundry.bounded-resources\` | Bounded Language Resources | Existing C#, JSON, XML, URI, HTTP field, and SQL SELECT grammar resources |
-| \`grammarai.language-foundry.authority-boundary\` | Authority Boundary | GrammarAi structural contracts and the host-owned policy/execution boundary |
+| `grammarai.language-foundry.production-grammar` | Production Grammar | `GrammarBuilder`, `GrammarDefinition`, `GrammarRule`, `GrammarSymbol` |
+| `grammarai.language-foundry.typed-knowledge-map` | Typed Knowledge Map | `GrammarStructureDefinition`, `GrammarStructureInstance`, node and slot definitions |
+| `grammarai.language-foundry.bounded-resources` | Bounded Language Resources | Existing C#, JSON, XML, URI, HTTP field, and SQL SELECT grammar resources |
+| `grammarai.language-foundry.authority-boundary` | Authority Boundary | GrammarAi structural contracts and the host-owned policy/execution boundary |
 
-The typed-map exhibit includes a real \`GrammarStructureDefinition\` describing conditional control flow. Its \`IfStatement\` has required condition/body slots, a repeatable \`ElseIf\` slot, and an optional single \`Else\` slot. This is an actual GrammarAi schema object, not a renderer-generated illustration.
+The typed-map exhibit includes a real `GrammarStructureDefinition` describing conditional control flow. Its `IfStatement` has required condition/body slots, a repeatable `ElseIf` slot, and an optional single `Else` slot. This is an actual GrammarAi schema object, not a renderer-generated illustration.
 
 The bounded-resource exhibit references existing source contracts only. It does not claim complete C# parsing, a complete XML processor, a general-purpose SQL parser, or any language runtime.
 
 ## API
 
-\`\`\`csharp
+```csharp
 using TheSingularityWorkshop.GrammarAi;
 
 IReadOnlyList<LanguageFoundryExhibit> exhibits = LanguageFoundryExhibitCatalog.All;
@@ -31,13 +31,13 @@ IReadOnlyList<LanguageFoundryExhibit> exhibits = LanguageFoundryExhibitCatalog.A
 LanguageFoundryExhibit? exhibit =
     LanguageFoundryExhibitCatalog.Find(
         "grammarai.language-foundry.typed-knowledge-map");
-\`\`\`
+```
 
-\`All\` preserves visitor sequence order. \ `Find\` uses exact, case-sensitive local IDs and returns null for an unknown ID. The catalog, exhibit teaching points, source-contract lists, and bounded-resource lists are immutable snapshots.
+`All` preserves visitor sequence order.  `Find` uses exact, case-sensitive local IDs and returns null for an unknown ID. The catalog, exhibit teaching points, source-contract lists, and bounded-resource lists are immutable snapshots.
 
 ## Consumer handoff
 
-A consumer can use each exhibit's stable local ID and typed source references to select its own manifestation. For the Language Foundry browser experience, the intended provider path is the existing Visualize \ `VisualizerSceneSnapshot\` → observer-specific frame → \ `visualize.browser-submission.v1\` export/runtime path, with Renderer selecting observer-relative representation where applicable.
+A consumer can use each exhibit's stable local ID and typed source references to select its own manifestation. For the Language Foundry browser experience, the intended provider path is the existing Visualize  `VisualizerSceneSnapshot` → observer-specific frame →  `visualize.browser-submission.v1` export/runtime path, with Renderer selecting observer-relative representation where applicable.
 
 The consumer/host—not GrammarAi—must:
 
@@ -51,7 +51,7 @@ The existing provider contract and evidence are tracked in [Visualize #61](https
 
 ## Verification
 
-\`tests/GrammarAi.Tests/LanguageFoundryExhibitCatalogTests.cs\` verifies:
+`tests/GrammarAi.Tests/LanguageFoundryExhibitCatalogTests.cs` verifies:
 
 - the four stable exhibit IDs and their visitor order;
 - non-empty teaching points and source-contract references;
