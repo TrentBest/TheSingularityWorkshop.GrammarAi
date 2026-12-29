@@ -11,7 +11,7 @@
   ],
   "branch_count": 2,
   "status": "COMPLIANT",
-  "evaluated_at": "2026-12-28T13:16:45Z",
-  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/52302929841",
-  "triggering_commit": "f9b29b060974a775439ce6f7f72fafc86ac9f2c3"
+  "evaluated_at": "2026-12-29T12:42:15Z",
+  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/52522890970",
+  "triggering_commit": "e0c4f7dedb428d9d802468816a74bb091984f41c"
 }
